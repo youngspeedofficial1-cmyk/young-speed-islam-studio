@@ -1,0 +1,30 @@
+{
+ "0": {
+  "file": "00.wav",
+  "text": "اس کتے کو بھی ویسی ہی پیاس لگی ہے… جیسی مجھے لگی تھی۔",
+  "engine": "omnivoice",
+  "hash": "736ac426a520531846a494841501fe857a22c2ab",
+  "ref": null,
+  "instruct": "male, young adult, low pitch",
+  "speed": null,
+  "seed": null,
+  "num_step": 32,
+  "takes": null,
+  "cer": 0.0,
+  "asr": ""
+ },
+ "1": {
+  "file": "01.wav",
+  "text": "اس کتے کو بھی ویسی ہی پیاس لگی ہے، جیسی مجھے لگی تھی۔",
+  "engine": "omnivoice",
+  "hash": "171b0956a8d7a1818e336f019b313dd1563c8b0a",
+  "ref": null,
+  "instruct": "male, young adult, low pitch",
+  "speed": null,
+  "seed": null,
+  "num_step": 32,
+  "takes": null,
+  "cer": 0.0,
+  "asr": ""
+ }
+}
