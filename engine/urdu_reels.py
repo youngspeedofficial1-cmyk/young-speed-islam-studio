@@ -831,7 +831,51 @@ def amb_wind(dur, rng):
     return np.stack([w, np.roll(w, 2000)], 1) * 0.6
 
 
-AMB_FUNCS = {"birds": amb_birds, "street": amb_street, "murmur": amb_murmur, "wind": amb_wind}
+def amb_pant(dur, rng):
+    """A dog panting: quick breathy in/out bursts (~3.5 per second)."""
+    n = int(dur * SR); out = np.zeros(n); t = rng.uniform(0, 0.1); k = 0
+    while t < dur - 0.2:
+        L = rng.uniform(0.09, 0.13); m = int(L * SR)
+        b = rng.standard_normal(m); b = b - _lowpass(b, 14); b = _lowpass(b, 3)
+        b *= np.sin(np.pi * np.arange(m) / m) ** 1.5 * (1.0 if k % 2 == 0 else 0.7)
+        i = int(t * SR); out[i:i + m] += b[: n - i]
+        t += L + rng.uniform(0.03, 0.06); k += 1
+    out /= np.abs(out).max() + 1e-9
+    return _pan(out * 0.8, 0.35)
+
+
+def amb_lap(dur, rng):
+    """A dog lapping water: short wet clicks with a little splash."""
+    n = int(dur * SR); out = np.zeros(n); t = 0.05
+    while t < dur - 0.1:
+        m = int(0.05 * SR); b = rng.standard_normal(m) * np.exp(-np.arange(m) / (0.008 * SR))
+        f = rng.uniform(900, 1600); b += 0.6 * np.sin(2 * np.pi * f * np.arange(m) / SR) * np.exp(-np.arange(m) / (0.012 * SR))
+        i = int(t * SR); out[i:i + m] += b[: n - i]
+        t += rng.uniform(0.17, 0.26)
+    out /= np.abs(out).max() + 1e-9
+    return _pan(out * 0.7, 0.3)
+
+
+def amb_water(dur, rng):
+    """Water deep in a well: hollow drips and a soft splash."""
+    n = int(dur * SR); out = np.zeros(n)
+    m = int(0.6 * SR); sp = _lowpass(rng.standard_normal(m), 6) * np.exp(-np.arange(m) / (0.15 * SR))
+    i = int(0.15 * SR); out[i:i + m] += sp[: n - i] * 0.8
+    t = 0.5
+    while t < dur - 0.2:
+        m = int(0.12 * SR); tt = np.arange(m) / SR
+        f = rng.uniform(700, 1300) * (1 + 1.2 * tt / 0.12)
+        dr = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / 0.03)
+        i = int(t * SR); out[i:i + m] += dr[: n - i] * 0.5
+        t += rng.uniform(0.35, 0.8)
+    ir = np.zeros(int(0.25 * SR)); ir[0] = 1; ir[int(0.07 * SR)] = 0.5; ir[int(0.15 * SR)] = 0.3; ir[int(0.22 * SR)] = 0.15
+    out = np.convolve(out, ir)[:n]
+    out /= np.abs(out).max() + 1e-9
+    return _pan(out * 0.7, -0.2)
+
+
+AMB_FUNCS = {"birds": amb_birds, "street": amb_street, "murmur": amb_murmur, "wind": amb_wind,
+             "pant": amb_pant, "lap": amb_lap, "water": amb_water}
 
 
 def scene_voice(path, gain, pan, rng):
@@ -1330,7 +1374,7 @@ def render_video(spec, verification=None):
     t, starts, durs, vstarts = 0.0, [], [], []
     for i, (ln, c) in enumerate(zip(lines, clips)):
         lead = 0.45 if i == 0 else 0.06
-        sd = len(c) / SR if c is not None else 0.9 + 0.07 * len(ln["text"])
+        sd = len(c) / SR if c is not None else float(ln.get("silent_dur", 0.9 + 0.07 * len(ln["text"])))
         d = lead + sd + pause_after(ln) + rng.uniform(-0.02, 0.04)
         if "hold" in ln:
             d = max(ln["hold"], d + 0.5)

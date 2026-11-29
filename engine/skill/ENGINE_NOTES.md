@@ -86,3 +86,4 @@
 - Clue lines: `"speak": false` + `"hold"` = the line's total length; time the `bg` voices inside it, and leave the narrator
   silent so the characters are heard. Clues must come from the hadith text itself.
 - `"hold"` is a MINIMUM line length (max(hold, natural + 0.5)), not an extra pause.
+- More ambience beds: "pant" (dog panting), "lap" (lapping water), "water" (drips/splash in a well). Silent lines: "silent_dur" sets their base length (default 0.9 s + 0.07 s per character of text).

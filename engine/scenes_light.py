@@ -1270,3 +1270,198 @@ class JointsCharity(LightStage):
 
 
 LIGHT_SCENES["joints_charity"] = JointsCharity
+
+
+# ------------------------------------------------------------------ the man who watered a thirsty dog (Bukhari 2363)
+_POSE_TIRED = {"hip": (0, 140), "torso": 80, "head": -14, "ua": (270, 262), "fa": (272, 262), "th": (262, 280), "sh": (268, 276)}
+_POSE_POUR = {"hip": (0, 128), "torso": 58, "head": -24, "ua": (318, 300), "fa": (300, 286), "th": (258, 290), "sh": (262, 282)}
+_POSE_KNEEL_DOG = {"hip": (0, 74), "torso": 84, "head": -10, "ua": (300, 296), "fa": (300, 290), "th": (268, 270), "sh": (182, 186)}
+
+
+def draw_dog(d, x, g, s, t, state, col=(176, 132, 88), tongue=1.0, facing=-1):
+    """Simple side-view dog. state: 'lie' (thirsty, head low), 'stand', 'drink' (head down to the bowl)."""
+    c = col + (255,); dark = tuple(int(v * 0.72) for v in col) + (255,)
+    f = facing
+    if state == "lie":
+        bx, by = x, g - 34 * s
+        d.ellipse([bx - 95 * s, by - 34 * s, bx + 95 * s, by + 30 * s], fill=c)
+        for k in (-1, 1):                                          # folded legs
+            d.rounded_rectangle([bx + f * 70 * s - 30 * s + k * 18 * s, g - 16 * s, bx + f * 70 * s + 40 * s + k * 18 * s, g], radius=int(8 * s), fill=dark)
+        hx, hy = bx + f * 105 * s, g - 52 * s
+    else:
+        bx, by = x, g - 92 * s
+        for k, lx in enumerate((-60, -40, 52, 70)):
+            ph = math.sin(t * 2 + k) * (3 if state == "stand" else 1)
+            d.line([(bx + lx * s, by + 10 * s), (bx + lx * s + ph * s, g)], fill=dark, width=max(3, int(13 * s)))
+        d.ellipse([bx - 95 * s, by - 34 * s, bx + 95 * s, by + 34 * s], fill=c)
+        if state == "drink":
+            hx, hy = bx + f * 115 * s, g - 34 * s
+        else:
+            hx, hy = bx + f * 110 * s, by - 46 * s
+    d.line([(bx + f * 70 * s, by - 6 * s), (hx, hy)], fill=c, width=max(4, int(34 * s)))      # neck
+    tail = -f
+    wag = math.sin(t * (9 if state == "stand" else 2)) * 14
+    d.line([(bx + tail * 90 * s, by - 10 * s), (bx + tail * 130 * s, by - 50 * s - wag * s)], fill=c, width=max(3, int(10 * s)))
+    d.ellipse([hx - 34 * s, hy - 30 * s, hx + 34 * s, hy + 30 * s], fill=c)                    # head
+    d.polygon([(hx + f * 20 * s, hy - 8 * s), (hx + f * 70 * s, hy + 6 * s), (hx + f * 66 * s, hy + 22 * s), (hx + f * 16 * s, hy + 22 * s)], fill=c)  # snout
+    d.ellipse([hx + f * 62 * s - 7 * s, hy + 2 * s, hx + f * 62 * s + 7 * s, hy + 14 * s], fill=(50, 40, 36, 255))
+    d.polygon([(hx - f * 8 * s, hy - 24 * s), (hx - f * 30 * s, hy - 4 * s), (hx - f * 22 * s, hy + 26 * s)], fill=dark)   # ear
+    d.ellipse([hx + f * 12 * s - 5 * s, hy - 12 * s, hx + f * 12 * s + 5 * s, hy - 2 * s], fill=(40, 34, 30, 255))
+    if tongue > 0:
+        L = (16 + 10 * max(0, math.sin(t * 13))) * s * tongue
+        d.rounded_rectangle([hx + f * 40 * s - 8 * s, hy + 20 * s, hx + f * 40 * s + 8 * s, hy + 20 * s + L], radius=int(7 * s), fill=(226, 112, 128, 255))
+
+
+class ThirstyDog(LightStage):
+    """Bukhari 2363. A hot desert with a stone well. A tired man walks in, goes down the well and drinks; comes up and
+    finds a dog panting and licking the damp earth; goes down again, climbs up with his water-filled shoe held in his
+    teeth and lets the dog drink; golden light falls on him (forgiven). Then birds and a cat drink from water bowls
+    ('a reward in every living being'), and a bowl of water left for the birds closes the video.
+    Beats: hook, said, walk, dog, says, shoe, forgiven, asked, reward, cta, end."""
+    ambience = "meadow"
+    text_y = 0.25
+    text_zone = (0.165, 0.40)
+
+    def build(self):
+        w, h, u, rng = self.w, self.h, self.u, self.rng
+        self.base = vgrad(w, h, [(0, (238, 222, 200)), (0.40, (250, 236, 210)), (0.78, (246, 220, 176)), (1, (226, 192, 142))])
+        self.gy = h * 0.86
+        self.wx = w * 0.36
+        self.dx = w * 0.80
+        self.motes = Motes(rng, 22, (0, h * 0.42, w, h), color=(255, 246, 220), r=(1.0 * u, 2.2 * u), rise=4)
+        self.birds = [(rng.uniform(-1, 1), rng.uniform(0, 1), rng.uniform(0.8, 1.2)) for _ in range(5)]
+        self.rays = [rng.uniform(-0.5, 0.5) for _ in range(9)]
+
+    def well(self, d, front, u):
+        x, g = self.wx, self.gy
+        stone, dark = (196, 176, 150, 255), (150, 130, 108, 255)
+        if not front:
+            d.line([(x - 130 * u, g - 120 * u), (x - 130 * u, g - 330 * u)], fill=(140, 104, 70, 255), width=max(3, int(14 * u)))
+            d.line([(x + 130 * u, g - 120 * u), (x + 130 * u, g - 330 * u)], fill=(140, 104, 70, 255), width=max(3, int(14 * u)))
+            d.line([(x - 150 * u, g - 330 * u), (x + 150 * u, g - 330 * u)], fill=(140, 104, 70, 255), width=max(3, int(16 * u)))
+            d.line([(x, g - 330 * u), (x, g - 190 * u)], fill=(120, 96, 70, 255), width=max(2, int(4 * u)))
+            d.ellipse([x - 120 * u, g - 140 * u, x + 120 * u, g - 104 * u], fill=(70, 60, 54, 255))
+        else:
+            d.rectangle([x - 130 * u, g - 124 * u, x + 130 * u, g], fill=stone)
+            for r in range(3):
+                for k in range(5):
+                    ox = (k * 52 + (26 if r % 2 else 0)) * u - 130 * u
+                    d.rectangle([x + ox, g - 124 * u + r * 41 * u, x + ox + 50 * u, g - 124 * u + r * 41 * u + 39 * u], outline=dark, width=max(1, int(2 * u)))
+            d.ellipse([x - 132 * u, g - 140 * u, x + 132 * u, g - 106 * u], outline=dark, width=max(2, int(5 * u)))
+
+    def head_pos(self, x, g, pose, s):
+        U = self.u * s
+        hx, hy = x + pose["hip"][0] * U, g - pose["hip"][1] * U
+        nx, ny = _pt(hx, hy, pose["torso"], _LT * U)
+        return _pt(nx, ny, pose["torso"] + pose.get("head", 0), 26 * U)
+
+    def frame(self, t):
+        w, h = self.w, self.h
+        u = self.u * 1.3
+        T = {k: self.bt(k) for k in ("hook", "said", "walk", "dog", "says", "shoe", "forgiven", "asked", "reward", "cta", "end")}
+        im = to_img(self.base); d = ImageDraw.Draw(im, "RGBA")
+        glow = Image.new("L", (w, h), 0); dg = ImageDraw.Draw(glow)
+        gy = self.gy
+        sx, sy = w * 0.18, h * 0.46                                   # hot sun
+        dg.ellipse([sx - 300 * u, sy - 300 * u, sx + 300 * u, sy + 300 * u], fill=150)
+        d.ellipse([sx - 80 * u, sy - 80 * u, sx + 80 * u, sy + 80 * u], fill=(255, 240, 200, 255))
+        for k in range(3):                                            # dunes
+            pts = [(xx, gy - (150 - k * 50) * u - (40 - k * 10) * u * math.sin(xx / (w * (0.5 + 0.2 * k)) * math.tau + k * 1.7)) for xx in range(0, w + 20, 20)]
+            c = (236 - k * 8, 206 - k * 10, 160 - k * 12, 255)
+            d.polygon(pts + [(w, gy), (0, gy)], fill=c)
+        d.rectangle([0, gy, w, h], fill=(222, 186, 134, 255))
+        d.line([(0, gy), (w, gy)], fill=(196, 160, 110, 255), width=max(2, int(3 * u)))
+        for k in range(5):                                            # heat shimmer
+            yy = gy - 40 * u - k * 26 * u
+            pts = [(xx, yy + 4 * u * math.sin(xx / (60 * u) + t * 3 + k)) for xx in range(0, w + 30, 30)]
+            d.line(pts, fill=(255, 250, 236, 40), width=max(1, int(2 * u)))
+        self.well(d, False, u)
+        s = 1.5 * 1.3
+        # ---- the man
+        wx = self.wx
+        man_vis, man_x, man_y, pose, shoe = 0.0, wx - 330 * u, 0.0, POSES["stand"], False
+        if T["walk"] <= t:
+            q = ease((t - T["walk"]) / 2.0)
+            man_vis = ease((t - T["walk"]) / 0.4)
+            man_x = lerp(-100 * u, wx - 210 * u, q)
+            pose = walk_pose((t - T["walk"]) * 5.0, 1 - q) if q < 1 else _POSE_TIRED
+            if q >= 1:                                                 # climbs in, drinks, comes out (behind the well wall)
+                k = (t - T["walk"] - 2.0)
+                down = ease(k / 0.6) * (1 - ease((k - 1.8) / 0.6))
+                man_x = lerp(wx - 210 * u, wx, ease(k / 0.4)) if k < 2.4 else lerp(wx, wx + 160 * u, ease((k - 2.4) / 0.8))
+                man_y = down * 300 * u
+                pose = POSES["stand"] if k > 0 else _POSE_TIRED
+        if t >= T["shoe"]:                                             # second descent, up with the shoe, to the dog
+            k = t - T["shoe"]
+            down = ease(k / 0.5) * (1 - ease((k - 1.6) / 0.6))
+            if k < 2.4:
+                man_x = lerp(wx + 160 * u, wx, ease(k / 0.4))
+            else:
+                man_x = lerp(wx, self.dx - 200 * u, ease((k - 2.4) / 1.2))
+            man_y = down * 300 * u
+            shoe = 1.6 < k < 3.9
+            pose = walk_pose(k * 5, 1.0) if 2.4 < k < 3.6 else (_mix(POSES["stand"], _POSE_KNEEL_DOG, ease((k - 3.6) / 0.5)) if k >= 3.6 else POSES["stand"])
+        if t >= T["forgiven"]:
+            pose = _mix(_POSE_KNEEL_DOG, POSES["stand"], ease((t - T["forgiven"] - 1.0) / 0.8)); man_x = self.dx - 200 * u; shoe = False
+        # rays of light on him (forgiven)
+        if t > T["forgiven"]:
+            k = ease((t - T["forgiven"]) / 1.0) * (1 - 0.6 * ease((t - T["asked"]) / 1.0))
+            d.polygon([(man_x - 70 * u, h * 0.41), (man_x + 70 * u, h * 0.41), (man_x + 230 * u, gy), (man_x - 230 * u, gy)], fill=(255, 226, 150, int(42 * k)))
+            for r in self.rays:
+                x0 = man_x + r * 160 * u
+                d.polygon([(x0 - 12 * u, h * 0.41), (x0 + 12 * u, h * 0.41), (man_x + r * 420 * u + 26 * u, gy), (man_x + r * 420 * u - 26 * u, gy)], fill=(255, 236, 180, int(38 * k)))
+            dg.ellipse([man_x - 300 * u, gy - 560 * u, man_x + 300 * u, gy + 40 * u], fill=int(50 * k))
+        if man_vis > 0:
+            layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            self.fig(layer, man_x, gy + man_y, pose, s, alpha=man_vis)
+            if shoe:
+                ld = ImageDraw.Draw(layer, "RGBA")
+                hx, hy = self.head_pos(man_x, gy + man_y, pose, s)
+                hx += 26 * u; hy += 18 * u                                 # held in the teeth, hanging in front of the face
+                ld.rounded_rectangle([hx - 10 * u, hy - 6 * u, hx + 14 * u, hy + 46 * u], radius=int(8 * u), fill=(118, 80, 52, 255))
+                ld.rounded_rectangle([hx - 10 * u, hy + 30 * u, hx + 38 * u, hy + 52 * u], radius=int(10 * u), fill=(118, 80, 52, 255))
+                ld.ellipse([hx - 8 * u, hy - 10 * u, hx + 12 * u, hy - 2 * u], fill=(150, 200, 226, 255))
+            if man_y > 2:                                              # hide the part below the well rim
+                ld = ImageDraw.Draw(layer, "RGBA")
+                ld.rectangle([wx - 140 * u, gy - 122 * u, wx + 140 * u, h], fill=(0, 0, 0, 0))
+            im.paste(layer, (0, 0), layer)
+            d = ImageDraw.Draw(im, "RGBA")
+        self.well(d, True, u)
+        if T["walk"] + 3.0 < t < T["walk"] + 4.0 or T["shoe"] + 0.6 < t < T["shoe"] + 1.4:   # water glint from the well
+            dg.ellipse([wx - 120 * u, gy - 200 * u, wx + 120 * u, gy - 60 * u], fill=90)
+        # ---- the dog
+        dx = self.dx
+        state = "lie"; tongue = 1.0
+        if t >= T["forgiven"] - 1.4 and t >= T["shoe"] + 3.6:
+            state = "drink"
+        if t >= T["forgiven"] + 2.0:
+            state = "stand"; tongue = 0.6
+        dog_a = 1.0
+        if state == "lie":                                             # licking damp earth
+            d.ellipse([dx + 20 * u - 120 * u, gy + 6 * u, dx - 20 * u - 60 * u, gy + 26 * u], fill=(170, 130, 90, 255))
+        if state == "drink" or (t >= T["shoe"] + 3.6):
+            d.ellipse([dx - 190 * u, gy - 16 * u, dx - 120 * u, gy + 8 * u], fill=(150, 196, 220, 255))   # water poured into a hollow
+            dg.ellipse([dx - 210 * u, gy - 40 * u, dx - 100 * u, gy + 30 * u], fill=70)
+        draw_dog(d, dx, gy, 1.0 * u, t, state, tongue=tongue)
+        # ---- reward: birds come to drink from a bowl ("in every living being")
+        if t > T["reward"] - 0.4:
+            bx_, by_ = w * 0.12, gy
+            k = ease((t - T["reward"] + 0.4) / 0.6)
+            d.ellipse([bx_ - 90 * u, by_ - 34 * u, bx_ + 90 * u, by_ + 10 * u], fill=(200, 176, 150, int(255 * k)))
+            d.ellipse([bx_ - 74 * u, by_ - 30 * u, bx_ + 74 * u, by_ - 10 * u], fill=(150, 200, 226, int(255 * k)))
+            for j, (rx, rp, sp) in enumerate(self.birds):
+                q = ease((t - T["reward"] - j * 0.35) / 1.2)
+                if q <= 0:
+                    continue
+                tx, ty = bx_ + rx * 70 * u, by_ - 40 * u
+                px = lerp(tx + (300 + j * 80) * u * (1 if j % 2 else -1), tx, q); py = lerp(h * 0.45, ty, q)
+                flap = math.sin(t * 18 + j) * (1 - q)
+                bc = (90, 84, 96, 255)
+                d.ellipse([px - 18 * u, py - 12 * u, px + 18 * u, py + 12 * u], fill=bc)
+                d.ellipse([px + 10 * u, py - 22 * u, px + 28 * u, py - 4 * u], fill=bc)
+                d.polygon([(px + 27 * u, py - 14 * u), (px + 38 * u, py - 10 * u), (px + 27 * u, py - 8 * u)], fill=(230, 170, 80, 255))
+                d.polygon([(px - 6 * u, py - 4 * u), (px - 30 * u, py - 26 * u - flap * 20 * u), (px + 8 * u, py - 6 * u)], fill=bc)
+        return self.finish(im, glow, col=(255, 222, 160), blur=24, dust=self.motes, t=t)
+
+
+LIGHT_SCENES["thirsty_dog"] = ThirstyDog

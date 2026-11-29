@@ -1,0 +1,209 @@
+{
+ "videos": [
+  {
+   "name": "thirsty_dog_ur",
+   "voice_lang": "ur",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "style": "animated_story",
+   "hook_type": "bold_claim",
+   "topic": "the man forgiven for giving water to a thirsty dog (Bukhari 2363)",
+   "title": "Forgiven for a Thirsty Dog",
+   "thumb_title": "Forgiven Because of a {Thirsty Dog}",
+   "thumb_title_ur": "ایک پیاسے کتے کی وجہ سے بخشش",
+   "thumb_y": 0.34,
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "sfx": "dramatic",
+   "voice_note": "Narration: OmniVoice clone of the creator's voice. The man's reported words: OmniVoice designed voice.",
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#urdu",
+    "#mercy",
+    "#animals",
+    "#sunnah",
+    "#muslim"
+   ],
+   "sources": [
+    {
+     "ref": "Sahih al-Bukhari 2363",
+     "url": "https://sunnah.com/bukhari:2363",
+     "grade": "sahih (Bukhari)",
+     "wording": "English per sunnah.com; narrated by Abu Huraira",
+     "arabic": "حَدَّثَنَا عَبْدُ اللَّهِ بْنُ يُوسُفَ، أَخْبَرَنَا مَالِكٌ، عَنْ سُمَىٍّ، عَنْ أَبِي صَالِحٍ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏\"‏ بَيْنَا رَجُلٌ يَمْشِي فَاشْتَدَّ عَلَيْهِ الْعَطَشُ، فَنَزَلَ بِئْرًا فَشَرِبَ مِنْهَا، ثُمَّ خَرَجَ فَإِذَا هُوَ بِكَلْبٍ يَلْهَثُ، يَأْكُلُ الثَّرَى مِنَ الْعَطَشِ، فَقَالَ لَقَدْ بَلَغَ هَذَا مِثْلُ الَّذِي بَلَغَ بِي فَمَلأَ خُفَّهُ ثُمَّ أَمْسَكَهُ بِفِيهِ، ثُمَّ رَقِيَ، فَسَقَى الْكَلْبَ فَشَكَرَ اللَّهُ لَهُ، فَغَفَرَ لَهُ ‏\"‏‏.‏ قَالُوا يَا رَسُولَ اللَّهِ، وَإِنَّ لَنَا فِي الْبَهَائِمِ أَجْرًا قَالَ ‏\"‏ فِي كُلِّ كَبِدٍ رَطْبَةٍ أَجْرٌ ‏\"‏‏.‏ تَابَعَهُ حَمَّادُ بْنُ سَلَمَةَ وَالرَّبِيعُ بْنُ مُسْلِمٍ عَنْ مُحَمَّدِ بْنِ زِيَادٍ‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-11-29"
+    },
+    {
+     "ref": "Sahih al-Bukhari 6009",
+     "url": "https://sunnah.com/bukhari:6009",
+     "grade": "sahih (Bukhari)",
+     "wording": "English per sunnah.com (final sentence)",
+     "arabic": "حَدَّثَنَا إِسْمَاعِيلُ، حَدَّثَنِي مَالِكٌ، عَنْ سُمَىٍّ، مَوْلَى أَبِي بَكْرٍ عَنْ أَبِي صَالِحٍ السَّمَّانِ، عَنْ أَبِي هُرَيْرَةَ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏\"‏ بَيْنَمَا رَجُلٌ يَمْشِي بِطَرِيقٍ اشْتَدَّ عَلَيْهِ الْعَطَشُ، فَوَجَدَ بِئْرًا فَنَزَلَ فِيهَا فَشَرِبَ ثُمَّ خَرَجَ، فَإِذَا كَلْبٌ يَلْهَثُ يَأْكُلُ الثَّرَى مِنَ الْعَطَشِ فَقَالَ الرَّجُلُ لَقَدْ بَلَغَ هَذَا الْكَلْبَ مِنَ الْعَطَشِ مِثْلُ الَّذِي كَانَ بَلَغَ بِي، فَنَزَلَ الْبِئْرَ فَمَلأَ خُفَّهُ، ثُمَّ أَمْسَكَهُ بِفِيهِ، فَسَقَى الْكَلْبَ، فَشَكَرَ اللَّهُ لَهُ فَغَفَرَ لَهُ ‏\"‏‏.‏ قَالُوا يَا رَسُولَ اللَّهِ وَإِنَّ لَنَا فِي الْبَهَائِمِ أَجْرًا‏.‏ فَقَالَ ‏\"‏ فِي كُلِّ ذَاتِ كَبِدٍ رَطْبَةٍ أَجْرٌ ‏\"‏‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-11-29"
+    }
+   ],
+   "lines": [
+    {
+     "text": "A man was forgiven… because of a thirsty dog 🐕",
+     "text2": "ایک شخص کی بخشش… ایک پیاسے {کتے} کی وجہ سے",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "amb": [
+      "wind",
+      "pant"
+     ],
+     "claim": "interpretation",
+     "scene": "thirsty_dog",
+     "say_ur": "ایک شخص کی بخشش ہو گئی… صرف ایک پیاسے کتے کی وجہ سے۔"
+    },
+    {
+     "text": "The Prophet ﷺ told this story:",
+     "text2": "رسول اللہ ﷺ نے یہ واقعہ بیان فرمایا:",
+     "beat": "said",
+     "amb": [
+      "wind"
+     ],
+     "scene": "thirsty_dog",
+     "say_ur": "رسول اللہ صلی اللہ علیہ وسلم نے یہ واقعہ بیان فرمایا:"
+    },
+    {
+     "text": "“While a man was walking he felt {thirsty} and went down a well and drank water from it.”",
+     "text2": "”ایک شخص چل رہا تھا، اسے سخت {پیاس} لگی، وہ کنویں میں اترا اور پانی پیا“",
+     "beat": "walk",
+     "sfx": "steps",
+     "amb": [
+      "wind",
+      "water"
+     ],
+     "text0": "بَيْنَا رَجُلٌ يَمْشِي فَاشْتَدَّ عَلَيْهِ الْعَطَشُ، فَنَزَلَ بِئْرًا فَشَرِبَ مِنْهَا",
+     "text0_ref": "Sahih al-Bukhari 2363",
+     "scene": "thirsty_dog",
+     "say_ur": "ایک شخص چل رہا تھا، اسے سخت پیاس لگی، وہ کنویں میں اترا اور پانی پیا۔"
+    },
+    {
+     "text": "“On coming out of it, he saw a dog {panting} and eating mud because of excessive thirst.”",
+     "text2": "”باہر نکلا تو ایک کتا پیاس سے {ہانپ} رہا تھا اور گیلی مٹی چاٹ رہا تھا“",
+     "beat": "dog",
+     "mood": "heavy",
+     "amb": [
+      "pant",
+      "wind"
+     ],
+     "text0": "فَإِذَا هُوَ بِكَلْبٍ يَلْهَثُ، يَأْكُلُ الثَّرَى مِنَ الْعَطَشِ",
+     "text0_ref": "Sahih al-Bukhari 2363",
+     "scene": "thirsty_dog",
+     "say_ur": "باہر نکلا تو دیکھا، ایک کتا پیاس سے ہانپ رہا ہے، اور گیلی مٹی چاٹ رہا ہے۔"
+    },
+    {
+     "text": "The man said, ‘This (dog) is suffering from the same problem as that of mine.’",
+     "text2": "”اس کتے کو بھی ویسی ہی پیاس لگی ہے جیسی مجھے لگی تھی“",
+     "beat": "says",
+     "speak": false,
+     "hold": 4.8,
+     "amb": [
+      "pant"
+     ],
+     "bg": [
+      {
+       "clip": "clips/bg/bg_man_dog_00.wav",
+       "at": 0.5,
+       "pan": -0.2,
+       "gain": -3.0
+      }
+     ],
+     "text0": "لَقَدْ بَلَغَ هَذَا مِثْلُ الَّذِي بَلَغَ بِي",
+     "text0_ref": "Sahih al-Bukhari 2363",
+     "scene": "thirsty_dog",
+     "silent_dur": 4.6
+    },
+    {
+     "text": "“So he (went down the well), filled his {shoe} with water, caught hold of it with his teeth and climbed up and watered the dog.”",
+     "text2": "”اس نے {موزہ} پانی سے بھرا، منہ میں پکڑا، اوپر چڑھا اور کتے کو پلایا“",
+     "beat": "shoe",
+     "amb": [
+      "water"
+     ],
+     "text0": "فَمَلأَ خُفَّهُ ثُمَّ أَمْسَكَهُ بِفِيهِ، ثُمَّ رَقِيَ، فَسَقَى الْكَلْبَ",
+     "text0_ref": "Sahih al-Bukhari 2363",
+     "scene": "thirsty_dog",
+     "say_ur": "وہ پھر کنویں میں اترا، اپنا موزہ پانی سے بھرا، اسے منہ میں پکڑا، اوپر چڑھا، اور کتے کو پانی پلایا۔"
+    },
+    {
+     "text": "“Allah thanked him for his (good) deed and {forgave} him.”",
+     "text2": "”اللہ نے اس کی {قدر} کی اور اسے {بخش} دیا“",
+     "beat": "forgiven",
+     "mood": "hope",
+     "sfx": "rise",
+     "amb": [
+      "lap"
+     ],
+     "hold": 0.6,
+     "text0": "فَشَكَرَ اللَّهُ لَهُ، فَغَفَرَ لَهُ",
+     "text0_ref": "Sahih al-Bukhari 2363",
+     "scene": "thirsty_dog",
+     "say_ur": "اللہ نے اس کی قدر کی… اور اسے بخش دیا۔"
+    },
+    {
+     "text": "The people asked, “Is there a reward for us in serving (the) {animals}?”",
+     "text2": "لوگوں نے پوچھا: کیا {جانوروں} میں بھی ہمارے لیے اجر ہے؟",
+     "beat": "asked",
+     "mood": "question",
+     "amb": [
+      "wind"
+     ],
+     "text0": "وَإِنَّ لَنَا فِي الْبَهَائِمِ أَجْرًا",
+     "text0_ref": "Sahih al-Bukhari 2363",
+     "scene": "thirsty_dog",
+     "say_ur": "لوگوں نے پوچھا: کیا جانوروں میں بھی ہمارے لیے اجر ہے؟"
+    },
+    {
+     "text": "“(Yes) There is a reward for serving any animate ({living being}).”",
+     "text2": "”ہر {جاندار} کی خدمت میں اجر ہے“",
+     "beat": "reward",
+     "mood": "soft",
+     "amb": [
+      "birds"
+     ],
+     "hold": 0.6,
+     "sub": "(Sahih al-Bukhari 2363, 6009)",
+     "text0": "فِي كُلِّ ذَاتِ كَبِدٍ رَطْبَةٍ أَجْرٌ",
+     "text0_ref": "Sahih al-Bukhari 6009",
+     "scene": "thirsty_dog",
+     "say_ur": "آپ صلی اللہ علیہ وسلم نے فرمایا: ہر جاندار کی خدمت میں اجر ہے۔"
+    },
+    {
+     "text": "Put out water for a bird today 🕊️ Comment: In shā’ Allah 👇",
+     "text2": "آج کسی پرندے کے لیے پانی رکھیں، کمنٹ کریں: ان شاء اللہ",
+     "beat": "cta",
+     "mood": "hope",
+     "amb": [
+      "birds"
+     ],
+     "claim": "interpretation",
+     "hold": 0.6,
+     "scene": "thirsty_dog",
+     "say_ur": "آج کسی پرندے کے لیے پانی رکھ دیں، اور کمنٹ میں لکھیں: ان شاء اللہ۔"
+    },
+    {
+     "text": "Follow for a daily reminder 🤍",
+     "text2": "ایسی مزید یاد دہانیوں کے لیے فالو کریں",
+     "beat": "end",
+     "mood": "soft",
+     "hold": 1.0,
+     "claim": "interpretation",
+     "amb": [
+      "birds"
+     ],
+     "scene": "thirsty_dog",
+     "say_ur": "ایسی مزید یاد دہانیوں کے لیے، ینگ اسپیڈ اسلام کو فالو کریں۔"
+    }
+   ],
+   "thumb_t": 33.4
+  }
+ ]
+}
