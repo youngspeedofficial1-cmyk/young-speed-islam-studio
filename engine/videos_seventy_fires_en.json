@@ -1,0 +1,162 @@
+{
+ "videos": [
+  {
+   "name": "seventy_fires_en",
+   "voice_lang": "en",
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "style": "premium_cinematic",
+   "hook_type": "number",
+   "theme": "dark",
+   "topic": "Hellfire is 70 times our fire; the lightest punishment; protect yourself even with half a date (Bukhari 3265, 6561, 6563)",
+   "title": "Only 1 Part of 70",
+   "thumb_title": "Only {1 Part} of 70",
+   "thumb_title_ur": "جہنم کی آگ کا صرف ایک حصہ",
+   "thumb_y": 0.3,
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "sfx": "dramatic",
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#hellfire",
+    "#jahannam",
+    "#sadaqah",
+    "#sunnah",
+    "#muslim"
+   ],
+   "sources": [
+    {
+     "ref": "Sahih al-Bukhari 3265",
+     "url": "https://sunnah.com/bukhari:3265",
+     "grade": "sahih (Bukhari; also Muslim 2843)",
+     "wording": "English per sunnah.com; narrated by Abu Huraira",
+     "arabic": "حَدَّثَنَا إِسْمَاعِيلُ بْنُ أَبِي أُوَيْسٍ، قَالَ حَدَّثَنِي مَالِكٌ، عَنْ أَبِي الزِّنَادِ، عَنِ الأَعْرَجِ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏\"‏ نَارُكُمْ جُزْءٌ مِنْ سَبْعِينَ جُزْءًا مِنْ نَارِ جَهَنَّمَ ‏\"‏‏.‏ قِيلَ يَا رَسُولَ اللَّهِ، إِنْ كَانَتْ لَكَافِيَةً‏.‏ قَالَ ‏\"‏ فُضِّلَتْ عَلَيْهِنَّ بِتِسْعَةٍ وَسِتِّينَ جُزْءًا، كُلُّهُنَّ مِثْلُ حَرِّهَا ‏\"‏‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-11-30"
+    },
+    {
+     "ref": "Sahih al-Bukhari 6561",
+     "url": "https://sunnah.com/bukhari:6561",
+     "grade": "sahih (Bukhari)",
+     "wording": "English per sunnah.com; narrated by An-Nu'man bin Bashir",
+     "arabic": "حَدَّثَنِي مُحَمَّدُ بْنُ بَشَّارٍ، حَدَّثَنَا غُنْدَرٌ، حَدَّثَنَا شُعْبَةُ، قَالَ سَمِعْتُ أَبَا إِسْحَاقَ، قَالَ سَمِعْتُ النُّعْمَانَ، سَمِعْتُ النَّبِيَّ صلى الله عليه وسلم يَقُولُ ‏\n\"‏إِنَّ أَهْوَنَ أَهْلِ النَّارِ عَذَابًا يَوْمَ الْقِيَامَةِ لَرَجُلٌ تُوضَعُ فِي أَخْمَصِ قَدَمَيْهِ جَمْرَةٌ يَغْلِي مِنْهَا دِمَاغُهُ‏\"‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-11-30"
+    },
+    {
+     "ref": "Sahih al-Bukhari 6563",
+     "url": "https://sunnah.com/bukhari:6563",
+     "grade": "sahih (Bukhari)",
+     "wording": "English per sunnah.com; narrated by Adi bin Hatim",
+     "arabic": "حَدَّثَنَا سُلَيْمَانُ بْنُ حَرْبٍ، حَدَّثَنَا شُعْبَةُ، عَنْ عَمْرٍو، عَنْ خَيْثَمَةَ، عَنْ عَدِيِّ بْنِ حَاتِمٍ، أَنَّ النَّبِيَّ صلى الله عليه وسلم ذَكَرَ النَّارَ فَأَشَاحَ بِوَجْهِهِ فَتَعَوَّذَ مِنْهَا، ثُمَّ ذَكَرَ النَّارَ فَأَشَاحَ بِوَجْهِهِ فَتَعَوَّذَ مِنْهَا، ثُمَّ قَالَ ‏\n\"‏ اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ، فَمَنْ لَمْ يَجِدْ فَبِكَلِمَةٍ طَيِّبَةٍ ‏\"‏‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "lines": [
+    {
+     "text": "The fire you know… is only 1 part of 70 🔥",
+     "text2": "یہ آگ، ستر میں سے صرف {ایک} حصہ ہے",
+     "beat": "hook",
+     "mood": "heavy",
+     "sfx": "hit",
+     "amb": [
+      "wind"
+     ],
+     "claim": "interpretation",
+     "scene": "seventy_fires",
+     "say": "The fire you know... is only one part of seventy."
+    },
+    {
+     "text": "The Prophet ﷺ said: “Your (ordinary) fire is one of {70} parts of the (Hell) Fire.”",
+     "text2": "”تمہاری آگ جہنم کی آگ کے {ستر} حصوں میں سے ایک حصہ ہے“",
+     "beat": "q70",
+     "mood": "heavy",
+     "amb": [
+      "wind"
+     ],
+     "text0": "نَارُكُمْ جُزْءٌ مِنْ سَبْعِينَ جُزْءًا مِنْ نَارِ جَهَنَّمَ",
+     "text0_ref": "Sahih al-Bukhari 3265",
+     "scene": "seventy_fires",
+     "say": "The Prophet, peace be upon him, said: Your fire is one of seventy parts of the Hellfire."
+    },
+    {
+     "text": "“The (Hell) Fire has {69} parts more than the ordinary (worldly) fire, each part is as hot as this (worldly) fire.”",
+     "text2": "”وہ اس سے {انہتر} درجے زیادہ ہے، ہر درجہ اسی جتنا گرم“",
+     "beat": "q69",
+     "mood": "firm",
+     "sfx": "rise",
+     "amb": [
+      "wind"
+     ],
+     "text0": "فُضِّلَتْ عَلَيْهِنَّ بِتِسْعَةٍ وَسِتِّينَ جُزْءًا، كُلُّهُنَّ مِثْلُ حَرِّهَا",
+     "text0_ref": "Sahih al-Bukhari 3265",
+     "scene": "seventy_fires",
+     "say": "Hellfire has sixty-nine parts more. Each part, as hot as this fire."
+    },
+    {
+     "text": "The least punished: “a man under whose arch of the feet a smoldering {ember} will be placed so that his brain will boil because of it.”",
+     "text2": "”جس کے پاؤں کے نیچے ایک {انگارہ} رکھا جائے گا، جس سے اس کا دماغ کھولے گا“",
+     "beat": "ember",
+     "mood": "heavy",
+     "sfx": "heart",
+     "amb": [
+      "wind"
+     ],
+     "text0": "لَرَجُلٌ تُوضَعُ فِي أَخْمَصِ قَدَمَيْهِ جَمْرَةٌ يَغْلِي مِنْهَا دِمَاغُهُ",
+     "text0_ref": "Sahih al-Bukhari 6561",
+     "scene": "seventy_fires",
+     "say": "And the lightest punishment? A man with a burning ember under his feet, and his brain boils because of it."
+    },
+    {
+     "text": "That is the {lightest}. 😔",
+     "text2": "اور یہ… سب سے {ہلکا} عذاب ہے",
+     "beat": "lightest",
+     "mood": "heavy",
+     "sfx": "heart",
+     "claim": "interpretation",
+     "hold": 0.9,
+     "scene": "seventy_fires",
+     "say": "That... is the lightest."
+    },
+    {
+     "text": "“Protect yourselves from the Hell-Fire, even if with one {half of a date}…”",
+     "text2": "”آگ سے بچو، چاہے کھجور کے {ایک ٹکڑے} سے“",
+     "beat": "date",
+     "mood": "hope",
+     "amb": [
+      "wind"
+     ],
+     "text0": "اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ",
+     "text0_ref": "Sahih al-Bukhari 6563",
+     "scene": "seventy_fires",
+     "say": "He said: Protect yourselves from the Fire, even with half a date."
+    },
+    {
+     "text": "“…and he who cannot afford that, then (let him do so) by (saying) a good, pleasant {word}.”",
+     "text2": "”اور جو یہ بھی نہ پائے، تو {اچھی بات} سے“",
+     "beat": "word",
+     "mood": "hope",
+     "sub": "(Sahih al-Bukhari 3265, 6561, 6563)",
+     "text0": "فَمَنْ لَمْ يَجِدْ فَبِكَلِمَةٍ طَيِّبَةٍ",
+     "text0_ref": "Sahih al-Bukhari 6563",
+     "scene": "seventy_fires",
+     "say": "And if you can't find that, then with a good word."
+    },
+    {
+     "text": "May Allah protect us from the Fire. Comment: Ameen 🤲",
+     "text2": "اللہ ہمیں آگ سے بچائے۔ کمنٹ کریں: آمین",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "hold": 1.4,
+     "scene": "seventy_fires",
+     "say": "May Allah protect us from the Fire. Comment: Ameen."
+    }
+   ]
+  }
+ ]
+}

@@ -87,3 +87,4 @@
   silent so the characters are heard. Clues must come from the hadith text itself.
 - `"hold"` is a MINIMUM line length (max(hold, natural + 0.5)), not an extra pause.
 - More ambience beds: "pant" (dog panting), "lap" (lapping water), "water" (drips/splash in a well). Silent lines: "silent_dur" sets their base length (default 0.9 s + 0.07 s per character of text).
+- English Andrew voice now works from the cloud: push `scripts/<name>.json` ({"videos":[{"name","voice_en":"en-US-AndrewNeural","rate_en":"-16%","lines":[{"say_en"}]}]}); the "Urdu voice relay" workflow (edge-tts) writes `audio/<name>/NN.mp3` in ~40 s. Convert to `clips/<name>/line_NN.wav` (NN from 01) and render with "voice_engine":"clips".

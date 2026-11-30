@@ -1465,3 +1465,165 @@ class ThirstyDog(LightStage):
 
 
 LIGHT_SCENES["thirsty_dog"] = ThirstyDog
+
+
+# ------------------------------------------------------------------ 1 of 70 parts (Bukhari 3265, 6561, 6563) - dark, fearful
+from scenes_batch2 import Stage as _DarkStage  # noqa: E402
+
+
+def draw_flame(d, x, base, hgt, wid, t, seed, heat=1.0, alpha=1.0):
+    """A flickering teardrop flame in three layers (red, orange, yellow-white core)."""
+    if hgt <= 1 or alpha <= 0:
+        return
+    for k, (col, sc) in enumerate((((200, 50, 20), 1.0), ((255, 120, 30), 0.74), ((255, int(lerp(210, 250, heat)), int(lerp(110, 230, heat))), 0.46))):
+        H = hgt * sc * (1 + 0.12 * math.sin(t * 11 + seed * 3 + k))
+        W = wid * sc
+        sway = 0.18 * W * math.sin(t * 7 + seed)
+        pts = []
+        for i in range(13):
+            q = i / 12
+            yy = base - H * q
+            r = W * (math.sin(math.pi * min(1, q * 1.25)) ** 0.8) * (1 - q) ** 0.6
+            pts.append((x + sway * q * q + r, yy))
+        for i in range(12, -1, -1):
+            q = i / 12
+            yy = base - H * q
+            r = W * (math.sin(math.pi * min(1, q * 1.25)) ** 0.8) * (1 - q) ** 0.6
+            pts.append((x + sway * q * q - r, yy))
+        d.polygon(pts, fill=col + (int(235 * alpha),))
+
+
+class SeventyFires(_DarkStage):
+    """Bukhari 3265 / 6561 / 6563, fearful (dark theme). One campfire becomes 1 of 70 flames; all 70 flare white-hot;
+    darkness; a lone figure stands on two glowing embers; then half a date and a good word become a shield of light.
+    Beats: hook, said, q70, q69, light, ember, lightest, turned, date, word, cta, end."""
+    text_y = 0.24
+    text_zone = (0.165, 0.40)
+    ambience = "night_room"
+
+    def build(self):
+        w, h, u, rng = self.w, self.h, self.u, self.rng
+        self.base = vgrad(w, h, [(0, (8, 6, 8)), (0.55, (22, 12, 12)), (0.86, (40, 16, 12)), (1, (12, 6, 6))])
+        self.gy = h * 0.86
+        self.embers = [(rng.uniform(-1, 1), rng.uniform(0, 1), rng.uniform(0.5, 1.4)) for _ in range(40)]
+        self.seeds = [rng.uniform(0, 10) for _ in range(70)]
+        self.f_cnt = self.font("Lora.ttf", 96)
+        self.f_lab = self.font("Lora.ttf", 34)
+
+    def frame(self, t):
+        w, h, u = self.w, self.h, self.u
+        T = {k: self.bt(k) for k in ("hook", "said", "q70", "q69", "light", "ember", "lightest", "turned", "date", "word", "cta", "end")}
+        if T["hook"] > 1e8:
+            T["hook"] = 3.0
+        if T["q70"] > 1e8:
+            T["q70"] = T["said"]
+        T["light"] = min(T["light"], T["ember"] - 0.5)          # short cut: no separate "light"/"turned" lines
+        T["turned"] = min(T["turned"], T["date"] - 0.6)
+        im = to_img(self.base); d = ImageDraw.Draw(im, "RGBA")
+        glow = Image.new("L", (w, h), 0); dg = ImageDraw.Draw(glow)
+        gy = self.gy
+        self.floor(d, gy, col=(18, 10, 10), line=(70, 36, 26))
+        # ---------------- the grid of 70
+        cols, rows = 7, 10
+        x0g, x1g, y0g, y1g = w * 0.12, w * 0.88, h * 0.46, gy - 10 * u
+        cw, ch = (x1g - x0g) / cols, (y1g - y0g) / rows
+        grid_on = t >= T["q70"] and t < T["light"] + 1.0
+        fade_g = 1 - ease((t - T["light"]) / 0.9) if t > T["light"] else 1.0
+        heat = ease((t - T["q69"]) / 1.2) if t > T["q69"] else 0.0
+        # campfire: big in the centre, then shrinks into cell 0
+        shrink = ease((t - T["q70"]) / 0.8) if t > T["q70"] else 0.0
+        if t < T["light"] + 1.0:
+            cx = lerp(w * 0.5, x0g + cw * 0.5, shrink); base = lerp(gy, y0g + ch * 0.95, shrink)
+            hgt = lerp(300 * u, ch * 0.9, shrink); wid = lerp(110 * u, cw * 0.32, shrink)
+            a = ease((t - T["hook"] + 0.2) / 0.6) * fade_g
+            if shrink < 1:                                     # logs
+                for k in (-1, 1):
+                    d.line([(cx - 90 * u * k * (1 - shrink), base + 4 * u), (cx + 70 * u * k * (1 - shrink), base - 26 * u * (1 - shrink))], fill=(70, 40, 24, int(255 * a * (1 - shrink))), width=max(3, int(20 * u * (1 - shrink))))
+            draw_flame(d, cx, base, hgt * (1 + 0.6 * heat), wid * (1 + 0.3 * heat), t, 0.3, heat, a)
+            dg.ellipse([cx - hgt * 0.9, base - hgt * 1.4, cx + hgt * 0.9, base + hgt * 0.2], fill=int((150 + 80 * heat) * a))
+            if shrink < 1:
+                for rx, rp, sp in self.embers[:24]:                 # rising sparks
+                    q = (rp + (t - 3) * 0.25 * sp) % 1
+                    ex = cx + rx * 90 * u + 40 * u * math.sin(q * 8 + rp * 5); ey = base - q * 620 * u
+                    aa = math.sin(math.pi * q) * a * (1 - shrink)
+                    d.ellipse([ex - 4 * u, ey - 4 * u, ex + 4 * u, ey + 4 * u], fill=(255, 170, 70, int(230 * aa)))
+        if grid_on:
+            n_on = 1 + int(69 * ease((t - T["q70"] - 0.7) / 3.0)) if t > T["q70"] + 0.7 else 1
+            for i in range(1, n_on):
+                r_, c_ = divmod(i, cols)
+                fx = x0g + cw * (c_ + 0.5); fb = y0g + ch * (r_ + 0.95)
+                draw_flame(d, fx, fb, ch * 0.9 * (1 + 0.6 * heat), cw * 0.32 * (1 + 0.3 * heat), t, self.seeds[i], heat, fade_g)
+                dg.ellipse([fx - cw * 0.6, fb - ch * 1.2, fx + cw * 0.6, fb + ch * 0.2], fill=int((70 + 90 * heat) * fade_g))
+            # counter
+            ca = ease((t - T["q70"] - 0.6) / 0.4) * fade_g
+            d.text((w * 0.5, h * 0.425), f"{n_on} / 70", font=self.f_cnt, fill=(255, 210, 160, int(255 * ca)), anchor="mm")
+            if heat > 0:                                            # red-hot wash and shimmer
+                d.rectangle([0, 0, w, h], fill=(120, 20, 10, int(70 * heat * fade_g)))
+        # ---------------- the lightest punishment: a lone figure on two embers
+        if t > T["ember"] - 0.3 and t < T["turned"] + 0.8:
+            a = ease((t - T["ember"] + 0.3) / 0.8) * (1 - ease((t - T["turned"]) / 0.8))
+            cx = w * 0.5
+            for k in (-1, 1):
+                ex = cx + k * 26 * u
+                pul = 0.75 + 0.25 * math.sin(t * 6 + k)
+                d.ellipse([ex - 34 * u, gy - 14 * u, ex + 34 * u, gy + 10 * u], fill=(255, int(110 + 60 * pul), 40, int(255 * a)))
+                dg.ellipse([ex - 90 * u, gy - 120 * u, ex + 90 * u, gy + 40 * u], fill=int(200 * a * pul))
+            for k in range(6):                                       # heat rising through the body
+                yy0 = gy - 30 * u - k * 70 * u
+                pts = [(cx + 60 * u * math.sin((t * 3 + k) + j * 0.7) * 0.25 + (j - 6) * 14 * u * 0.3, yy0 - j * 9 * u) for j in range(13)]
+                d.line(pts, fill=(255, 140, 70, int(70 * a)), width=max(1, int(3 * u)))
+            p = dict(POSES["stand"]); p["head"] = -6 + 4 * math.sin(t * 2)
+            dg.ellipse([cx - 260 * u, gy - 560 * u, cx + 260 * u, gy + 20 * u], fill=int(70 * a))      # red backlight
+            self.fig(im, cx, gy, p, 1.75, col=(150, 84, 64), alpha=a)
+            d = ImageDraw.Draw(im, "RGBA")
+            hx, hy = cx, gy - 1.75 * u * (146 + 112 + 26)
+            hp = 0.5 + 0.5 * math.sin(t * 5)
+            dg.ellipse([hx - 70 * u, hy - 70 * u, hx + 70 * u, hy + 70 * u], fill=int(150 * a * (0.6 + 0.4 * hp) * ease((t - T["ember"] - 1.5) / 1.5)))
+            if t > T["lightest"]:                                    # closing darkness
+                k = ease((t - T["lightest"]) / 1.5)
+                vg = Image.new("L", (w, h), 0); dv = ImageDraw.Draw(vg)
+                dv.ellipse([w * 0.5 - w * (0.9 - 0.3 * k), h * 0.62 - h * (0.6 - 0.2 * k), w * 0.5 + w * (0.9 - 0.3 * k), h * 0.62 + h * (0.6 - 0.2 * k)], fill=255)
+                vg = vg.filter(ImageFilter.GaussianBlur(120 * u))
+                dark = Image.new("RGB", (w, h), (0, 0, 0))
+                im = Image.composite(im, dark, vg.point(lambda v, k=k: int(255 - (255 - v) * (0.5 + 0.4 * k))))
+                d = ImageDraw.Draw(im, "RGBA")
+        # ---------------- the turn: distant fire below, then the half date and the good word as a shield
+        if t > T["turned"]:
+            a = ease((t - T["turned"]) / 1.0)
+            fade_fire = 1 - 0.7 * ease((t - T["cta"]) / 1.5)
+            for i in range(9):                                       # a wall of fire at the bottom
+                fx = w * (i + 0.5) / 9
+                draw_flame(d, fx, h, 200 * u, 70 * u, t, i * 1.3, 0.4, a * fade_fire)
+            dg.rectangle([0, h - 260 * u, w, h], fill=int(150 * a * fade_fire * (1 - 0.7 * (ease((t - T['date']) / 0.8) if t > T['date'] else 0))))
+        if t > T["date"] - 0.2:
+            a = ease((t - T["date"] + 0.2) / 0.7)
+            cx, cy = w * 0.5, h * 0.53
+            sh = 1.7 * (1 + 0.04 * math.sin(t * 3))
+            # half a date: an oval cut lengthwise, with its stone groove
+            d.chord([cx - 46 * u * sh, cy - 80 * u * sh, cx + 46 * u * sh, cy + 80 * u * sh], 90, 270, fill=(122, 66, 34, int(255 * a)))
+            d.ellipse([cx - 20 * u * sh, cy - 62 * u * sh, cx + 4 * u, cy + 62 * u * sh], fill=(196, 138, 78, int(255 * a)))
+            d.line([(cx - 8 * u * sh, cy - 50 * u * sh), (cx - 8 * u * sh, cy + 50 * u * sh)], fill=(120, 70, 40, int(255 * a)), width=max(2, int(5 * u)))
+            dg.ellipse([cx - 150 * u, cy - 170 * u, cx + 150 * u, cy + 170 * u], fill=int(160 * a))
+            # the shield of light forming over a person
+            sk = ease((t - T["date"] - 0.8) / 1.0)
+            px = w * 0.5
+            if sk > 0:
+                d.arc([px - 300 * u, gy - 650 * u, px + 300 * u, gy + 120 * u], 180, 360, fill=(255, 236, 190, int(200 * sk)), width=max(3, int(8 * u)))
+                dg.ellipse([px - 330 * u, gy - 680 * u, px + 330 * u, gy + 140 * u], fill=int(60 * sk))
+            if t > T["word"]:                                        # the good word: a bubble with a heart, the shield brightens
+                wk = ease((t - T["word"]) / 0.6)
+                bx, by = w * 0.72, h * 0.50
+                d.ellipse([bx - 70 * u, by - 52 * u, bx + 70 * u, by + 52 * u], fill=(255, 250, 240, int(230 * wk)))
+                d.polygon([(bx - 30 * u, by + 40 * u), (bx - 54 * u, by + 80 * u), (bx - 4 * u, by + 48 * u)], fill=(255, 250, 240, int(230 * wk)))
+                k2 = 26 * u
+                pts = [(bx + 16 * math.sin(q) ** 3 * k2 / 16, by - (13 * math.cos(q) - 5 * math.cos(2 * q) - 2 * math.cos(3 * q) - math.cos(4 * q)) * k2 / 16) for q in np.linspace(0, math.tau, 40)]
+                d.polygon(pts, fill=(222, 92, 104, int(255 * wk)))
+                d.arc([px - 320 * u, gy - 680 * u, px + 320 * u, gy + 130 * u], 180, 360, fill=(255, 246, 220, int(160 * wk)), width=max(2, int(5 * u)))
+            pa = ease((t - T["date"] - 0.4) / 0.8)
+            pose = _mix(POSES["stand"], _POSE_DUA, ease((t - T["cta"]) / 0.9)) if t > T["cta"] else POSES["stand"]
+            self.fig(im, px, gy, pose, 1.5, col=(250, 232, 196), alpha=pa)
+        col = (255, 120, 60) if t < T["date"] else (255, 214, 150)
+        return self.finish(im, glow, col=col, blur=26, t=t)
+
+
+LIGHT_SCENES["seventy_fires"] = SeventyFires

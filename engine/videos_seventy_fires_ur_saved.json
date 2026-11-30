@@ -1,0 +1,97 @@
+{
+ "videos": [
+  {
+   "name": "seventy_fires_ur",
+   "voice_lang": "ur",
+   "status": "saved for later - not rendered yet (user chose the English version first)",
+   "voice_note": "Urdu: OmniVoice clone of the creator's voice; clips in repo audio/seventy_fires_ur/NN.wav (lines 00-10)",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "style": "premium_cinematic",
+   "hook_type": "number",
+   "theme": "dark",
+   "topic": "Hellfire is 70 times our fire; the lightest punishment; protect yourself even with half a date (Bukhari 3265, 6561, 6563)",
+   "title": "Only 1 Part of 70",
+   "thumb_title": "Only {1 Part} of 70",
+   "thumb_title_ur": "جہنم کی آگ کا صرف ایک حصہ",
+   "thumb_y": 0.3,
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "sfx": "dramatic",
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#hellfire",
+    "#jahannam",
+    "#sadaqah",
+    "#sunnah",
+    "#muslim"
+   ],
+   "sources": [
+    {
+     "ref": "Sahih al-Bukhari 3265",
+     "url": "https://sunnah.com/bukhari:3265",
+     "grade": "sahih (Bukhari; also Muslim 2843)",
+     "wording": "English per sunnah.com; narrated by Abu Huraira",
+     "arabic": "حَدَّثَنَا إِسْمَاعِيلُ بْنُ أَبِي أُوَيْسٍ، قَالَ حَدَّثَنِي مَالِكٌ، عَنْ أَبِي الزِّنَادِ، عَنِ الأَعْرَجِ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏\"‏ نَارُكُمْ جُزْءٌ مِنْ سَبْعِينَ جُزْءًا مِنْ نَارِ جَهَنَّمَ ‏\"‏‏.‏ قِيلَ يَا رَسُولَ اللَّهِ، إِنْ كَانَتْ لَكَافِيَةً‏.‏ قَالَ ‏\"‏ فُضِّلَتْ عَلَيْهِنَّ بِتِسْعَةٍ وَسِتِّينَ جُزْءًا، كُلُّهُنَّ مِثْلُ حَرِّهَا ‏\"‏‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-11-30"
+    },
+    {
+     "ref": "Sahih al-Bukhari 6561",
+     "url": "https://sunnah.com/bukhari:6561",
+     "grade": "sahih (Bukhari)",
+     "wording": "English per sunnah.com; narrated by An-Nu'man bin Bashir",
+     "arabic": "حَدَّثَنِي مُحَمَّدُ بْنُ بَشَّارٍ، حَدَّثَنَا غُنْدَرٌ، حَدَّثَنَا شُعْبَةُ، قَالَ سَمِعْتُ أَبَا إِسْحَاقَ، قَالَ سَمِعْتُ النُّعْمَانَ، سَمِعْتُ النَّبِيَّ صلى الله عليه وسلم يَقُولُ ‏\n\"‏إِنَّ أَهْوَنَ أَهْلِ النَّارِ عَذَابًا يَوْمَ الْقِيَامَةِ لَرَجُلٌ تُوضَعُ فِي أَخْمَصِ قَدَمَيْهِ جَمْرَةٌ يَغْلِي مِنْهَا دِمَاغُهُ‏\"‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-11-30"
+    },
+    {
+     "ref": "Sahih al-Bukhari 6563",
+     "url": "https://sunnah.com/bukhari:6563",
+     "grade": "sahih (Bukhari)",
+     "wording": "English per sunnah.com; narrated by Adi bin Hatim",
+     "arabic": "حَدَّثَنَا سُلَيْمَانُ بْنُ حَرْبٍ، حَدَّثَنَا شُعْبَةُ، عَنْ عَمْرٍو، عَنْ خَيْثَمَةَ، عَنْ عَدِيِّ بْنِ حَاتِمٍ، أَنَّ النَّبِيَّ صلى الله عليه وسلم ذَكَرَ النَّارَ فَأَشَاحَ بِوَجْهِهِ فَتَعَوَّذَ مِنْهَا، ثُمَّ ذَكَرَ النَّارَ فَأَشَاحَ بِوَجْهِهِ فَتَعَوَّذَ مِنْهَا، ثُمَّ قَالَ ‏\n\"‏ اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ، فَمَنْ لَمْ يَجِدْ فَبِكَلِمَةٍ طَيِّبَةٍ ‏\"‏‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-11-30"
+    }
+   ],
+   "lines": [
+    {
+     "say_ur": "جو آگ آپ جانتے ہیں… وہ صرف ستر حصوں میں سے ایک حصہ ہے۔"
+    },
+    {
+     "say_ur": "رسول اللہ صلی اللہ علیہ وسلم نے فرمایا:"
+    },
+    {
+     "say_ur": "تمہاری یہ آگ، جہنم کی آگ کے ستر حصوں میں سے ایک حصہ ہے۔"
+    },
+    {
+     "say_ur": "صحابہ نے عرض کیا: یہی کافی تھی۔ فرمایا: وہ اس سے انہتر درجے زیادہ ہے، ہر درجہ اسی جتنا گرم۔"
+    },
+    {
+     "say_ur": "اور جہنم کا سب سے ہلکا عذاب؟"
+    },
+    {
+     "say_ur": "ایک شخص کے پاؤں کے تلووں کے نیچے ایک انگارہ رکھا جائے گا، جس سے اس کا دماغ کھولنے لگے گا۔"
+    },
+    {
+     "say_ur": "اور یہ… سب سے ہلکا عذاب ہے۔"
+    },
+    {
+     "say_ur": "نبی کریم صلی اللہ علیہ وسلم نے آگ کا ذکر کیا، چہرہ پھیر لیا، اور اس سے اللہ کی پناہ مانگی۔"
+    },
+    {
+     "say_ur": "پھر فرمایا: آگ سے بچو، چاہے کھجور کے ایک ٹکڑے کے ذریعے ہی سہی۔"
+    },
+    {
+     "say_ur": "اور جس کے پاس یہ بھی نہ ہو، تو اچھی بات کے ذریعے۔"
+    },
+    {
+     "say_ur": "اللہ ہم سب کو جہنم کی آگ سے بچائے۔ کمنٹ میں لکھیں: آمین۔"
+    }
+   ]
+  }
+ ]
+}
