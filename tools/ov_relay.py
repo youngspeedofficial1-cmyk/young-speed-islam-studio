@@ -73,7 +73,7 @@ def main(paths):
             new = {}
             prompt = None
             for i, ln in enumerate(v.get("lines", [])):
-                text = ln.get("say_ur") or ln.get("say")
+                text = ln.get("say_ur") or ln.get("say") or ln.get("say_en")
                 if not text:
                     continue
                 key = hashlib.sha1(json.dumps([text, cfg, ref_text], ensure_ascii=False).encode()).hexdigest()
@@ -87,7 +87,7 @@ def main(paths):
                     print(f"model loaded in {time.time()-t0:.0f}s", flush=True)
                 if ref and prompt is None:
                     prompt = model.create_voice_clone_prompt(ref_audio=str(ROOT / ref), ref_text=ref_text)
-                kw = dict(text=ln.get("say_tts", text), language="ur", num_step=int(v.get("num_step", 32)))
+                kw = dict(text=ln.get("say_tts", text), language=v.get("language", "ur"), num_step=int(v.get("num_step", 32)))
                 if prompt is not None: kw["voice_clone_prompt"] = prompt
                 elif v.get("instruct"): kw["instruct"] = v["instruct"]
                 if ln.get("speed", v.get("speed")): kw["speed"] = float(ln.get("speed", v.get("speed")))

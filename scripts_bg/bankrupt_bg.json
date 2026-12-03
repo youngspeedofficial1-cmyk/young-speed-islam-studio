@@ -1,0 +1,29 @@
+{
+ "videos": [
+  {
+   "name": "bg_harsh_en",
+   "instruct": "male, young adult, low pitch",
+   "language": "en",
+   "num_step": 32,
+   "lines": [
+    {
+     "say_en": "You are worthless!"
+    },
+    {
+     "say_en": "Give me that. It's mine now!"
+    }
+   ]
+  },
+  {
+   "name": "bg_hurt_en",
+   "instruct": "female, young adult, moderate pitch",
+   "language": "en",
+   "num_step": 32,
+   "lines": [
+    {
+     "say_en": "Why would you say that about me?"
+    }
+   ]
+  }
+ ]
+}
