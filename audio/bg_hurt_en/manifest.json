@@ -1,0 +1,16 @@
+{
+ "0": {
+  "file": "00.wav",
+  "text": "Why would you say that about me?",
+  "engine": "omnivoice",
+  "hash": "d70174be080beefa4aaba8e6ce077accf83ed496",
+  "ref": null,
+  "instruct": "female, young adult, moderate pitch",
+  "speed": null,
+  "seed": null,
+  "num_step": 32,
+  "takes": null,
+  "cer": 0.0,
+  "asr": ""
+ }
+}

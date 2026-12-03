@@ -1,0 +1,30 @@
+{
+ "0": {
+  "file": "00.wav",
+  "text": "You are worthless!",
+  "engine": "omnivoice",
+  "hash": "414dd996baf188daf008de0f484f0f9b8b1766d1",
+  "ref": null,
+  "instruct": "male, young adult, low pitch",
+  "speed": null,
+  "seed": null,
+  "num_step": 32,
+  "takes": null,
+  "cer": 0.0,
+  "asr": ""
+ },
+ "1": {
+  "file": "01.wav",
+  "text": "Give me that. It's mine now!",
+  "engine": "omnivoice",
+  "hash": "a2063da391a6a1277cbe0e2665eec31768c0db1f",
+  "ref": null,
+  "instruct": "male, young adult, low pitch",
+  "speed": null,
+  "seed": null,
+  "num_step": 32,
+  "takes": null,
+  "cer": 0.0,
+  "asr": ""
+ }
+}
