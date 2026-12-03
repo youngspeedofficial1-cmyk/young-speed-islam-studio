@@ -17,19 +17,19 @@
  },
  "2": {
   "file": "02.mp3",
-  "text": "He said: the bankrupt of my nation comes on the Day of Judgment, with prayer, fasting, and charity.",
+  "text": "He said: the bankrupt of my nation comes on Judgment Day with prayer, fasting and charity.",
   "voice": "en-US-AndrewNeural",
   "rate": "-16%",
   "pitch": "+0Hz",
-  "hash": "7dbcd6c05cda7f3ab4b04060aa3daf2e2fb40b34"
+  "hash": "74c444cc646e470a3f77bcbb5f90c744c913b00c"
  },
  "3": {
   "file": "03.mp3",
-  "text": "But he insulted this one, slandered that one, took this one's wealth, shed that one's blood, and hit this one.",
+  "text": "But he insulted this one, slandered that one, took this one's wealth, shed blood, and hit others.",
   "voice": "en-US-AndrewNeural",
   "rate": "-16%",
   "pitch": "+0Hz",
-  "hash": "51e5c09f86bd0451bcf5287220218ccc7caa155f"
+  "hash": "104c33d73f5a1a2680f81e3fe2120103bda8cc6c"
  },
  "4": {
   "file": "04.mp3",
@@ -49,10 +49,10 @@
  },
  "6": {
   "file": "06.mp3",
-  "text": "So before your tongue or your hand hurts someone, remember who will be holding your good deeds.",
+  "text": "Before you hurt someone, remember: they may be holding your good deeds.",
   "voice": "en-US-AndrewNeural",
   "rate": "-16%",
   "pitch": "+0Hz",
-  "hash": "117400747d4ec0003bcc4c81761d7b3a195d2f63"
+  "hash": "5261ccb949cbb58c12a159c80c76cf1f9cce18f9"
  }
 }
