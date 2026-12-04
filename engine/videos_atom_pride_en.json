@@ -1,0 +1,139 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "sfx": "dramatic",
+   "thumb_y": 0.3,
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay; characters: OmniVoice designed voices",
+   "murmur_clips": [
+    "clips/bg/bg_elder_01.wav",
+    "clips/bg/bg_young_02.wav",
+    "clips/bg/bg_middle_02.wav",
+    "clips/bg/bg_woman_00.wav",
+    "clips/bg/bg_woman_01.wav"
+   ],
+   "name": "atom_pride_en",
+   "theme": "light",
+   "hook_type": "bold_claim",
+   "style": "explainer",
+   "topic": "an atom's weight of arrogance (Muslim 91)",
+   "title": "An Atom of Arrogance",
+   "thumb_title": "Smaller Than an {Atom}",
+   "thumb_title_ur": "ذرہ برابر تکبر",
+   "thumb_t": 26.0,
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#arrogance",
+    "#humility",
+    "#heart",
+    "#sunnah",
+    "#muslim"
+   ],
+   "sources": [
+    {
+     "ref": "Sahih Muslim 91",
+     "url": "https://sunnah.com/muslim:91a",
+     "grade": "sahih (Muslim)",
+     "wording": "English per IslamQA 9229 quoting Muslim 91",
+     "arabic": "وَحَدَّثَنَا مُحَمَّدُ بْنُ الْمُثَنَّى، وَمُحَمَّدُ بْنُ بَشَّارٍ، وَإِبْرَاهِيمُ بْنُ دِينَارٍ، جَمِيعًا عَنْ يَحْيَى بْنِ حَمَّادٍ، - قَالَ ابْنُ الْمُثَنَّى حَدَّثَنِي يَحْيَى بْنُ حَمَّادٍ، - أَخْبَرَنَا شُعْبَةُ، عَنْ أَبَانَ بْنِ تَغْلِبَ، عَنْ فُضَيْلٍ الْفُقَيْمِيِّ، عَنْ إِبْرَاهِيمَ النَّخَعِيِّ، عَنْ عَلْقَمَةَ، عَنْ عَبْدِ اللَّهِ بْنِ مَسْعُودٍ، عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏\"‏ لاَ يَدْخُلُ الْجَنَّةَ مَنْ كَانَ فِي قَلْبِهِ مِثْقَالُ ذَرَّةٍ مِنْ كِبْرٍ ‏\"‏ ‏.‏ قَالَ رَجُلٌ إِنَّ الرَّجُلَ يُحِبُّ أَنْ يَكُونَ ثَوْبُهُ حَسَنًا وَنَعْلُهُ حَسَنَةً ‏.‏ قَالَ ‏\"‏ إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ الْكِبْرُ بَطَرُ الْحَقِّ وَغَمْطُ النَّاسِ ‏\"‏ ‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-04"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Something smaller than an {atom}… can keep you out of Paradise. 🔬",
+     "text2": "ایک {ذرہ}… جو جنت سے روک دے",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "claim": "interpretation",
+     "scene": "atom_pride",
+     "say": "Something smaller than an atom, can keep you out of Paradise."
+    },
+    {
+     "text": "The Prophet ﷺ said: “No one who has an {atom's-weight} of arrogance in his heart will enter Paradise.”",
+     "text2": "”جس کے دل میں {ذرہ برابر} تکبر ہو وہ جنت میں نہیں جائے گا“",
+     "beat": "said",
+     "mood": "firm",
+     "text0": "لاَ يَدْخُلُ الْجَنَّةَ مَنْ كَانَ فِي قَلْبِهِ مِثْقَالُ ذَرَّةٍ مِنْ كِبْرٍ",
+     "text0_ref": "Sahih Muslim 91",
+     "scene": "atom_pride",
+     "say": "The Prophet, peace be upon him, said: no one with an atom's weight of arrogance in his heart will enter Paradise."
+    },
+    {
+     "text": "A man said, “O Messenger of Allah, what if a man likes his {clothes} and his shoes to look good?”",
+     "text2": "”ایک شخص نے پوچھا: اگر کوئی اچھے {کپڑے} اور جوتے پسند کرے؟“",
+     "beat": "asked",
+     "mood": "question",
+     "text0": "إِنَّ الرَّجُلَ يُحِبُّ أَنْ يَكُونَ ثَوْبُهُ حَسَنًا وَنَعْلُهُ حَسَنَةً",
+     "text0_ref": "Sahih Muslim 91",
+     "scene": "atom_pride",
+     "say": "A man asked: what if a person likes his clothes and his shoes to look good?"
+    },
+    {
+     "text": "He said, “Allah is Beautiful and loves {beauty}.”",
+     "text2": "”اللہ خوبصورت ہے اور {خوبصورتی} کو پسند کرتا ہے“",
+     "beat": "beauty",
+     "mood": "hope",
+     "text0": "إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ",
+     "text0_ref": "Sahih Muslim 91",
+     "scene": "atom_pride",
+     "say": "He said: Allah is beautiful, and He loves beauty."
+    },
+    {
+     "text": "Sound familiar? 👀",
+     "text2": "کیا یہ جانا پہچانا لگتا ہے؟",
+     "beat": "flash",
+     "speak": false,
+     "silent_dur": 4.6,
+     "hold": 4.8,
+     "mood": "heavy",
+     "claim": "interpretation",
+     "bg": [
+      {
+       "clip": "clips/bg/bgx_youngm_02.wav",
+       "at": 0.3,
+       "pan": -0.3,
+       "gain": -4.0
+      },
+      {
+       "clip": "clips/bg/bgx_youngm_03.wav",
+       "at": 1.9,
+       "pan": -0.3,
+       "gain": -4.0
+      }
+     ],
+     "scene": "atom_pride"
+    },
+    {
+     "text": "“Arrogance means {rejecting the truth} and looking down on people.”",
+     "text2": "”تکبر {حق کو ٹھکرانا} اور لوگوں کو حقیر سمجھنا ہے“",
+     "beat": "define",
+     "mood": "firm",
+     "text0": "الْكِبْرُ بَطَرُ الْحَقِّ وَغَمْطُ النَّاسِ",
+     "text0_ref": "Sahih Muslim 91",
+     "sub": "(Sahih Muslim 91)",
+     "scene": "atom_pride",
+     "say": "Arrogance is rejecting the truth, and looking down on people."
+    },
+    {
+     "text": "Check your heart today. Comment: “Ya Allah, make me humble” 🤲",
+     "text2": "آج اپنا دل دیکھیں۔ کمنٹ کریں: یا اللہ مجھے عاجزی دے",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "hold": 1.2,
+     "scene": "atom_pride",
+     "say": "Check your heart today. Comment: Ya Allah, make me humble."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "sfx": "dramatic",
+   "thumb_y": 0.3,
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay; characters: OmniVoice designed voices",
+   "murmur_clips": [
+    "clips/bg/bg_elder_01.wav",
+    "clips/bg/bg_young_02.wav",
+    "clips/bg/bg_middle_02.wav",
+    "clips/bg/bg_woman_00.wav",
+    "clips/bg/bg_woman_01.wav"
+   ],
+   "name": "word_chasm_en",
+   "theme": "dark",
+   "hook_type": "bold_claim",
+   "style": "premium_cinematic",
+   "topic": "a word said thoughtlessly drops a person into the Fire (Bukhari 6477, Muslim 2988; Qaf 50:18)",
+   "title": "One Word",
+   "thumb_title": "One {Word} Can Drop You",
+   "thumb_title_ur": "ایک بات… جو آگ میں گرا دے",
+   "thumb_t": 11.5,
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#tongue",
+    "#speakgood",
+    "#akhirah",
+    "#sunnah",
+    "#muslim"
+   ],
+   "sources": [
+    {
+     "ref": "Sahih al-Bukhari 6477",
+     "url": "https://sunnah.com/bukhari:6477",
+     "grade": "sahih (agreed upon)",
+     "wording": "English per sunnah.com Riyad as-Salihin 1514 (Bukhari & Muslim)",
+     "arabic": "حَدَّثَنِي إِبْرَاهِيمُ بْنُ حَمْزَةَ، حَدَّثَنِي ابْنُ أَبِي حَازِمٍ، عَنْ يَزِيدَ، عَنْ مُحَمَّدِ بْنِ إِبْرَاهِيمَ، عَنْ عِيسَى بْنِ طَلْحَةَ التَّيْمِيِّ، عَنْ أَبِي هُرَيْرَةَ، سَمِعَ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ ‏ \"‏ إِنَّ الْعَبْدَ لَيَتَكَلَّمُ بِالْكَلِمَةِ مَا يَتَبَيَّنُ فِيهَا، يَزِلُّ بِهَا فِي النَّارِ أَبْعَدَ مِمَّا بَيْنَ الْمَشْرِقِ ‏\"‏‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-04"
+    },
+    {
+     "ref": "Sahih Muslim 2988",
+     "url": "https://sunnah.com/muslim:2988a",
+     "grade": "sahih (Muslim)",
+     "wording": "Arabic of Muslim's wording (east and west)",
+     "arabic": "حَدَّثَنَا قُتَيْبَةُ بْنُ سَعِيدٍ، حَدَّثَنَا بَكْرٌ، - يَعْنِي ابْنَ مُضَرَ - عَنِ ابْنِ الْهَادِ، عَنْ مُحَمَّدِ، بْنِ إِبْرَاهِيمَ عَنْ عِيسَى بْنِ طَلْحَةَ، عَنْ أَبِي هُرَيْرَةَ، أَنَّهُ سَمِعَ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ ‏ \"‏ إِنَّ الْعَبْدَ لَيَتَكَلَّمُ بِالْكَلِمَةِ يَنْزِلُ بِهَا فِي النَّارِ أَبْعَدَ مَا بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ ‏\"‏ ‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-04"
+    }
+   ],
+   "lines": [
+    {
+     "text": "One sentence. That's all it can take. 💬",
+     "text2": "ایک جملہ… بس اتنا ہی کافی ہے",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "amb": [
+      "wind@-22"
+     ],
+     "claim": "interpretation",
+     "scene": "word_chasm",
+     "say": "One sentence. That is all it can take."
+    },
+    {
+     "text": "The Prophet ﷺ said: “A person utters a word {thoughtlessly}…”",
+     "text2": "”بندہ بغیر سوچے ایک {بات} کہہ دیتا ہے…“",
+     "beat": "said",
+     "mood": "neutral",
+     "amb": [
+      "wind@-22"
+     ],
+     "text0": "إِنَّ الْعَبْدَ لَيَتَكَلَّمُ بِالْكَلِمَةِ مَا يَتَبَيَّنُ فِيهَا",
+     "text0_ref": "Sahih al-Bukhari 6477",
+     "scene": "word_chasm",
+     "say": "The Prophet, peace be upon him, said: a person may say a word without thinking about it..."
+    },
+    {
+     "text": "“…and, as a result of this, he will fall down into the fire of Hell deeper than the distance between the {east and the west}.”",
+     "text2": "”…اور اس کی وجہ سے آگ میں مشرق و مغرب کے فاصلے سے بھی {زیادہ گہرا} گر جاتا ہے“",
+     "beat": "falls",
+     "mood": "heavy",
+     "sfx": "rise",
+     "amb": [
+      "wind@-16"
+     ],
+     "text0": "يَنْزِلُ بِهَا فِي النَّارِ أَبْعَدَ مَا بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ",
+     "text0_ref": "Sahih Muslim 2988",
+     "sub": "(Bukhari 6477, Muslim 2988)",
+     "zone_end": 0.47,
+     "scene": "word_chasm",
+     "say": "and because of it, he falls into the Fire, farther than the distance between the east and the west."
+    },
+    {
+     "text": "A joke… a lie… a word in anger… 👀",
+     "text2": "ایک مذاق… ایک جھوٹ… غصے کی ایک بات…",
+     "beat": "flash",
+     "speak": false,
+     "silent_dur": 4.8,
+     "hold": 5.0,
+     "mood": "heavy",
+     "claim": "interpretation",
+     "amb": [
+      "murmur@-26"
+     ],
+     "bg": [
+      {
+       "clip": "clips/bg/bgx_youngm_00.wav",
+       "at": 0.25,
+       "pan": -0.5,
+       "gain": -4.0
+      },
+      {
+       "clip": "clips/bg/bgx_youngm_01.wav",
+       "at": 1.9,
+       "pan": 0.0,
+       "gain": -4.0
+      },
+      {
+       "clip": "clips/bg/bgx_middlem_00.wav",
+       "at": 3.3,
+       "pan": 0.5,
+       "gain": -3.0
+      }
+     ],
+     "scene": "word_chasm"
+    },
+    {
+     "text": "Allah says: “He [i.e., man] utters no word except that with him is an observer prepared [to record].”",
+     "text2": "”(انسان) منھ سے کوئی لفظ نکال نہیں پاتا مگر کہ اس کے پاس نگہبان تیار ہے.“",
+     "beat": "record",
+     "mood": "firm",
+     "quran": "50:18",
+     "text0": "مَّا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ",
+     "text0_quran": "50:18",
+     "sub": "(Qaf 50:18)",
+     "scene": "word_chasm",
+     "say": "Allah says: Man does not utter any word, except that with him is an observer, prepared to record."
+    },
+    {
+     "text": "So think before you speak. Comment: “I will guard my tongue” 🤐",
+     "text2": "بولنے سے پہلے سوچیں",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "hold": 1.2,
+     "scene": "word_chasm",
+     "say": "So think before you speak. Comment: I will guard my tongue."
+    }
+   ]
+  }
+ ]
+}

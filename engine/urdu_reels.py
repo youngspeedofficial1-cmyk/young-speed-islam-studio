@@ -52,6 +52,8 @@ SCENES.update(TOPIC_SCENES)
 SCENES.update(EXPLAINER_SCENES)
 SCENES.update(BATCH2)
 SCENES.update(LIGHT_SCENES)
+from scenes_batch5 import BATCH5  # noqa: E402
+SCENES.update(BATCH5)
 
 # ============================== CONFIG ==============================
 W, H, FPS = 1080, 1920, 30
@@ -922,7 +924,49 @@ def amb_fire(dur, rng):
     return np.stack([x, np.roll(x, 900)], 1) * 0.8
 
 
-AMB_FUNCS = {"whoosh": amb_whoosh, "thud": amb_thud, "fire": amb_fire, "birds": amb_birds, "street": amb_street, "murmur": amb_murmur, "wind": amb_wind,
+def amb_clap(dur, rng):
+    """Applause from a crowd: many short noise claps, swelling in and out."""
+    N = int(dur * SR); out = np.zeros((N, 2))
+    for _ in range(int(dur * 70)):
+        i = int(rng.uniform(0, dur - 0.05) * SR); m = int(0.025 * SR)
+        c = rng.standard_normal(m) * np.exp(-np.arange(m) / (0.004 * SR)); c = c - _lowpass(c, 4)
+        p = rng.uniform(-0.9, 0.9)
+        out[i:i + m] += _pan(c * rng.uniform(0.3, 1.0), p)[: N - i]
+    env = np.sin(np.pi * np.clip(np.arange(N) / N, 0, 1)) ** 0.6
+    out *= env[:, None]
+    out /= np.abs(out).max() + 1e-9
+    return out * 0.8
+
+
+def amb_drop(dur, rng, at=1.35):
+    """Something dropping through a trapdoor: a falling whoosh, then a deep boom."""
+    N = int(dur * SR); out = np.zeros((N, 2))
+    w = amb_whoosh(min(dur, at + 0.6), rng, start=at - 0.2, step=1.0, n=1)
+    out[: len(w)] += w * 0.8
+    i = int((at + 0.25) * SR); m = int(0.9 * SR)
+    if i + m < N:
+        tt = np.arange(m) / SR
+        b = np.sin(2 * np.pi * (60 - 28 * tt / 0.9) * tt) * np.exp(-tt / 0.28)
+        out[i:i + m] += _pan(b, 0.0)
+    out /= np.abs(out).max() + 1e-9
+    return out * 0.9
+
+
+def amb_rain(dur, rng):
+    """Rain: soft wide hiss with scattered drops."""
+    N = int(dur * SR)
+    hiss = rng.standard_normal(N); hiss = hiss - _lowpass(hiss, 12); hiss = _lowpass(hiss, 3)
+    hiss /= np.abs(hiss).max() + 1e-9
+    dr = np.zeros(N)
+    for _ in range(int(dur * 40)):
+        i = int(rng.uniform(0, dur - 0.02) * SR); m = int(0.01 * SR)
+        dr[i:i + m] += rng.standard_normal(m) * np.exp(-np.arange(m) / (0.002 * SR)) * rng.uniform(0.2, 1)
+    x = hiss * 0.5 + dr * 0.5
+    x /= np.abs(x).max() + 1e-9
+    return np.stack([x, np.roll(x, 1500)], 1) * 0.7
+
+
+AMB_FUNCS = {"clap": amb_clap, "drop": amb_drop, "rain": amb_rain, "whoosh": amb_whoosh, "thud": amb_thud, "fire": amb_fire, "birds": amb_birds, "street": amb_street, "murmur": amb_murmur, "wind": amb_wind,
              "pant": amb_pant, "lap": amb_lap, "water": amb_water}
 
 
@@ -1027,8 +1071,18 @@ def build_audio(clips, starts, shots, total, path, breaths=(), cues=()):
     mix = (mix * fade[:, None])[:end]
     raw = path + ".raw.wav"
     save_wav(raw, mix.reshape(-1) * 0.7, ch=2)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
-                    f"loudnorm=I={TARGET_LUFS}:TP=-1.5:LRA=11", "-ar", str(SR), path], check=True)
+    # two-pass loudnorm in linear mode: one gain for the whole mix, so quiet silent scenes don't pull the level down
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-y", "-i", raw, "-af",
+                        f"loudnorm=I={TARGET_LUFS}:TP=-1.5:LRA=20:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    af = f"loudnorm=I={TARGET_LUFS}:TP=-1.5:LRA=20"
+    try:
+        m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+        af += (f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+               f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    except Exception:
+        pass
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", af, "-ar", str(SR), path], check=True)
     os.remove(raw)
 
 
@@ -1445,6 +1499,8 @@ def render_video(spec, verification=None):
         sc_ = SCENES[ln.get("scene") or list(SCENES)[i % len(SCENES)]]
         ty_ = int(H * sc_.text_y) if getattr(sc_, "text_y", None) else TEXT_Y
         z0, z1 = [int(H * v) for v in getattr(sc_, "text_zone", TEXT_ZONE)]
+        if ln.get("zone_end"):
+            z1 = int(H * ln["zone_end"])     # per-line override when the scene leaves room below the default zone
         for s_ in FIT_SCALES:
             c1 = Caption(ln, scale=s_)
             c2 = Caption(ln, lang=ln.get("text2_lang", lang2), scale=SECOND_SCALE * s_, key="text2") if ln.get("text2") else None

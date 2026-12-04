@@ -1,0 +1,155 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "sfx": "dramatic",
+   "thumb_y": 0.3,
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay; characters: OmniVoice designed voices",
+   "murmur_clips": [
+    "clips/bg/bg_elder_01.wav",
+    "clips/bg/bg_young_02.wav",
+    "clips/bg/bg_middle_02.wav",
+    "clips/bg/bg_woman_00.wav",
+    "clips/bg/bg_woman_01.wav"
+   ],
+   "name": "wet_grain_en",
+   "theme": "light",
+   "hook_type": "question",
+   "style": "animated_story",
+   "topic": "the heap of grain with the wet part hidden: whoever cheats is not of us (Muslim 102)",
+   "title": "What Was Underneath?",
+   "thumb_title": "What Was {Underneath}?",
+   "thumb_title_ur": "اوپر خشک… اندر کیا تھا؟",
+   "thumb_t": 14.0,
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#honesty",
+    "#cheating",
+    "#business",
+    "#sunnah",
+    "#muslim"
+   ],
+   "sources": [
+    {
+     "ref": "Sahih Muslim 102",
+     "url": "https://sunnah.com/muslim:102",
+     "grade": "sahih (Muslim)",
+     "wording": "English per sunnah.com Bulugh al-Maram 7/45 (Muslim 102)",
+     "arabic": "وَحَدَّثَنِي يَحْيَى بْنُ أَيُّوبَ، وَقُتَيْبَةُ، وَابْنُ، حُجْرٍ جَمِيعًا عَنْ إِسْمَاعِيلَ بْنِ جَعْفَرٍ، - قَالَ ابْنُ أَيُّوبَ حَدَّثَنَا إِسْمَاعِيلُ، - قَالَ أَخْبَرَنِي الْعَلاَءُ، عَنْ أَبِيهِ، عَنْ أَبِي هُرَيْرَةَ، ‏.‏ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم مَرَّ عَلَى صُبْرَةِ طَعَامٍ فَأَدْخَلَ يَدَهُ فِيهَا فَنَالَتْ أَصَابِعُهُ بَلَلاً فَقَالَ ‏\"‏ مَا هَذَا يَا صَاحِبَ الطَّعَامِ ‏\"‏ ‏.‏ قَالَ أَصَابَتْهُ السَّمَاءُ يَا رَسُولَ اللَّهِ ‏.‏ قَالَ ‏\"‏ أَفَلاَ جَعَلْتَهُ فَوْقَ الطَّعَامِ كَىْ يَرَاهُ النَّاسُ مَنْ غَشَّ فَلَيْسَ مِنِّي ‏\"‏ ‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-04"
+    }
+   ],
+   "lines": [
+    {
+     "text": "At the market… 🌾",
+     "text2": "بازار میں…",
+     "beat": "market",
+     "speak": false,
+     "silent_dur": 3.8,
+     "hold": 4.0,
+     "mood": "neutral",
+     "claim": "interpretation",
+     "amb": [
+      "murmur@-22",
+      "birds@-24"
+     ],
+     "bg": [
+      {
+       "clip": "clips/bg/bgx_middlem_01.wav",
+       "at": 0.3,
+       "pan": 0.4,
+       "gain": -3.0
+      },
+      {
+       "clip": "clips/bg/bgx_youngf_01.wav",
+       "at": 2.7,
+       "pan": -0.4,
+       "gain": -4.0
+      }
+     ],
+     "scene": "wet_grain"
+    },
+    {
+     "text": "The top looked perfect. But what was {underneath}? 🤔",
+     "text2": "اوپر سے بالکل ٹھیک… مگر {اندر} کیا تھا؟",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "amb": [
+      "murmur@-26"
+     ],
+     "claim": "interpretation",
+     "scene": "wet_grain",
+     "say": "The top looked perfect. But what was underneath?"
+    },
+    {
+     "text": "“Allah's Messenger (ﷺ) once came upon a heap of grain, and when he put his hand inside it, his fingers felt some {dampness}.”",
+     "text2": "”رسول اللہ ﷺ غلے کے ڈھیر کے پاس سے گزرے، ہاتھ ڈالا تو انگلیوں کو {نمی} محسوس ہوئی“",
+     "beat": "hand",
+     "mood": "neutral",
+     "amb": [
+      "murmur@-28"
+     ],
+     "text0": "مَرَّ عَلَى صُبْرَةِ طَعَامٍ فَأَدْخَلَ يَدَهُ فِيهَا فَنَالَتْ أَصَابِعُهُ بَلَلاً",
+     "text0_ref": "Sahih Muslim 102",
+     "zone_end": 0.43,
+     "scene": "wet_grain",
+     "say": "The Prophet, peace be upon him, came upon a heap of grain. He put his hand inside, and felt dampness."
+    },
+    {
+     "text": "He asked, “What is this, O owner of the grain?” He replied, “{Rain} had fallen on it, O Allah's Messenger.”",
+     "text2": "”یہ کیا ہے؟“ اس نے کہا: ”اس پر {بارش} ہو گئی تھی“",
+     "beat": "asked",
+     "mood": "question",
+     "amb": [
+      "rain@-18"
+     ],
+     "text0": "مَا هَذَا يَا صَاحِبَ الطَّعَامِ",
+     "text0_ref": "Sahih Muslim 102",
+     "scene": "wet_grain",
+     "say": "He asked: what is this, owner of the grain? He said: rain fell on it, O Messenger of Allah."
+    },
+    {
+     "text": "He said, “Why did you not put it (the damp part) on the top of the foodstuff so that people might {see} it?”",
+     "text2": "”تم نے اسے اوپر کیوں نہ رکھا تاکہ لوگ {دیکھ} لیں؟“",
+     "beat": "should",
+     "mood": "firm",
+     "text0": "أَفَلاَ جَعَلْتَهُ فَوْقَ الطَّعَامِ كَىْ يَرَاهُ النَّاسُ",
+     "text0_ref": "Sahih Muslim 102",
+     "scene": "wet_grain",
+     "say": "He said: why did you not put the damp part on top, so people could see it?"
+    },
+    {
+     "text": "“Whoever {cheats} has nothing to do with me.”",
+     "text2": "”جو {دھوکہ} دے، وہ مجھ سے نہیں“",
+     "beat": "cheats",
+     "mood": "heavy",
+     "sfx": "hit",
+     "text0": "مَنْ غَشَّ فَلَيْسَ مِنِّي",
+     "text0_ref": "Sahih Muslim 102",
+     "sub": "(Sahih Muslim 102)",
+     "hold": 0.8,
+     "scene": "wet_grain",
+     "say": "Whoever cheats, has nothing to do with me."
+    },
+    {
+     "text": "Hidden defects. Fake reviews. Copied answers. Be the same {inside} as outside. 🤍",
+     "text2": "چھپے عیب، جھوٹے ریویو، نقل… اندر باہر ایک جیسے رہیں",
+     "beat": "modern",
+     "mood": "soft",
+     "claim": "interpretation",
+     "hold": 1.2,
+     "scene": "wet_grain",
+     "say": "Hidden defects. Fake reviews. Copied answers. Be the same inside as outside."
+    }
+   ]
+  }
+ ]
+}

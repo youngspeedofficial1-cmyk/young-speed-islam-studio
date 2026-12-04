@@ -1,0 +1,173 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "sfx": "dramatic",
+   "thumb_y": 0.3,
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay; characters: OmniVoice designed voices",
+   "murmur_clips": [
+    "clips/bg/bg_elder_01.wav",
+    "clips/bg/bg_young_02.wav",
+    "clips/bg/bg_middle_02.wav",
+    "clips/bg/bg_woman_00.wav",
+    "clips/bg/bg_woman_01.wav"
+   ],
+   "name": "three_judged_en",
+   "theme": "dark",
+   "hook_type": "number",
+   "style": "premium_cinematic",
+   "topic": "the first three judged on the Day of Judgment: showing off (Muslim 1905)",
+   "title": "The First Three Judged",
+   "thumb_title": "The First {3} Judged",
+   "thumb_title_ur": "سب سے پہلے جن تین کا فیصلہ ہوگا",
+   "thumb_t": 17.0,
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#riya",
+    "#sincerity",
+    "#judgmentday",
+    "#sunnah",
+    "#muslim"
+   ],
+   "sources": [
+    {
+     "ref": "Sahih Muslim 1905",
+     "url": "https://sunnah.com/muslim:1905a",
+     "grade": "sahih (Muslim)",
+     "wording": "English per sunnah.com (lines 1, 3, 6), hadithunlocked (scholar), HadeethEnc 8899 (generous)",
+     "arabic": "حَدَّثَنَا يَحْيَى بْنُ حَبِيبٍ الْحَارِثِيُّ، حَدَّثَنَا خَالِدُ بْنُ الْحَارِثِ، حَدَّثَنَا ابْنُ جُرَيْجٍ، حَدَّثَنِي يُونُسُ بْنُ يُوسُفَ، عَنْ سُلَيْمَانَ بْنِ يَسَارٍ، قَالَ تَفَرَّقَ النَّاسُ عَنْ أَبِي هُرَيْرَةَ، فَقَالَ لَهُ نَاتِلُ أَهْلِ الشَّامِ أَيُّهَا الشَّيْخُ حَدِّثْنَا حَدِيثًا سَمِعْتَهُ مِنْ رَسُولِ اللَّهِ صلى الله عليه وسلم قَالَ نَعَمْ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ ‏ \"‏ إِنَّ أَوَّلَ النَّاسِ يُقْضَى يَوْمَ الْقِيَامَةِ عَلَيْهِ رَجُلٌ اسْتُشْهِدَ فَأُتِيَ بِهِ فَعَرَّفَهُ نِعَمَهُ فَعَرَفَهَا قَالَ فَمَا عَمِلْتَ فِيهَا قَالَ قَاتَلْتُ فِيكَ حَتَّى اسْتُشْهِدْتُ ‏.‏ قَالَ كَذَبْتَ وَلَكِنَّكَ قَاتَلْتَ لأَنْ يُقَالَ جَرِيءٌ ‏.‏ فَقَدْ قِيلَ ‏.‏ ثُمَّ أُمِرَ بِهِ فَسُحِبَ عَلَى وَجْهِهِ حَتَّى أُلْقِيَ فِي النَّارِ وَرَجُلٌ تَعَلَّمَ الْعِلْمَ وَعَلَّمَهُ وَقَرَأَ الْقُرْآنَ فَأُتِيَ بِهِ فَعَرَّفَهُ نِعَمَهُ فَعَرَفَهَا قَالَ فَمَا عَمِلْتَ فِيهَا قَالَ تَعَلَّمْتُ الْعِلْمَ وَعَلَّمْتُهُ وَقَرَأْتُ فِيكَ الْقُرْآنَ ‏.‏ قَالَ كَذَبْتَ وَلَكِنَّكَ تَعَلَّمْتَ الْعِلْمَ لِيُقَالَ عَالِمٌ ‏.‏ وَقَرَأْتَ الْقُرْآنَ لِيُقَالَ هُوَ قَارِئٌ ‏.‏ فَقَدْ قِيلَ ثُمَّ أُمِرَ بِهِ فَسُحِبَ عَلَى وَجْهِهِ حَتَّى أُلْقِيَ فِي النَّارِ ‏.‏ وَرَجُلٌ وَسَّعَ اللَّهُ عَلَيْهِ وَأَعْطَاهُ مِنْ أَصْنَافِ الْمَالِ كُلِّهِ فَأُتِيَ بِهِ فَعَرَّفَهُ نِعَمَهُ فَعَرَفَهَا قَالَ فَمَا عَمِلْتَ فِيهَا قَالَ مَا تَرَكْتُ مِنْ سَبِيلٍ تُحِبُّ أَنْ يُنْفَقَ فِيهَا إِلاَّ أَنْفَقْتُ فِيهَا لَكَ قَالَ كَذَبْتَ وَلَكِنَّكَ فَعَلْتَ لِيُقَالَ هُوَ جَوَادٌ ‏.‏ فَقَدْ قِيلَ ثُمَّ أُمِرَ بِهِ فَسُحِبَ عَلَى وَجْهِهِ ثُمَّ أُلْقِيَ فِي النَّارِ ‏\"‏ ‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-04"
+    }
+   ],
+   "lines": [
+    {
+     "text": "3 people with great deeds… the first to be judged. 😨",
+     "text2": "تین لوگ، بڑے اعمال… اور سب سے پہلے ان کا {فیصلہ}",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "claim": "interpretation",
+     "scene": "three_judged",
+     "say": "Three people with great deeds. And they are the first to be judged."
+    },
+    {
+     "text": "The Prophet ﷺ said: “The first of men (whose case) will be decided on the Day of Judgment will be a man who died as a {martyr}.”",
+     "text2": "”قیامت کے دن سب سے پہلے جس کا فیصلہ ہوگا وہ ایک {شہید} ہوگا“",
+     "beat": "said",
+     "mood": "neutral",
+     "text0": "إِنَّ أَوَّلَ النَّاسِ يُقْضَى يَوْمَ الْقِيَامَةِ عَلَيْهِ رَجُلٌ اسْتُشْهِدَ",
+     "text0_ref": "Sahih Muslim 1905",
+     "scene": "three_judged",
+     "say": "The Prophet, peace be upon him, said: the first to be judged will be a man who was killed fighting."
+    },
+    {
+     "text": "People cheered them on… 👏",
+     "text2": "لوگ ان کی واہ واہ کرتے تھے…",
+     "beat": "flash",
+     "speak": false,
+     "silent_dur": 4.4,
+     "hold": 4.6,
+     "mood": "neutral",
+     "claim": "interpretation",
+     "amb": [
+      "clap@-16",
+      "murmur@-24"
+     ],
+     "bg": [
+      {
+       "clip": "clips/bg/bgx_middlem_02.wav",
+       "at": 0.4,
+       "pan": -0.5,
+       "gain": -2.0
+      },
+      {
+       "clip": "clips/bg/bgx_youngf_00.wav",
+       "at": 1.7,
+       "pan": 0.0,
+       "gain": -2.0
+      },
+      {
+       "clip": "clips/bg/bgx_elderm_00.wav",
+       "at": 3.0,
+       "pan": 0.5,
+       "gain": -2.0
+      }
+     ],
+     "scene": "three_judged"
+    },
+    {
+     "text": "“You fought that you might be called a “{brave} warrior”. And you were called so.”",
+     "text2": "”تم اس لیے لڑے کہ تمہیں {بہادر} کہا جائے، اور کہا گیا“",
+     "beat": "brave",
+     "mood": "firm",
+     "amb": [
+      "drop@-12"
+     ],
+     "text0": "وَلَكِنَّكَ قَاتَلْتَ لأَنْ يُقَالَ جَرِيءٌ فَقَدْ قِيلَ",
+     "text0_ref": "Sahih Muslim 1905",
+     "scene": "three_judged",
+     "say": "Allah will say: you fought so people would call you brave. And they did."
+    },
+    {
+     "text": "“You acquired knowledge so that it would be said that you were a {scholar}; and you read Qur'an so that it would be said that you were a reciter, and it was said.”",
+     "text2": "”تم نے علم اس لیے سیکھا کہ تمہیں {عالم} کہا جائے“",
+     "beat": "scholar",
+     "mood": "firm",
+     "amb": [
+      "drop@-12"
+     ],
+     "text0": "وَلَكِنَّكَ تَعَلَّمْتَ الْعِلْمَ لِيُقَالَ عَالِمٌ",
+     "text0_ref": "Sahih Muslim 1905",
+     "zone_end": 0.43,
+     "scene": "three_judged",
+     "say": "Then the scholar: you learned, so people would call you a scholar."
+    },
+    {
+     "text": "“You did that so it would be said that you were {generous}, and that was said.”",
+     "text2": "”تم نے اس لیے خرچ کیا کہ تمہیں {سخی} کہا جائے، اور کہا گیا“",
+     "beat": "generous",
+     "mood": "firm",
+     "amb": [
+      "drop@-12"
+     ],
+     "text0": "وَلَكِنَّكَ فَعَلْتَ لِيُقَالَ هُوَ جَوَادٌ فَقَدْ قِيلَ",
+     "text0_ref": "Sahih Muslim 1905",
+     "scene": "three_judged",
+     "say": "Then the rich man: you gave, so people would call you generous."
+    },
+    {
+     "text": "“…he will be dragged with his face downward and cast into {Hell}.”",
+     "text2": "”اسے منہ کے بل گھسیٹ کر {آگ} میں ڈال دیا جائے گا“",
+     "beat": "dragged",
+     "mood": "heavy",
+     "sfx": "heart",
+     "amb": [
+      "fire@-18"
+     ],
+     "text0": "ثُمَّ أُمِرَ بِهِ فَسُحِبَ عَلَى وَجْهِهِ حَتَّى أُلْقِيَ فِي النَّارِ",
+     "text0_ref": "Sahih Muslim 1905",
+     "sub": "(Sahih Muslim 1905)",
+     "scene": "three_judged",
+     "say": "Each one is dragged on his face, and thrown into the Fire."
+    },
+    {
+     "text": "Same deeds. Different intention. Who are you really doing it for? 🤍",
+     "text2": "عمل وہی، نیت الگ… آپ کس کے لیے کر رہے ہیں؟",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "hold": 1.2,
+     "scene": "three_judged",
+     "say": "Same deeds. A different intention. Who are you really doing it for?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "sfx": "dramatic",
+   "thumb_y": 0.3,
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay; characters: OmniVoice designed voices",
+   "murmur_clips": [
+    "clips/bg/bg_elder_01.wav",
+    "clips/bg/bg_young_02.wav",
+    "clips/bg/bg_middle_02.wav",
+    "clips/bg/bg_woman_00.wav",
+    "clips/bg/bg_woman_01.wav"
+   ],
+   "name": "two_roads_en",
+   "theme": "light",
+   "hook_type": "question",
+   "style": "explainer",
+   "topic": "truthfulness leads to Paradise, lying leads to the Fire (Bukhari 6094)",
+   "title": "Two Roads",
+   "thumb_title": "Every Lie Is a {Step}",
+   "thumb_title_ur": "ہر جھوٹ ایک قدم ہے",
+   "thumb_t": 26.0,
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#truth",
+    "#lying",
+    "#honesty",
+    "#sunnah",
+    "#muslim"
+   ],
+   "sources": [
+    {
+     "ref": "Sahih al-Bukhari 6094",
+     "url": "https://sunnah.com/bukhari:6094",
+     "grade": "sahih (agreed upon; also Muslim 2607)",
+     "wording": "English per sunnah.com",
+     "arabic": "حَدَّثَنَا عُثْمَانُ بْنُ أَبِي شَيْبَةَ، حَدَّثَنَا جَرِيرٌ، عَنْ مَنْصُورٍ، عَنْ أَبِي وَائِلٍ، عَنْ عَبْدِ اللَّهِ ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ، وَإِنَّ الرَّجُلَ لَيَصْدُقُ حَتَّى يَكُونَ صِدِّيقًا، وَإِنَّ الْكَذِبَ يَهْدِي إِلَى الْفُجُورِ، وَإِنَّ الْفُجُورَ يَهْدِي إِلَى النَّارِ، وَإِنَّ الرَّجُلَ لَيَكْذِبُ، حَتَّى يُكْتَبَ عِنْدَ اللَّهِ كَذَّابًا ‏\"‏‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-04"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Every lie is a step. 🚶 Where does the road end?",
+     "text2": "ہر جھوٹ ایک قدم ہے… راستہ کہاں ختم ہوتا ہے؟",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "amb": [
+      "wind@-24"
+     ],
+     "claim": "interpretation",
+     "scene": "two_roads",
+     "say": "Every lie is a step. Where does the road end?"
+    },
+    {
+     "text": "The Prophet ﷺ said: “Truthfulness leads to righteousness, and righteousness leads to {Paradise}.”",
+     "text2": "”سچ نیکی کی طرف لے جاتا ہے، اور نیکی {جنت} کی طرف“",
+     "beat": "truth",
+     "mood": "hope",
+     "sfx": "steps",
+     "amb": [
+      "birds@-22"
+     ],
+     "text0": "إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ",
+     "text0_ref": "Sahih al-Bukhari 6094",
+     "scene": "two_roads",
+     "say": "The Prophet, peace be upon him, said: truthfulness leads to righteousness, and righteousness leads to Paradise."
+    },
+    {
+     "text": "“And a man keeps on telling the truth until he becomes a {truthful} person.”",
+     "text2": "”آدمی سچ بولتا رہتا ہے یہاں تک کہ {سچا} بن جاتا ہے“",
+     "beat": "truthful",
+     "mood": "hope",
+     "amb": [
+      "birds@-24"
+     ],
+     "text0": "وَإِنَّ الرَّجُلَ لَيَصْدُقُ حَتَّى يَكُونَ صِدِّيقًا",
+     "text0_ref": "Sahih al-Bukhari 6094",
+     "scene": "two_roads",
+     "say": "And a man keeps telling the truth, until he becomes truthful."
+    },
+    {
+     "text": "“Just one small lie…” 👀",
+     "text2": "”بس ایک چھوٹا سا جھوٹ…“",
+     "beat": "flash",
+     "speak": false,
+     "silent_dur": 4.0,
+     "hold": 4.2,
+     "mood": "heavy",
+     "claim": "interpretation",
+     "bg": [
+      {
+       "clip": "clips/bg/bgx_youngm_04.wav",
+       "at": 0.3,
+       "pan": -0.3,
+       "gain": -4.0
+      },
+      {
+       "clip": "clips/bg/bgx_youngm_05.wav",
+       "at": 2.0,
+       "pan": 0.3,
+       "gain": -4.0
+      }
+     ],
+     "scene": "two_roads"
+    },
+    {
+     "text": "“Falsehood leads to Al-Fajur (i.e. wickedness, evil-doing), and Al-Fajur (wickedness) leads to the (Hell) {Fire}”",
+     "text2": "”جھوٹ گناہ کی طرف لے جاتا ہے، اور گناہ {آگ} کی طرف“",
+     "beat": "lie",
+     "mood": "heavy",
+     "sfx": "steps",
+     "amb": [
+      "fire@-20+1.0"
+     ],
+     "text0": "وَإِنَّ الْكَذِبَ يَهْدِي إِلَى الْفُجُورِ، وَإِنَّ الْفُجُورَ يَهْدِي إِلَى النَّارِ",
+     "text0_ref": "Sahih al-Bukhari 6094",
+     "scene": "two_roads",
+     "say": "Lying leads to wickedness, and wickedness leads to the Fire."
+    },
+    {
+     "text": "“and a man may keep on telling lies till he is written before Allah, a {liar}.”",
+     "text2": "”اور آدمی جھوٹ بولتا رہتا ہے یہاں تک کہ اللہ کے ہاں {جھوٹا} لکھ دیا جاتا ہے“",
+     "beat": "liar",
+     "mood": "firm",
+     "amb": [
+      "fire@-22"
+     ],
+     "text0": "وَإِنَّ الرَّجُلَ لَيَكْذِبُ حَتَّى يُكْتَبَ عِنْدَ اللَّهِ كَذَّابًا",
+     "text0_ref": "Sahih al-Bukhari 6094",
+     "sub": "(Sahih al-Bukhari 6094)",
+     "scene": "two_roads",
+     "say": "And a man keeps lying, until he is written with Allah as a liar."
+    },
+    {
+     "text": "Which road are you on today? Comment: truth 🤍",
+     "text2": "آج آپ کس راستے پر ہیں؟ کمنٹ کریں: سچ",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "hold": 1.2,
+     "amb": [
+      "birds@-24"
+     ],
+     "scene": "two_roads",
+     "say": "Which road are you on today? Comment: truth."
+    }
+   ]
+  }
+ ]
+}
