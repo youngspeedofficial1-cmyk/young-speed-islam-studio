@@ -1,0 +1,16 @@
+{
+ "0": {
+  "file": "00.wav",
+  "text": "So generous!",
+  "engine": "omnivoice",
+  "hash": "1133213f78cd58ad2f492ddc76a781e0b0439322",
+  "ref": null,
+  "instruct": "male, elderly, low pitch",
+  "speed": null,
+  "seed": null,
+  "num_step": 32,
+  "takes": null,
+  "cer": 0.0,
+  "asr": ""
+ }
+}

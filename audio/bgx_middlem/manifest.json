@@ -1,0 +1,44 @@
+{
+ "0": {
+  "file": "00.wav",
+  "text": "I hate you!",
+  "engine": "omnivoice",
+  "hash": "cf3d2a2555f01bedeff6872d2a99e38495f18621",
+  "ref": null,
+  "instruct": "male, middle-aged, low pitch",
+  "speed": null,
+  "seed": null,
+  "num_step": 32,
+  "takes": null,
+  "cer": 0.0,
+  "asr": ""
+ },
+ "1": {
+  "file": "01.wav",
+  "text": "Fresh wheat! Best price in the market!",
+  "engine": "omnivoice",
+  "hash": "88ad80aca29cabaa7f3fab3ab066f85727d2e1a7",
+  "ref": null,
+  "instruct": "male, middle-aged, low pitch",
+  "speed": null,
+  "seed": null,
+  "num_step": 32,
+  "takes": null,
+  "cer": 0.0,
+  "asr": ""
+ },
+ "2": {
+  "file": "02.wav",
+  "text": "So brave!",
+  "engine": "omnivoice",
+  "hash": "2fb9b632f1e49437e303fe8dad37fa3f5d3539a2",
+  "ref": null,
+  "instruct": "male, middle-aged, low pitch",
+  "speed": null,
+  "seed": null,
+  "num_step": 32,
+  "takes": null,
+  "cer": 0.0,
+  "asr": ""
+ }
+}
