@@ -1,0 +1,50 @@
+{
+ "1": {
+  "file": "01.mp3",
+  "text": "The top looked perfect. But what was underneath?",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "d9dc834d463eb0453fc843b293024162345d66d7"
+ },
+ "2": {
+  "file": "02.mp3",
+  "text": "The Prophet, peace be upon him, came upon a heap of grain. He put his hand inside, and felt dampness.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "a468e2d2429a752b1b18455da9a387cc3903b63d"
+ },
+ "3": {
+  "file": "03.mp3",
+  "text": "He asked: what is this, owner of the grain? He said: rain fell on it, O Messenger of Allah.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "42559c331a4dd9f95d5a1a4db8a5e561ed0260c7"
+ },
+ "4": {
+  "file": "04.mp3",
+  "text": "He said: why did you not put the damp part on top, so people could see it?",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "ed5552b97f2ced4c9a60d2d4a2775940333610ca"
+ },
+ "5": {
+  "file": "05.mp3",
+  "text": "Whoever cheats, has nothing to do with me.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "0990cad04b197b10bcf9ba78d61ffeb26133f12e"
+ },
+ "6": {
+  "file": "06.mp3",
+  "text": "Hidden defects. Fake reviews. Copied answers. Be the same inside as outside.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "edd0bd8271cd07f06b538b062e13b843f4edf50a"
+ }
+}

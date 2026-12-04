@@ -1,0 +1,42 @@
+{
+ "0": {
+  "file": "00.mp3",
+  "text": "One sentence. That is all it can take.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "328a7545a01bab0c07b3e30c0e07f79ab29fdec6"
+ },
+ "1": {
+  "file": "01.mp3",
+  "text": "The Prophet, peace be upon him, said: a person may say a word without thinking about it...",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "eead796dd596d198e2912bd8d25ee6b858b37887"
+ },
+ "2": {
+  "file": "02.mp3",
+  "text": "and because of it, he falls into the Fire, farther than the distance between the east and the west.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "cba162647dc4092f86c0faf147873a58a37e5a67"
+ },
+ "4": {
+  "file": "04.mp3",
+  "text": "Allah says: Man does not utter any word, except that with him is an observer, prepared to record.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "7106c013778a03b47d4b877c1f2048e24cd9d571"
+ },
+ "5": {
+  "file": "05.mp3",
+  "text": "So think before you speak. Comment: I will guard my tongue.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "e7b4fba947e6e3bb553430b35fbafa683773bcc3"
+ }
+}

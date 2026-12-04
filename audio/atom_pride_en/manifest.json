@@ -1,0 +1,50 @@
+{
+ "0": {
+  "file": "00.mp3",
+  "text": "Something smaller than an atom, can keep you out of Paradise.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "0a4ab7d67e3da967349ef836c475d11f8ee7a98e"
+ },
+ "1": {
+  "file": "01.mp3",
+  "text": "The Prophet, peace be upon him, said: no one with an atom's weight of arrogance in his heart will enter Paradise.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "553c29579b44503b4b5af36b91a392b7e5ca2f56"
+ },
+ "2": {
+  "file": "02.mp3",
+  "text": "A man asked: what if a person likes his clothes and his shoes to look good?",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "35a43d728fbf829f9370d2d4cbc9436c30d207c5"
+ },
+ "3": {
+  "file": "03.mp3",
+  "text": "He said: Allah is beautiful, and He loves beauty.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "009279d420695832ce7701911e2c6caf19dd348f"
+ },
+ "5": {
+  "file": "05.mp3",
+  "text": "Arrogance is rejecting the truth, and looking down on people.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "580805c27f0625876422604e43ab1dc2d2eef498"
+ },
+ "6": {
+  "file": "06.mp3",
+  "text": "Check your heart today. Comment: Ya Allah, make me humble.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "ef2cb313062736fdb7fe532a74f3b170ac7a8496"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "0": {
+  "file": "00.mp3",
+  "text": "Every lie is a step. Where does the road end?",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "84d6187c045df417f805af1493001233c5c731eb"
+ },
+ "1": {
+  "file": "01.mp3",
+  "text": "The Prophet, peace be upon him, said: truthfulness leads to righteousness, and righteousness leads to Paradise.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "bf5abf424af8196ccd146ccb1ad726ba2a90b19e"
+ },
+ "2": {
+  "file": "02.mp3",
+  "text": "And a man keeps telling the truth, until he becomes truthful.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "dba5a725be4c767a031fc8fc09d7abb822f11477"
+ },
+ "4": {
+  "file": "04.mp3",
+  "text": "Lying leads to wickedness, and wickedness leads to the Fire.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "18fb760bf17ccb6888555e38033ad1ff532c93f0"
+ },
+ "5": {
+  "file": "05.mp3",
+  "text": "And a man keeps lying, until he is written with Allah as a liar.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "0da2759dd78797c70a1eab37b459dedc2ee5b52a"
+ },
+ "6": {
+  "file": "06.mp3",
+  "text": "Which road are you on today? Comment: truth.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "30593150c4f6c5d6cb543d680bef261a95e678e2"
+ }
+}
