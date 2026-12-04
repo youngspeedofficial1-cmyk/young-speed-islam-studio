@@ -874,7 +874,55 @@ def amb_water(dur, rng):
     return _pan(out * 0.7, -0.2)
 
 
-AMB_FUNCS = {"birds": amb_birds, "street": amb_street, "murmur": amb_murmur, "wind": amb_wind,
+def amb_whoosh(dur, rng, start=0.45, step=0.267, n=15):
+    """A run of short whooshes (things flying past), one every `step` seconds."""
+    N = int(dur * SR); out = np.zeros((N, 2))
+    for k in range(n):
+        t0 = start + k * step
+        L = 0.32; m = int(L * SR); i = int(t0 * SR)
+        if i + m >= N:
+            break
+        b = rng.standard_normal(m); b = b - _lowpass(b, 6); b = _lowpass(b, 3)
+        env = np.sin(np.pi * np.arange(m) / m) ** 3
+        pan = np.linspace(-0.7, 0.8, m)
+        x = b * env
+        out[i:i + m, 0] += x * np.sqrt((1 - pan) / 2); out[i:i + m, 1] += x * np.sqrt((1 + pan) / 2)
+    out /= np.abs(out).max() + 1e-9
+    return out * 0.8
+
+
+def amb_thud(dur, rng, start=0.8, step=0.18, n=12):
+    """Heavy objects landing one after another (low body + dull click)."""
+    N = int(dur * SR); out = np.zeros(N)
+    for k in range(n):
+        i = int((start + k * step) * SR); m = int(0.35 * SR)
+        if i + m >= N:
+            break
+        tt = np.arange(m) / SR
+        body = np.sin(2 * np.pi * (70 - 30 * tt / 0.35) * tt) * np.exp(-tt / 0.08)
+        click = _lowpass(rng.standard_normal(m), 8) * np.exp(-tt / 0.012) * 0.5
+        out[i:i + m] += (body + click) * (0.7 + 0.3 * rng.random())
+    out /= np.abs(out).max() + 1e-9
+    return _pan(out * 0.9, 0.0)
+
+
+def amb_fire(dur, rng):
+    """A fire: low roar plus crackles."""
+    N = int(dur * SR)
+    roar = _lowpass(rng.standard_normal(N), 90); roar = roar / (np.abs(roar).max() + 1e-9)
+    roar *= 0.7 + 0.3 * np.sin(2 * np.pi * np.arange(N) / SR * 0.7)
+    cr = np.zeros(N); t = 0.0
+    while t < dur - 0.05:
+        i = int(t * SR); m = int(0.02 * SR)
+        c = rng.standard_normal(m) * np.exp(-np.arange(m) / (0.003 * SR)) * rng.uniform(0.3, 1.0)
+        cr[i:i + m] += c
+        t += rng.exponential(0.06)
+    x = roar * 0.8 + cr * 0.6
+    x /= np.abs(x).max() + 1e-9
+    return np.stack([x, np.roll(x, 900)], 1) * 0.8
+
+
+AMB_FUNCS = {"whoosh": amb_whoosh, "thud": amb_thud, "fire": amb_fire, "birds": amb_birds, "street": amb_street, "murmur": amb_murmur, "wind": amb_wind,
              "pant": amb_pant, "lap": amb_lap, "water": amb_water}
 
 
@@ -948,13 +996,22 @@ def build_audio(clips, starts, shots, total, path, breaths=(), cues=()):
                 if i < n:
                     sfx[i:i + len(s_)] += s_[: n - i, None]
         for c in cues:
-            if c[0] == "amb" and c[3] in AMB_FUNCS:
-                bed = AMB_FUNCS[c[3]](c[2], rng)
-                m = len(bed); fd = min(m // 3, int(0.35 * SR))
-                env = np.ones(m); env[:fd] = np.linspace(0, 1, fd); env[m - fd:] = np.linspace(1, 0, fd)
-                i = int(max(0, c[1]) * SR)
-                if i < n:
-                    k = min(m, n - i); sfx[i:i + k] += bed[:k] * env[:k, None] * db(AMB_BED_DB)
+            if c[0] != "amb":
+                continue
+            # name syntax: "whoosh", "whoosh@-12" (gain dB), "fire@-14+2.6" (gain, start offset in s)
+            mm = re.match(r"^([a-z]+)(?:@(-?[0-9.]+))?(?:\+([0-9.]+))?$", c[3])
+            if not mm or mm.group(1) not in AMB_FUNCS:
+                continue
+            gain = float(mm.group(2)) if mm.group(2) else AMB_BED_DB
+            off = float(mm.group(3)) if mm.group(3) else 0.0
+            if c[2] - off <= 0.2:
+                continue
+            bed = AMB_FUNCS[mm.group(1)](c[2] - off, rng)
+            m = len(bed); fd = min(m // 3, int(0.12 * SR) if mm.group(1) in ("whoosh", "thud") else int(0.35 * SR))
+            env = np.ones(m); env[:fd] = np.linspace(0, 1, fd); env[m - fd:] = np.linspace(1, 0, fd)
+            i = int(max(0, c[1] + off) * SR)
+            if i < n:
+                k = min(m, n - i); sfx[i:i + k] += bed[:k] * env[:k, None] * db(gain)
         mix += sfx * duck
     for c in cues:                                        # character voices sit in the gaps, not ducked
         if c[0] == "clip" and os.path.exists(c[2]):

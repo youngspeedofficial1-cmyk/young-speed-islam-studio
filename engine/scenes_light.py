@@ -1627,3 +1627,133 @@ class SeventyFires(_DarkStage):
 
 
 LIGHT_SCENES["seventy_fires"] = SeventyFires
+
+
+# ------------------------------------------------------------------ the bankrupt (Muslim 2581) - dark, warning
+class Bankrupt(_DarkStage):
+    """Muslim 2581. A man stands beside a glowing tower of gold blocks (prayer, fasting, zakah). Five people he
+    wronged appear in a ring, each with a red flash. His blocks fly to them one by one until the tower is empty;
+    then dark blocks fall from them onto his back, he sinks, and a red glow opens beneath him.
+    Beats: ask, they, came, wronged, given, sins, cta."""
+    text_y = 0.24
+    text_zone = (0.165, 0.50)
+    ambience = "night_room"
+    N_BLOCKS = 15
+
+    def build(self):
+        w, h, u, rng = self.w, self.h, self.u, self.rng
+        self.base = vgrad(w, h, [(0, (10, 10, 16)), (0.55, (22, 20, 30)), (0.86, (30, 26, 34)), (1, (12, 10, 14))])
+        self.gy = h * 0.86
+        self.people = [(w * 0.07, 0.95), (w * 0.20, 1.05), (w * 0.86, 1.05), (w * 0.96, 0.95), (w * 0.31, 0.85)]
+        self.f_ic = self.font("Lora.ttf", 42); self.f_ex = self.font("Lora.ttf", 80)
+        self.dust = None
+
+    def tower_pos(self, k):
+        u = self.u
+        col, row = k % 3, k // 3
+        return self.w * 0.66 + (col - 1) * 84 * u, self.gy - 46 * u - row * 86 * u
+
+    def frame(self, t):
+        w, h, u = self.w, self.h, self.u
+        T = {k: self.bt(k) for k in ("ask", "they", "came", "wronged", "given", "sins", "cta")}
+        if T["ask"] > 1e8:
+            T["ask"] = 3.0
+        im = to_img(self.base); d = ImageDraw.Draw(im, "RGBA")
+        glow = Image.new("L", (w, h), 0); dg = ImageDraw.Draw(glow)
+        gy = self.gy
+        fire = ease((t - T["sins"] - 2.6) / 1.2) if t > T["sins"] else 0.0
+        self.floor(d, gy, col=(20, 18, 24), line=(70, 64, 80))
+        if fire > 0:                                                 # the ground glows red beneath him
+            dg.ellipse([w * 0.42 - 260 * u, gy - 60 * u, w * 0.42 + 260 * u, gy + 200 * u], fill=int(220 * fire))
+            d.ellipse([w * 0.42 - 200 * u, gy - 20 * u, w * 0.42 + 200 * u, gy + 60 * u], fill=(200, 60, 30, int(200 * fire)))
+        mx = w * 0.42
+        # ---- the tower of good deeds
+        built = ease((t - T["came"] - 0.2) / 2.2) if t > T["came"] else 0.0
+        n_built = int(round(built * self.N_BLOCKS))
+        n_given = 0
+        if t > T["given"]:
+            n_given = int(self.N_BLOCKS * ease((t - T["given"] - 0.2) / 4.0))
+        people_a = [ease((t - T["wronged"] - 0.15 - i * 0.9) / 0.4) if t > T["wronged"] else 0.0 for i in range(5)]
+        for k in range(n_built):
+            x, y = self.tower_pos(k)
+            gone = k >= self.N_BLOCKS - n_given
+            if gone:                                                    # flying to a person
+                j = self.N_BLOCKS - 1 - k
+                tk = T["given"] + 0.2 + 4.0 * (j + 1) / self.N_BLOCKS
+                q = ease((t - tk + 0.5) / 0.5)
+                px, pg = self.people[j % 5]
+                tx, ty = px, gy - 460 * u * pg
+                x = lerp(x, tx, q); y = lerp(y, ty, q) - 140 * u * math.sin(math.pi * q)
+                a = 1 - ease((q - 0.85) / 0.15)
+            else:
+                a = 1.0
+            if a <= 0:
+                continue
+            d.rounded_rectangle([x - 38 * u, y - 38 * u, x + 38 * u, y + 38 * u], radius=int(10 * u), fill=(246, 196, 90, int(255 * a)))
+            d.rounded_rectangle([x - 27 * u, y - 27 * u, x + 27 * u, y + 27 * u], radius=int(7 * u), outline=(255, 236, 170, int(220 * a)), width=max(2, int(4 * u)))
+            dg.ellipse([x - 66 * u, y - 66 * u, x + 66 * u, y + 66 * u], fill=int(110 * a))
+        if t > T["came"] and t < T["wronged"] + 1:                     # what the blocks are
+            a = ease((t - T["came"] - 1.0) / 0.5) * (1 - ease((t - T["wronged"]) / 0.6))
+            for k, lab in enumerate(("prayer", "fasting", "zakah")):
+                d.text((w * 0.66 + (k - 1) * 170 * u, gy + 40 * u), lab, font=self.f_ic, fill=(246, 210, 140, int(230 * a)), anchor="ma")
+        # ---- the people he wronged
+        for i, (px, pg) in enumerate(self.people):
+            a = people_a[i]
+            if a <= 0:
+                continue
+            flash = max(0.0, 1 - (t - T["wronged"] - 0.15 - i * 0.9) / 0.6) if t > T["wronged"] + 0.15 + i * 0.9 else 0.0
+            dg.ellipse([px - 120 * u * pg, gy - 520 * u * pg, px + 120 * u * pg, gy], fill=int(170 * flash))
+            col = (int(lerp(150, 255, flash)), int(lerp(150, 90, flash)), int(lerp(170, 90, flash)))
+            self.fig(im, px, gy, POSES["stand"], 1.55 * pg, col=col, alpha=0.85 * a, flip=(px > mx))
+            d = ImageDraw.Draw(im, "RGBA")
+            if flash > 0:
+                d.text((px, gy - 560 * u * pg), "!", font=self.f_ex, fill=(255, 110, 100, int(255 * flash)), anchor="mm")
+        # ---- dark sins fall onto him
+        sink = 0.0
+        if t > T["sins"]:
+            for k in range(12):
+                tk = T["sins"] + 0.2 + k * 0.18
+                q = ease((t - tk) / 0.6)
+                if q <= 0:
+                    continue
+                px, pg = self.people[k % 5]
+                sx, sy = px, gy - 480 * u * pg
+                bend = ease((t - T["sins"] - 1.0) / 1.0)
+                tx = mx + ((k % 3) - 1) * 44 * u + 60 * u * bend
+                ty = gy - lerp(440, 330, bend) * u - (k // 3) * 46 * u + 560 * u * ease((t - T["sins"] - 2.4) / 1.2)
+                x = lerp(sx, tx, q); y = lerp(sy, ty, q) - 120 * u * math.sin(math.pi * q)
+                if y > gy + 30 * u:
+                    continue
+                d.rounded_rectangle([x - 26 * u, y - 26 * u, x + 26 * u, y + 26 * u], radius=int(6 * u), fill=(40, 26, 34, 255), outline=(170, 70, 70, 255), width=max(2, int(3 * u)))
+                dg.ellipse([x - 40 * u, y - 40 * u, x + 40 * u, y + 40 * u], fill=50)
+            sink = ease((t - T["sins"] - 2.4) / 1.2)
+        # ---- the man
+        ma = ease((t - T["came"] + 0.3) / 0.6) if t > T["came"] - 0.3 else 0.0
+        if ma > 0:
+            pose = dict(POSES["stand"])
+            if t > T["sins"] + 1.0:
+                pose = _mix(POSES["stand"], _POSE_OLD, ease((t - T["sins"] - 1.0) / 1.0))
+            layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            draw_stick(ImageDraw.Draw(layer), mx, gy + sink * 560 * u, pose, s=1.95 * u, col=(250, 232, 196, int(255 * ma)))
+            if sink > 0:
+                ImageDraw.Draw(layer).rectangle([0, gy + 2 * u, w, h], fill=(0, 0, 0, 0))
+            im.paste(layer, (0, 0), layer); d = ImageDraw.Draw(im, "RGBA")
+        # ---- ask/they: a single coin and an empty hand (what people think bankrupt means)
+        if t < T["came"]:
+            a = ease((t - T["ask"]) / 0.6) * (1 - ease((t - T["came"] + 0.6) / 0.6))
+            cx, cy = w * 0.5, h * 0.62
+            u = u * 1.8
+            d.ellipse([cx - 90 * u, cy - 90 * u, cx + 90 * u, cy + 90 * u], outline=(200, 190, 170, int(220 * a)), width=max(3, int(8 * u)))
+            if t > T["they"]:                                           # the coin is crossed out: no money
+                k = ease((t - T["they"] - 0.4) / 0.5) * a
+                d.line([(cx - 70 * u, cy + 70 * u), (cx + 70 * u, cy - 70 * u)], fill=(220, 90, 80, int(255 * k)), width=max(3, int(10 * u)))
+            d.text((cx, cy), "$", font=self.font("Lora.ttf", 200), fill=(200, 190, 170, int(220 * a)), anchor="mm")
+        if t > T["cta"]:                                                # a soft light returns
+            k = ease((t - T["cta"]) / 1.2)
+            dg.ellipse([w * 0.5 - 300 * u, h * 0.46, w * 0.5 + 300 * u, h * 0.8], fill=int(60 * k))
+        col = (255, 120, 80) if fire > 0.3 else (255, 214, 150)
+        return self.finish(im, glow, col=col, blur=24, t=t)
+
+
+from scenes_explainer import draw_stick  # noqa: E402
+LIGHT_SCENES["bankrupt"] = Bankrupt
