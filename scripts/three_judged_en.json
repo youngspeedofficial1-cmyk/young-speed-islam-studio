@@ -1,0 +1,35 @@
+{
+ "videos": [
+  {
+   "name": "three_judged_en",
+   "voice_en": "en-US-AndrewNeural",
+   "rate_en": "-16%",
+   "lines": [
+    {
+     "say_en": "Three people with great deeds. And they are the first to be judged."
+    },
+    {
+     "say_en": "The Prophet, peace be upon him, said: the first to be judged will be a man who was killed fighting."
+    },
+    {
+     "note": "silent"
+    },
+    {
+     "say_en": "Allah will say: you fought so people would call you brave. And they did."
+    },
+    {
+     "say_en": "Then the scholar: you learned, so people would call you a scholar."
+    },
+    {
+     "say_en": "Then the rich man: you gave, so people would call you generous."
+    },
+    {
+     "say_en": "Each one is dragged on his face, and thrown into the Fire."
+    },
+    {
+     "say_en": "Same deeds. A different intention. Who are you really doing it for?"
+    }
+   ]
+  }
+ ]
+}

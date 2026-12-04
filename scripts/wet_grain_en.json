@@ -1,0 +1,32 @@
+{
+ "videos": [
+  {
+   "name": "wet_grain_en",
+   "voice_en": "en-US-AndrewNeural",
+   "rate_en": "-16%",
+   "lines": [
+    {
+     "note": "silent"
+    },
+    {
+     "say_en": "The top looked perfect. But what was underneath?"
+    },
+    {
+     "say_en": "The Prophet, peace be upon him, came upon a heap of grain. He put his hand inside, and felt dampness."
+    },
+    {
+     "say_en": "He asked: what is this, owner of the grain? He said: rain fell on it, O Messenger of Allah."
+    },
+    {
+     "say_en": "He said: why did you not put the damp part on top, so people could see it?"
+    },
+    {
+     "say_en": "Whoever cheats, has nothing to do with me."
+    },
+    {
+     "say_en": "Hidden defects. Fake reviews. Copied answers. Be the same inside as outside."
+    }
+   ]
+  }
+ ]
+}

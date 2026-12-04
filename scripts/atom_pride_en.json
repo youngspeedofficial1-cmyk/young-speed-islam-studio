@@ -1,0 +1,32 @@
+{
+ "videos": [
+  {
+   "name": "atom_pride_en",
+   "voice_en": "en-US-AndrewNeural",
+   "rate_en": "-16%",
+   "lines": [
+    {
+     "say_en": "Something smaller than an atom, can keep you out of Paradise."
+    },
+    {
+     "say_en": "The Prophet, peace be upon him, said: no one with an atom's weight of arrogance in his heart will enter Paradise."
+    },
+    {
+     "say_en": "A man asked: what if a person likes his clothes and his shoes to look good?"
+    },
+    {
+     "say_en": "He said: Allah is beautiful, and He loves beauty."
+    },
+    {
+     "note": "silent"
+    },
+    {
+     "say_en": "Arrogance is rejecting the truth, and looking down on people."
+    },
+    {
+     "say_en": "Check your heart today. Comment: Ya Allah, make me humble."
+    }
+   ]
+  }
+ ]
+}

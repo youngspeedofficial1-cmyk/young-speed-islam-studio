@@ -1,0 +1,29 @@
+{
+ "videos": [
+  {
+   "name": "word_chasm_en",
+   "voice_en": "en-US-AndrewNeural",
+   "rate_en": "-16%",
+   "lines": [
+    {
+     "say_en": "One sentence. That is all it can take."
+    },
+    {
+     "say_en": "The Prophet, peace be upon him, said: a person may say a word without thinking about it..."
+    },
+    {
+     "say_en": "and because of it, he falls into the Fire, farther than the distance between the east and the west."
+    },
+    {
+     "note": "silent"
+    },
+    {
+     "say_en": "Allah says: Man does not utter any word, except that with him is an observer, prepared to record."
+    },
+    {
+     "say_en": "So think before you speak. Comment: I will guard my tongue."
+    }
+   ]
+  }
+ ]
+}
