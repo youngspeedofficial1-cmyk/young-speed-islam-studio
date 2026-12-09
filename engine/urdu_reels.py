@@ -54,6 +54,8 @@ SCENES.update(BATCH2)
 SCENES.update(LIGHT_SCENES)
 from scenes_batch5 import BATCH5  # noqa: E402
 SCENES.update(BATCH5)
+from scenes_batch6 import BATCH6  # noqa: E402
+SCENES.update(BATCH6)
 
 # ============================== CONFIG ==============================
 W, H, FPS = 1080, 1920, 30
