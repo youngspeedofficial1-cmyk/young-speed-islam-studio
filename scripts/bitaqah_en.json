@@ -1,0 +1,35 @@
+{
+ "videos": [
+  {
+   "name": "bitaqah_en",
+   "voice_en": "en-US-AndrewNeural",
+   "rate_en": "-16%",
+   "lines": [
+    {
+     "say_en": "One man. Called before all of creation."
+    },
+    {
+     "say_en": "The Prophet, peace be upon him, said: Ninety-nine scrolls will be laid out for him, each scroll is as far as the eye can see."
+    },
+    {
+     "note": "silent"
+    },
+    {
+     "say_en": "Rather, you have a good deed with us, so you shall not be wronged today."
+    },
+    {
+     "say_en": "Then He will bring out a card. On it will be: I testify to La ilaha illallah, and I testify that Muhammad is His servant and Messenger."
+    },
+    {
+     "say_en": "The scrolls will be light, and the card will be heavy. Nothing is heavier than the Name of Allah."
+    },
+    {
+     "say_en": "Say it sincerely, and live by it. Comment: La ilaha illallah."
+    },
+    {
+     "say_en": "Follow for a daily reminder."
+    }
+   ]
+  }
+ ]
+}
