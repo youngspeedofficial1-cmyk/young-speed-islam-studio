@@ -1,0 +1,58 @@
+{
+ "0": {
+  "file": "00.mp3",
+  "text": "One man. Called before all of creation.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "1cd2e89fa557c01198827fa967f5ce26310c2898"
+ },
+ "1": {
+  "file": "01.mp3",
+  "text": "The Prophet, peace be upon him, said: Ninety-nine scrolls will be laid out for him, each scroll is as far as the eye can see.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "db053ac7c8740bc32933c8acc00e6a50906228fb"
+ },
+ "3": {
+  "file": "03.mp3",
+  "text": "Rather, you have a good deed with us, so you shall not be wronged today.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "e2f1db0b8e04fb39eebc71f3f519a92eebcb0124"
+ },
+ "4": {
+  "file": "04.mp3",
+  "text": "Then He will bring out a card. On it will be: I testify to La ilaha illallah, and I testify that Muhammad is His servant and Messenger.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "1c0962fd719aef3e880e154f6a52144d0beba1b3"
+ },
+ "5": {
+  "file": "05.mp3",
+  "text": "The scrolls will be light, and the card will be heavy. Nothing is heavier than the Name of Allah.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "4f8602d1862cf92a88b15f0e0272b750e48d92be"
+ },
+ "6": {
+  "file": "06.mp3",
+  "text": "Say it sincerely, and live by it. Comment: La ilaha illallah.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "352441219a39735632b3da8f8ef97df3e1ff35de"
+ },
+ "7": {
+  "file": "07.mp3",
+  "text": "Follow for a daily reminder.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "4b0d3090fe6331f6be67b8f72af2a994869a009b"
+ }
+}
