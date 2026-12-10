@@ -231,3 +231,312 @@ class Bitaqah(Stage):
 
 
 BATCH6 = {"bitaqah": Bitaqah}
+
+
+# ====================================================================== the bridge (as-Sirat), Bukhari 7439
+from scenes_light import draw_flame, LightStage   # noqa: E402
+
+_RUN_A = {"hip": (0, 140), "torso": 76, "head": 8, "ua": (300, 228), "fa": (20, 250), "th": (318, 236), "sh": (272, 198)}
+_RUN_B = {"hip": (0, 140), "torso": 76, "head": 8, "ua": (228, 300), "fa": (250, 20), "th": (236, 318), "sh": (198, 272)}
+_DRAG = {"hip": (0, 24), "torso": 6, "head": 12, "ua": (352, 338), "fa": (6, 352), "th": (186, 182), "sh": (181, 178)}
+_FALL = {"hip": (0, 146), "torso": 40, "head": -24, "ua": (118, 62), "fa": (100, 80), "th": (232, 300), "sh": (244, 312)}
+_STUMBLE = {"hip": (0, 118), "torso": 58, "head": -20, "ua": (320, 250), "fa": (300, 260), "th": (300, 228), "sh": (262, 210)}
+
+
+def run_pose(t, rate=9.0):
+    return _mix(_RUN_A, _RUN_B, 0.5 + 0.5 * math.sin(t * rate))
+
+
+class Sirat(Stage):
+    """A thin bridge laid across Hell: fire and embers below, thorny spikes on it and hooks hanging from it.
+    Travellers cross at the hadith's speeds (wink, lightning, wind, horses, camels); then one crosses safely, one is
+    scratched by a hook, one falls; the last one is dragged; finally a calm crossing toward the light.
+    Beats: hook, said, speeds, outcomes, last, cta. Only ordinary people (stick figures) are shown."""
+    text_y = 0.24
+    text_zone = (0.165, 0.42)
+    ambience = "night_room"
+
+    def build(self):
+        w, h, u, rng = self.w, self.h, self.u, self.rng
+        self.base = vgrad(w, h, [(0, (12, 10, 26)), (0.45, (30, 18, 34)), (0.62, (60, 20, 22)), (0.85, (130, 36, 16)), (1, (190, 70, 20))])
+        self.by = h * 0.645
+        self.embers = [(rng.uniform(0, w), rng.uniform(0, 1), rng.uniform(0.6, 1.6), rng.uniform(0, 6)) for _ in range(70)]
+        self.flames = [(rng.uniform(-0.02, 1.02) * w, rng.uniform(150, 300), rng.uniform(50, 90), rng.uniform(0, 9)) for _ in range(18)]
+        self.f_lab = self.font("Lora.ttf", 34)
+
+    def bd(self, name, default=6.0):
+        return getattr(self, "beats", {}).get(name, (0, default))[1]
+
+    def bridge_y(self, x):
+        w = self.w
+        return self.by + 26 * self.u * (1 - ((x - w / 2) / (w / 2)) ** 2)
+
+    def walker(self, im, x, pose, s=0.85, col=(236, 226, 214), alpha=1.0, dy=0.0):
+        self.fig(im, x, self.bridge_y(x) - 6 * self.u + dy, pose, s, col=col, alpha=alpha)
+
+    def frame(self, t):
+        w, h, u = self.w, self.h, self.u
+        T = _T(self, ("hook", "said", "speeds", "outcomes", "last", "cta"))
+        D = {k: self.bd(k) if hasattr(self, "bd") else 6.0 for k in T}
+        im = to_img(self.base); d = ImageDraw.Draw(im, "RGBA")
+        glow = Image.new("L", (w, h), 0); dg = ImageDraw.Draw(glow)
+        calm = ease((t - T["cta"]) / 1.5) if t > T["cta"] else 0.0
+        heat = 1.0 - 0.35 * calm
+        burst = 0.0
+
+        # fire below
+        dg.rectangle([0, h * 0.78, w, h], fill=int(80 * heat))
+        for fx, fh, fw, sd in self.flames:
+            draw_flame(d, fx, h + 10 * u, fh * u * heat * (0.85 + 0.15 * math.sin(t * 2 + sd)), fw * u, t, sd, heat=heat, alpha=0.9)
+        for ex, ey, es, sd in self.embers:
+            y = h - ((ey * h * 0.5 + t * 60 * u * es) % (h * 0.5))
+            x = ex + 14 * u * math.sin(t * 1.5 + sd)
+            r = 2.2 * u * es
+            d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 170, 70, int(200 * (y - h * 0.5) / (h * 0.5))))
+
+        # cliffs and the light beyond the far end
+        dg.ellipse([w * 0.80, self.by - 700 * u, w * 1.70, self.by + 120 * u], fill=int(45 + 100 * calm))
+
+        cl = Image.new("RGBA", (w, h), (0, 0, 0, 0)); dc = ImageDraw.Draw(cl)
+        dc.polygon([(0, self.by - 14 * u), (w * 0.06, self.by - 6 * u), (w * 0.09, h * 0.75), (w * 0.05, h), (0, h)], fill=(16, 10, 18, 255))
+        dc.polygon([(w, self.by - 14 * u), (w * 0.94, self.by - 6 * u), (w * 0.91, h * 0.75), (w * 0.95, h), (w, h)], fill=(16, 10, 18, 255))
+        im.paste(cl, (0, 0), cl); d = ImageDraw.Draw(im, "RGBA")
+        # the bridge, drawn out from the left
+        reach = ease((t - T["hook"] - 0.1) / 1.4)
+        xr = lerp(0, w, reach)
+        pts = [(x, self.bridge_y(x)) for x in np.linspace(0, xr, 60)]
+        if len(pts) > 1:
+            d.line([(x, y + 5 * u) for x, y in pts], fill=(70, 50, 50, 255), width=max(2, int(8 * u)))
+            d.line(pts, fill=(214, 196, 176, 255), width=max(2, int(7 * u)))
+            dg.line(pts, fill=150, width=int(14 * u))
+        hk = ease((t - T["said"] - 0.4) / 1.2) if t > T["said"] else 0.0
+        snap = []                                   # hooks that snap up during "outcomes"
+        if hk > 0:
+            for i, x in enumerate(np.arange(w * 0.1, w * 0.9, 58 * u)):
+                if x > xr:
+                    break
+                y = self.bridge_y(x)
+                d.polygon([(x - 8 * u, y - 2 * u), (x + 8 * u, y - 2 * u), (x, y - 22 * u * hk)], fill=(160, 128, 116, 255))   # spikes on it
+                sw = math.sin(t * 2.2 + i) * 0.35 * (0.4 + hk)
+                L = (50 + 26 * (i % 3)) * u * hk
+                hx, hy = x + math.sin(sw) * L, y + math.cos(sw) * L
+                d.line([(x, y + 3 * u), (hx, hy)], fill=(120, 100, 100, 255), width=max(2, int(3 * u)))
+                d.arc([hx - 20 * u, hy - 22 * u, hx + 20 * u, hy + 16 * u], 330, 200, fill=(180, 150, 138, 255), width=max(3, int(6 * u)))
+                snap.append((x, y))
+
+        # ---- speeds: wink, lightning, wind, horses, camels
+        if T["speeds"] < t < T["outcomes"] + 0.5:
+            Ls = D["speeds"]
+            plan = [("wink", 0.16, 0.18), ("lightning", 0.46, 0.35), ("wind", 0.60, 0.9), ("horse", 0.72, 1.5), ("camel", 0.84, 2.2)]
+            for kind, f0, dur in plan:
+                t0 = T["speeds"] + f0 * Ls
+                if not (t0 < t < t0 + dur + 0.6):
+                    continue
+                p = min(1.0, (t - t0) / dur)
+                x = lerp(w * 0.04, w * 0.96, p)
+                fade = 1 - ease((t - t0 - dur) / 0.6) if t > t0 + dur else 1.0
+                if kind == "wink":
+                    d.line([(w * 0.04, self.bridge_y(w * 0.04) - 40 * u), (x, self.bridge_y(x) - 40 * u)], fill=(255, 250, 230, int(220 * fade)), width=max(2, int(5 * u)))
+                    dg.ellipse([x - 70 * u, self.bridge_y(x) - 110 * u, x + 70 * u, self.bridge_y(x) + 30 * u], fill=int(220 * fade))
+                elif kind == "lightning":
+                    zz, xs = [], np.linspace(w * 0.04, x, 14)
+                    for j, xx in enumerate(xs):
+                        zz.append((xx, self.bridge_y(xx) - 50 * u + (18 * u if j % 2 else -18 * u)))
+                    if len(zz) > 1:
+                        d.line(zz, fill=(220, 230, 255, int(255 * fade)), width=max(2, int(4 * u)))
+                        dg.line(zz, fill=int(230 * fade), width=int(24 * u))
+                    self.walker(im, x, run_pose(t, 30), alpha=fade); d = ImageDraw.Draw(im, "RGBA")
+                else:
+                    rate = {"wind": 22, "horse": 16, "camel": 12}[kind]
+                    if kind == "wind":
+                        for j in range(6):
+                            yy = self.bridge_y(x) - (30 + 22 * j) * u
+                            d.line([(x - (140 + 30 * j) * u, yy), (x - 30 * u, yy)], fill=(220, 230, 240, int(120 * fade)), width=max(1, int(3 * u)))
+                    self.walker(im, x, run_pose(t, rate), alpha=fade); d = ImageDraw.Draw(im, "RGBA")
+                    if kind in ("horse", "camel"):          # dust kicked up
+                        for j in range(4):
+                            r = (8 + 6 * j) * u
+                            d.ellipse([x - (40 + 22 * j) * u - r, self.bridge_y(x) - r * 1.5, x - (40 + 22 * j) * u + r, self.bridge_y(x)], fill=(200, 170, 140, int(60 * fade)))
+                if p >= 1:
+                    dg.ellipse([w * 0.86, self.by - 120 * u, w * 1.06, self.by + 20 * u], fill=int(160 * fade))
+
+        # ---- outcomes: safe, scratched, falls
+        if T["outcomes"] < t < T["last"] + 0.4:
+            Lo = D["outcomes"]
+            # safe
+            t0 = T["outcomes"] + 0.05 * Lo
+            if t0 < t < t0 + 2.6:
+                p = ease((t - t0) / 2.0)
+                x = lerp(w * 0.05, w * 0.95, p)
+                self.walker(im, x, run_pose(t, 14), alpha=1 - ease((t - t0 - 2.0) / 0.6)); d = ImageDraw.Draw(im, "RGBA")
+                if p > 0.95:
+                    dg.ellipse([w * 0.82, self.by - 160 * u, w * 1.08, self.by + 40 * u], fill=210)
+            # scratched
+            t1 = T["outcomes"] + 0.36 * Lo
+            if t1 < t < t1 + 3.4:
+                lt = t - t1
+                x = lerp(w * 0.05, w * 0.95, min(1, lt / 3.0) ** 0.9)
+                hit = 1 - abs(lt - 1.3) / 0.5 if 0.8 < lt < 1.8 else 0.0
+                pose = _mix(run_pose(t, 12), _STUMBLE, max(0, hit))
+                self.walker(im, x, pose, alpha=1 - ease((lt - 3.0) / 0.4)); d = ImageDraw.Draw(im, "RGBA")
+                if 1.1 < lt < 2.2:                        # a hook snaps up, red scratches
+                    k = 1 - abs(lt - 1.4) / 0.8
+                    y = self.bridge_y(x)
+                    d.arc([x - 40 * u, y - 70 * u, x + 10 * u, y + 10 * u], 200, 340, fill=(200, 180, 170, int(255 * k)), width=max(2, int(5 * u)))
+                    for j in range(3):
+                        d.line([(x - 10 * u + j * 10 * u, y - 120 * u), (x + 6 * u + j * 10 * u, y - 90 * u)], fill=(230, 40, 40, int(255 * k)), width=max(2, int(4 * u)))
+            # falls
+            t2 = T["outcomes"] + 0.72 * Lo
+            if t2 < t < t2 + 3.2:
+                lt = t - t2
+                if lt < 0.9:
+                    x = lerp(w * 0.05, w * 0.42, lt / 0.9)
+                    self.walker(im, x, run_pose(t, 12)); d = ImageDraw.Draw(im, "RGBA")
+                else:
+                    ft = lt - 0.9
+                    x = w * 0.42 + 60 * u * ft
+                    dy = 0.5 * 2200 * u * ft * ft
+                    a = 1 - ease((ft - 0.9) / 0.4)
+                    self.walker(im, x, _mix(_STUMBLE, _FALL, ease(ft / 0.3)), dy=dy, alpha=a); d = ImageDraw.Draw(im, "RGBA")
+                    if ft > 0.9:
+                        burst = max(burst, 1 - (ft - 0.9) / 1.0)
+        if burst > 0:
+            dg.ellipse([w * 0.2, h * 0.78, w * 0.8, h * 1.1], fill=int(230 * burst))
+            d.rectangle([0, 0, w, h], fill=(255, 90, 30, int(40 * burst)))
+
+        # ---- the last one: dragged
+        if T["last"] - 0.2 < t < T["cta"] + 0.6:
+            lt = t - T["last"] + 0.2
+            a = ease(lt / 0.5) * (1 - ease((t - T["cta"]) / 0.6)) if t > T["cta"] else ease(lt / 0.5)
+            x = w * 0.30 + 22 * u * lt + 6 * u * math.sin(lt * 3)
+            pose = _mix(_DRAG, dict(_DRAG, ua=(10, 350), fa=(20, 0)), 0.5 + 0.5 * math.sin(lt * 3))
+            self.walker(im, x, pose, alpha=a, dy=4 * u); d = ImageDraw.Draw(im, "RGBA")
+            pulse = 0.5 + 0.5 * abs(math.sin(lt * math.pi * 1.2))
+            d.rectangle([0, 0, w, h], fill=(110, 10, 20, int(34 * pulse * a)))
+
+        # ---- close: a calm, steady crossing toward the light
+        if t > T["cta"] + 0.3:
+            lt = t - T["cta"] - 0.3
+            x = lerp(w * 0.05, w * 0.90, min(1, lt / 3.2))
+            self.walker(im, x, run_pose(t, 8) if lt < 3.2 else POSES["look_up"], col=(250, 236, 200)); d = ImageDraw.Draw(im, "RGBA")
+            dg.ellipse([x - 70 * u, self.bridge_y(x) - 170 * u, x + 70 * u, self.bridge_y(x) + 10 * u], fill=90)
+        return self.finish(im, glow, col=(255, 170, 90), blur=26, t=t)
+
+
+# ====================================================================== end screen (any video): follow + subscribe
+class _EndScreenBase:
+    """Channel avatar, @YOUNGSPEEDISLAM, a red SUBSCRIBE button with a bell, a gold FOLLOW button. A tap ripple
+    presses SUBSCRIBE (it turns to SUBSCRIBED with a tick, the bell rings), then FOLLOW (FOLLOWING).
+    Use it as the last line: {"scene": "end_screen", "beat": "end", "text": "Follow & Subscribe for a daily reminder 🤍"}."""
+    text_y = 0.26
+    text_zone = (0.165, 0.40)
+    ambience = "night_room"
+
+    def build(self):
+        self.f_name = self.font("Lora.ttf", 52)
+        self.f_sub = self.font("Lora.ttf", 32)
+        self.f_btn = self.font("Lora.ttf", 46)
+        self.f_ys = self.font("Lora.ttf", 64)
+        self.dots = [(self.rng.uniform(0, self.w), self.rng.uniform(0, self.h), self.rng.uniform(2, 6), self.rng.uniform(0, 6)) for _ in range(26)]
+
+    def tick(self, d, x, y, s, col):
+        u = self.u
+        d.line([(x - 14 * u * s, y), (x - 4 * u * s, y + 11 * u * s), (x + 16 * u * s, y - 13 * u * s)], fill=col, width=max(3, int(6 * u * s)), joint="curve")
+
+    def bell(self, d, x, y, s, rot, col):
+        u = self.u
+        c, sn = math.cos(rot), math.sin(rot)
+        P = lambda px, py: (x + (px * c - py * sn) * u * s, y + (px * sn + py * c) * u * s)
+        body = [P(-22, 14), P(-18, -6), P(-12, -18), P(0, -24), P(12, -18), P(18, -6), P(22, 14)]
+        d.polygon(body + [P(26, 20), P(-26, 20)], fill=col)
+        cx, cy = P(0, 26)
+        d.ellipse([cx - 6 * u * s, cy - 6 * u * s, cx + 6 * u * s, cy + 6 * u * s], fill=col)
+
+    def frame(self, t):
+        w, h, u = self.w, self.h, self.u
+        T = _T(self, ("end",))
+        lt = t - T["end"]
+        light = getattr(self, "theme", "dark") == "light"
+        im = to_img(self.base); d = ImageDraw.Draw(im, "RGBA")
+        glow = Image.new("L", (w, h), 0); dg = ImageDraw.Draw(glow)
+        ink = (40, 34, 30) if light else (245, 238, 225)
+        sub_col = (110, 96, 84) if light else (200, 190, 175)
+        for k in range(10):                                           # slow rays behind the avatar
+            q = k / 10 * math.tau + t * 0.12
+            dg.polygon([(w / 2, h * 0.53), (w / 2 + math.cos(q - 0.07) * w, h * 0.53 + math.sin(q - 0.07) * w),
+                        (w / 2 + math.cos(q + 0.07) * w, h * 0.53 + math.sin(q + 0.07) * w)], fill=14 if light else 18)
+        for x, y, r, sd in self.dots:
+            yy = (y - t * 20 * u) % h
+            d.ellipse([x - r * u, yy - r * u, x + r * u, yy + r * u], fill=(214, 176, 96, int(70 + 50 * math.sin(t + sd))))
+
+        # avatar: gold ring, crescent and star, "YS"
+        pop = ease(lt / 0.45)
+        sc = pop * (1 + 0.12 * math.sin(min(1, lt / 0.6) * math.pi))
+        cx, cy, R = w / 2, h * 0.52, 118 * u * sc
+        if R > 1:
+            dg.ellipse([cx - R * 1.5, cy - R * 1.5, cx + R * 1.5, cy + R * 1.5], fill=int(120 * pop))
+            d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=(214, 176, 96, 255))
+            r2 = R * 0.9
+            d.ellipse([cx - r2, cy - r2, cx + r2, cy + r2], fill=(22, 26, 52, 255))
+            d.text((cx, cy + R * 0.2), "YS", font=self.font("Lora.ttf", 74 * sc), fill=(245, 230, 190, 255), anchor="mm")
+            mx, my, mr = cx, cy - R * 0.42, R * 0.22                   # crescent above the letters
+            d.ellipse([mx - mr, my - mr, mx + mr, my + mr], fill=(245, 214, 140, 255))
+            d.ellipse([mx - mr * 0.55, my - mr * 1.05, mx + mr * 1.25, my + mr * 0.85], fill=(22, 26, 52, 255))
+        ta = ease((lt - 0.3) / 0.4)
+        d.text((w / 2, h * 0.625), "@YOUNGSPEEDISLAM", font=self.f_name, fill=ink + (int(255 * ta),), anchor="mm")
+        d.text((w / 2, h * 0.655), "Daily authentic reminders", font=self.f_sub, fill=sub_col + (int(255 * ta),), anchor="mm")
+
+        # buttons
+        bw, bh = 300 * u, 56 * u
+        for k, (label, done_label, y, col, dcol, t_on, t_tap) in enumerate((
+                ("SUBSCRIBE", "SUBSCRIBED", h * 0.725, (214, 40, 40), (90, 90, 96), 0.5, 1.3),
+                ("FOLLOW", "FOLLOWING", h * 0.81, (214, 176, 96), (150, 128, 84), 0.65, 2.3))):
+            a = ease((lt - t_on) / 0.4)
+            if a <= 0:
+                continue
+            yy = y + (1 - a) * 60 * u
+            pressed = lt > t_tap + 0.12
+            press = 1 - 0.06 * max(0.0, 1 - abs(lt - t_tap - 0.06) / 0.12)
+            c = dcol if pressed else col
+            d.rounded_rectangle([w / 2 - bw * press, yy - bh * press, w / 2 + bw * press, yy + bh * press], radius=int(bh), fill=c + (int(255 * a),))
+            tc = (255, 255, 255, int(255 * a)) if k == 0 or pressed else (30, 22, 18, int(255 * a))
+            txt = done_label if pressed else label
+            tx = w / 2 + (16 * u if pressed else 0) - (26 * u if k == 0 else 0)
+            d.text((tx, yy), txt, font=self.f_btn, fill=tc, anchor="mm")
+            if pressed:
+                tw = d.textlength(txt, font=self.f_btn)
+                self.tick(d, tx - tw / 2 - 30 * u, yy, 1.0, tc)
+            if k == 0:                                               # the bell rings after the press
+                ring = math.sin((lt - t_tap - 0.2) * 22) * 0.45 * math.exp(-(lt - t_tap - 0.2) * 2.5) if lt > t_tap + 0.2 else 0.0
+                bx = w / 2 + bw - 70 * u
+                self.bell(d, bx, yy, 1.0, ring, (255, 255, 255, int(255 * a)))
+                if lt > t_tap + 0.2:
+                    k2 = min(1.0, (lt - t_tap - 0.2) / 0.8)
+                    for j in (1, 2):
+                        r = (30 + 22 * j) * u * k2
+                        d.arc([bx - r, yy - r, bx + r, yy + r], 300, 360, fill=(255, 255, 255, int(200 * (1 - k2))), width=max(2, int(3 * u)))
+                        d.arc([bx - r, yy - r, bx + r, yy + r], 180, 240, fill=(255, 255, 255, int(200 * (1 - k2))), width=max(2, int(3 * u)))
+            if t_tap - 0.1 < lt < t_tap + 0.6:                       # tap ripple
+                k3 = (lt - t_tap + 0.1) / 0.7
+                r = 20 * u + 80 * u * k3
+                px = w / 2 - bw * 0.35
+                d.ellipse([px - r, yy - r, px + r, yy + r], outline=(255, 255, 255, int(230 * (1 - k3))), width=max(2, int(5 * u)))
+                d.ellipse([px - 16 * u, yy - 16 * u, px + 16 * u, yy + 16 * u], fill=(255, 255, 255, int(180 * (1 - k3))))
+        return self.finish(im, glow, col=(255, 220, 160), blur=24, t=t)
+
+
+class EndScreen(_EndScreenBase, Stage):
+    def build(self):
+        self.base = vgrad(self.w, self.h, [(0, (14, 14, 34)), (0.5, (30, 28, 60)), (1, (12, 10, 24))])
+        _EndScreenBase.build(self)
+
+
+class EndScreenLight(_EndScreenBase, LightStage):
+    band = 1.0
+
+    def build(self):
+        self.base = vgrad(self.w, self.h, [(0, (252, 246, 234)), (0.5, (246, 232, 214)), (1, (236, 220, 200))])
+        _EndScreenBase.build(self)
+
+
+BATCH6.update({"sirat": Sirat, "end_screen": EndScreen, "end_screen_light": EndScreenLight})
