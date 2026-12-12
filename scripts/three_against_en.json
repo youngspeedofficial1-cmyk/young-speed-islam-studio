@@ -1,0 +1,32 @@
+{
+ "videos": [
+  {
+   "name": "three_against_en",
+   "voice_en": "en-US-AndrewNeural",
+   "rate_en": "-16%",
+   "lines": [
+    {
+     "say_en": "Three people Allah Himself will be against, on the Day of Judgment."
+    },
+    {
+     "say_en": "The Prophet, peace be upon him, said: Allah says, I will be against three persons on the Day of Resurrection."
+    },
+    {
+     "say_en": "One. One who makes a covenant in My Name, but he proves treacherous."
+    },
+    {
+     "say_en": "Two. One who sells a free person, and eats the price."
+    },
+    {
+     "say_en": "Three. And one who employs a laborer, and gets the full work done by him, but does not pay him his wages."
+    },
+    {
+     "say_en": "Which one is most common today? Comment one, two, or three."
+    },
+    {
+     "say_en": "Follow and subscribe, for a daily reminder."
+    }
+   ]
+  }
+ ]
+}
