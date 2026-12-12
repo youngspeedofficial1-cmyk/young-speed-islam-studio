@@ -1,0 +1,156 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "sfx": "dramatic",
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay; characters: OmniVoice designed voices",
+   "name": "three_against_en",
+   "theme": "dark",
+   "hook_type": "number",
+   "style": "premium_cinematic",
+   "topic": "three whom Allah will be against on the Day of Resurrection (Bukhari 2227, hadith qudsi)",
+   "title": "3 People Allah Will Be Against",
+   "thumb_title": "Allah Will Be Against {3} People",
+   "thumb_title_ur": "تین لوگ جن کے خلاف اللہ ہوگا",
+   "thumb_t": 4.5,
+   "thumb_y": 0.3,
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#judgmentday",
+    "#akhirah",
+    "#sunnah",
+    "#muslim",
+    "#islam"
+   ],
+   "ai_disclosure": "not needed (animated stick figures, stock TTS narration, generic character voice, no music)",
+   "murmur_clips": [
+    "clips/bg/bg_elder_01.wav",
+    "clips/bg/bg_young_02.wav",
+    "clips/bg/bg_middle_02.wav",
+    "clips/bg/bg_woman_00.wav",
+    "clips/bg/bg_woman_01.wav"
+   ],
+   "sources": [
+    {
+     "ref": "Sahih al-Bukhari 2227",
+     "url": "https://sunnah.com/bukhari:2227",
+     "grade": "sahih (Bukhari; also 2270)",
+     "wording": "English per sunnah.com (Muhsin Khan)",
+     "arabic": "حَدَّثَنِي بِشْرُ بْنُ مَرْحُومٍ، حَدَّثَنَا يَحْيَى بْنُ سُلَيْمٍ، عَنْ إِسْمَاعِيلَ بْنِ أُمَيَّةَ، عَنْ سَعِيدِ بْنِ أَبِي سَعِيدٍ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ قَالَ اللَّهُ ثَلاَثَةٌ أَنَا خَصْمُهُمْ يَوْمَ الْقِيَامَةِ، رَجُلٌ أَعْطَى بِي ثُمَّ غَدَرَ، وَرَجُلٌ بَاعَ حُرًّا فَأَكَلَ ثَمَنَهُ، وَرَجُلٌ اسْتَأْجَرَ أَجِيرًا فَاسْتَوْفَى مِنْهُ، وَلَمْ يُعْطِ أَجْرَهُ ‏\"‏‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-12"
+    }
+   ],
+   "lines": [
+    {
+     "text": "3 people Allah Himself will be against on the Day of Judgment 😨",
+     "text2": "تین لوگ… جن کے خلاف قیامت کے دن خود اللہ ہوگا",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "amb": [
+      "whoosh@-12"
+     ],
+     "claim": "interpretation",
+     "scene": "three_against",
+     "say": "Three people Allah Himself will be against, on the Day of Judgment."
+    },
+    {
+     "text": "The Prophet ﷺ said: “Allah says, ‘I will be {against} three persons on the Day of Resurrection…’”",
+     "text2": "”اللہ فرماتا ہے: قیامت کے دن تین لوگوں کا میں {خود مخالف} ہوں گا…“",
+     "beat": "said",
+     "mood": "heavy",
+     "text0": "قَالَ اللَّهُ ثَلاَثَةٌ أَنَا خَصْمُهُمْ يَوْمَ الْقِيَامَةِ",
+     "text0_ref": "Sahih al-Bukhari 2227",
+     "scene": "three_against",
+     "say": "The Prophet, peace be upon him, said: Allah says, I will be against three persons on the Day of Resurrection."
+    },
+    {
+     "text": "#1 “One who makes a covenant in My Name, but he proves {treacherous}.”",
+     "text2": "۱۔ ”جو میرے نام پر عہد کرے، پھر {دھوکہ} دے“",
+     "label": "a promise in Allah's name, broken",
+     "beat": "one",
+     "mood": "firm",
+     "sfx": "hit",
+     "amb": [
+      "whoosh@-14+4.3",
+      "thud@-10+5.25"
+     ],
+     "hold": 6.2,
+     "text0": "رَجُلٌ أَعْطَى بِي ثُمَّ غَدَرَ",
+     "text0_ref": "Sahih al-Bukhari 2227",
+     "scene": "three_against",
+     "say": "One. One who makes a covenant in My Name, but he proves treacherous."
+    },
+    {
+     "text": "#2 “One who sells a {free person} (as a slave) and eats the price,”",
+     "text2": "۲۔ ”جو کسی {آزاد انسان} کو بیچ کر اس کی قیمت کھائے“",
+     "label": "selling a free person",
+     "beat": "two",
+     "mood": "firm",
+     "sfx": "hit",
+     "amb": [
+      "thud@-10+4.65"
+     ],
+     "hold": 5.6,
+     "text0": "وَرَجُلٌ بَاعَ حُرًّا فَأَكَلَ ثَمَنَهُ",
+     "text0_ref": "Sahih al-Bukhari 2227",
+     "scene": "three_against",
+     "say": "Two. One who sells a free person, and eats the price."
+    },
+    {
+     "text": "#3 “And one who employs a laborer and gets the full work done by him but does not pay him his {wages}.”",
+     "text2": "۳۔ ”جو مزدور سے پورا کام لے اور اس کی {مزدوری} نہ دے“",
+     "label": "not paying the worker",
+     "beat": "three",
+     "mood": "firm",
+     "sfx": "hit",
+     "amb": [
+      "thud@-10+9.45",
+      "street@-30"
+     ],
+     "hold": 10.4,
+     "text0": "وَرَجُلٌ اسْتَأْجَرَ أَجِيرًا فَاسْتَوْفَى مِنْهُ، وَلَمْ يُعْطِ أَجْرَهُ",
+     "text0_ref": "Sahih al-Bukhari 2227",
+     "sub": "(Sahih al-Bukhari 2227)",
+     "bg": [
+      {
+       "clip": "clips/bg/bgx_youngm_07.wav",
+       "at": 8.2,
+       "pan": 0.3,
+       "gain": -3.0
+      }
+     ],
+     "zone_end": 0.44,
+     "scene": "three_against",
+     "say": "Three. And one who employs a laborer, and gets the full work done by him, but does not pay him his wages."
+    },
+    {
+     "text": "Which one is most common today? Comment 1, 2 or 3 👇",
+     "text2": "آج سب سے عام کون سا ہے؟ کمنٹ کریں: ۱، ۲ یا ۳",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "scene": "three_against",
+     "say": "Which one is most common today? Comment one, two, or three."
+    },
+    {
+     "text": "Follow & Subscribe for a daily reminder 🤍",
+     "text2": "روزانہ یاد دہانی کے لیے فالو اور سبسکرائب کریں",
+     "beat": "end",
+     "mood": "soft",
+     "claim": "interpretation",
+     "hold": 2.2,
+     "scene": "end_screen",
+     "say": "Follow and subscribe, for a daily reminder."
+    }
+   ]
+  }
+ ]
+}

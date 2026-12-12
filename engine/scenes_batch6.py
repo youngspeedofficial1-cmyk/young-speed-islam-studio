@@ -707,3 +707,124 @@ class ThreeUnseen(Stage):
 
 
 BATCH6["three_unseen"] = ThreeUnseen
+
+
+# ====================================================================== three Allah will be against (Bukhari 2227)
+from scenes_light import _POSE_LIFT, _POSE_REACH   # noqa: E402
+
+_POSE_SHAKE = {"hip": (0, 146), "torso": 90, "head": 0, "ua": (330, 262), "fa": (2, 268), "th": (266, 274), "sh": (270, 270)}
+
+
+class ThreeAgainst(ThreeUnseen):
+    """Same stage as ThreeUnseen, new props; at the end of each reveal the spotlight turns red.
+    1 two men shake hands over a sealed promise, then one tears it; 2 a man holds the chain of a free person in
+    shackles while coins fall into his other hand; 3 a worker builds a wall brick by brick, holds out his hand, and
+    the boss turns away with the money bag. Beats: hook, said, one, two, three, cta."""
+
+    def redness(self, j, t, T):
+        names = ("one", "two", "three")
+        off_t = T[names[j]] + self.bd(names[j]) - 0.95
+        return ease((t - off_t) / 0.4) if t > off_t else 0.0
+
+    def station(self, im, j, cx, k, L, t, T, dg):
+        w, h, u = self.w, self.h, self.u
+        gy = self.gy
+        S = 1.2 * k * u
+        rd = self.redness(j, t, T)
+        L = max(L, 0.55) if rd > 0 else L
+        d = ImageDraw.Draw(im, "RGBA")
+        cone = [(cx - 50 * k * u, 0), (cx + 50 * k * u, 0), (cx + 230 * k * u, gy), (cx - 230 * k * u, gy)]
+        dg.polygon(cone, fill=int(34 * L * (1 - 0.5 * rd)))
+        dg.ellipse([cx - 250 * k * u, gy - 40 * k * u, cx + 250 * k * u, gy + 40 * k * u], fill=int(120 * L * (1 - 0.4 * rd)))
+        if rd > 0:
+            d.polygon(cone, fill=(200, 20, 30, int(60 * rd)))
+            d.ellipse([cx - 250 * k * u, gy - 40 * k * u, cx + 250 * k * u, gy + 40 * k * u], fill=(220, 30, 30, int(90 * rd)))
+        pc = (int(lerp(40, 70, L)), int(lerp(36, 58, L)), int(lerp(52, 70, L)), 255)
+        d.rounded_rectangle([cx - 170 * k * u, gy, cx + 170 * k * u, gy + 110 * k * u], radius=int(16 * k * u), fill=pc)
+        ncol = (int(lerp(255, 255, rd)), int(lerp(214, 80, rd)), int(lerp(140, 80, rd)))
+        d.text((cx, gy + 56 * k * u), str(j + 1), font=self.font("Lora.ttf", 76 * k), fill=ncol + (255,), anchor="mm")
+        ink = (int(lerp(120, 245, L)), int(lerp(112, 236, L)), int(lerp(118, 222, L)))
+        names = ("one", "two", "three")
+        lt = t - T[names[j]] if t > T[names[j]] else -1.0
+        D = self.bd(names[j])
+        a_on = 1.0
+        if j == 0:                                    # a promise in Allah's name, then torn
+            ax, bx = cx - 105 * k * u, cx + 105 * k * u
+            reach = ease(lt / 0.9) if lt > 0 else 0.0
+            tear_t = D - 1.9
+            tear = ease((lt - tear_t) / 0.35) if lt > tear_t else 0.0
+            pa = _mix(_mix(POSES["stand"], _POSE_SHAKE, reach), dict(POSES["stand"], head=-10), tear)
+            pb = _mix(POSES["stand"], _POSE_SHAKE, reach * (1 - 0.6 * tear))
+            self.fig(im, ax, gy, pa, 1.2 * k, col=ink, flip=tear > 0.5)
+            self.fig(im, bx, gy, pb, 1.2 * k, col=ink, flip=True); d = ImageDraw.Draw(im, "RGBA")
+            sx, sy = cx, gy - 205 * S
+            pw, ph = 58 * S, 74 * S
+            if tear <= 0:
+                d.rectangle([sx - pw, sy - ph, sx + pw, sy + ph], fill=(244, 232, 204, int(255 * reach)))
+                for q in range(4):
+                    yq = sy - ph * 0.6 + q * ph * 0.32
+                    d.line([(sx - pw * 0.7, yq), (sx + pw * 0.7, yq)], fill=(150, 130, 100, int(255 * reach)), width=max(1, int(3 * S)))
+                d.ellipse([sx - 14 * S, sy + ph * 0.55, sx + 14 * S, sy + ph * 0.95], fill=(190, 40, 40, int(255 * reach)))
+            else:
+                fly = (lt - tear_t)
+                for side in (-1, 1):
+                    ox = side * (8 + 90 * fly) * S
+                    oy = 160 * S * fly * fly
+                    rot = side * fly * 1.6
+                    c, sn = math.cos(rot), math.sin(rot)
+                    hw = pw / 2
+                    pts = [(-hw, -ph), (hw, -ph), (hw, ph), (-hw, ph)]
+                    P = [(sx + side * hw + ox + x * c - y * sn, sy + oy + x * sn + y * c) for x, y in pts]
+                    d.polygon(P, fill=(244, 232, 204, int(255 * max(0, 1 - fly / 1.6))))
+        elif j == 1:                                  # a free person in shackles, coins into the seller's hand
+            sx, px = cx - 110 * k * u, cx + 110 * k * u
+            pose_s = dict(POSES["stand"], ua=(300, 250), fa=(330, 262), head=-6)
+            self.fig(im, sx, gy, pose_s, 1.2 * k, col=ink)
+            self.fig(im, px, gy, dict(_POSE_BOW, torso=74, head=-55, hip=(0, 136)), 1.15 * k, col=ink, flip=True); d = ImageDraw.Draw(im, "RGBA")
+            (hx, hy), _ = _hand(sx, gy, pose_s, S, 1)
+            (cx2, cy2), _ = _hand(sx, gy, pose_s, S, 0)
+            wx, wy = px - 30 * S, gy - 150 * S                  # the bound wrists
+            chain = [(lerp(hx, wx, q / 14), lerp(hy, wy, q / 14) + 40 * S * math.sin(math.pi * q / 14)) for q in range(15)]
+            for q, (qx, qy) in enumerate(chain):
+                r = 6 * S
+                d.ellipse([qx - r, qy - r * 0.7, qx + r, qy + r * 0.7], outline=(170, 160, 150, 255), width=max(1, int(3 * S)))
+            d.ellipse([wx - 18 * S, wy - 12 * S, wx + 18 * S, wy + 12 * S], outline=(190, 180, 170, 255), width=max(2, int(6 * S)))
+            nco = int(max(0, min(7, (lt - 0.8) / 0.35))) if lt > 0 else 0
+            for q in range(nco):
+                fall = min(1.0, (lt - 0.8 - q * 0.35) / 0.3)
+                yq = lerp(cy2 - 260 * S, cy2 - 8 * S - q * 9 * S, ease(fall))
+                d.ellipse([cx2 - 16 * S, yq - 6 * S, cx2 + 16 * S, yq + 6 * S], fill=(240, 200, 90, 255))
+            if 0 < lt and nco:
+                dg.ellipse([cx2 - 50 * S, cy2 - 120 * S, cx2 + 50 * S, cy2 + 10 * S], fill=60)
+        else:                                         # the worker builds, asks, and the boss walks off with the bag
+            bxs, wkx, wallx = cx - 165 * k * u, cx + 10 * k * u, cx + 150 * k * u
+            ask_t = D - 3.2
+            rows = int(min(7, max(0, lt / (ask_t / 7)))) if lt > 0 else 0
+            for r in range(rows):
+                for q in range(2):
+                    x0 = wallx - 60 * S + q * 60 * S + (30 * S if r % 2 else 0)
+                    y0 = gy - (r + 1) * 30 * S
+                    d.rectangle([x0, y0, x0 + 56 * S, y0 + 26 * S], fill=(176, 96, 70, 255), outline=(110, 60, 50, 255))
+            if lt < ask_t:
+                ph = 0.5 + 0.5 * math.sin(lt * 4)
+                pose_w = _mix(_POSE_LIFT, POSES["stand"], ph)
+                self.fig(im, wkx, gy, pose_w, 1.2 * k, col=ink)
+            else:
+                pose_w = _mix(POSES["stand"], dict(_POSE_REACH, ua=(330, 262), fa=(350, 268), torso=78, hip=(0, 140)), ease((lt - ask_t) / 0.5))
+                self.fig(im, wkx, gy, pose_w, 1.2 * k, col=ink, flip=True)
+            turn = ease((lt - ask_t - 1.0) / 0.4) if lt > ask_t + 1.0 else 0.0
+            pose_b = dict(POSES["stand"], ua=(280, 250), fa=(272, 262), head=8)
+            self.fig(im, bxs - 40 * S * turn, gy, pose_b, 1.2 * k, col=ink, flip=turn > 0.5); d = ImageDraw.Draw(im, "RGBA")
+            (mx, my), _ = _hand(bxs - 40 * S * turn, gy, pose_b, S, 0)
+            if turn > 0.5:
+                mx = 2 * (bxs - 40 * S * turn) - mx
+            d.ellipse([mx - 30 * S, my - 10 * S, mx + 30 * S, my + 46 * S], fill=(200, 160, 80, 255))
+            d.polygon([(mx - 12 * S, my - 8 * S), (mx + 12 * S, my - 8 * S), (mx, my - 26 * S)], fill=(200, 160, 80, 255))
+            d.text((mx, my + 20 * S), "$", font=self.font("Lora.ttf", 30 * k), fill=(90, 60, 20, 255), anchor="mm")
+            if lt > ask_t + 0.2 and rd < 1:
+                ba = ease((lt - ask_t - 0.2) / 0.3) * (1 - rd)
+                bubble(d, dg, wkx + 30 * S, gy - 470 * S, 90 * S, 64 * S, ba, tail=-1, glow=40)
+                d.text((wkx + 30 * S, gy - 470 * S), "?", font=self.font("Lora.ttf", 64 * k), fill=(60, 60, 70, int(255 * ba)), anchor="mm")
+
+
+BATCH6["three_against"] = ThreeAgainst
