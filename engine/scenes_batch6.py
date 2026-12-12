@@ -540,3 +540,170 @@ class EndScreenLight(_EndScreenBase, LightStage):
 
 
 BATCH6.update({"sirat": Sirat, "end_screen": EndScreen, "end_screen_light": EndScreenLight})
+
+
+# ====================================================================== three Allah will not look at (Muslim 106)
+from scenes_explainer import L_TORSO, L_UA, L_FA, _pt   # noqa: E402
+from scenes_light import _POSE_POINT, _POSE_WAVE         # noqa: E402
+from scenes_batch5 import bubble, _POSE_AWAY             # noqa: E402
+
+
+def _hand(x, g, pose, S, i):
+    """Wrist position of arm i for draw_stick geometry (no flip)."""
+    hx, hy = x + pose["hip"][0] * S, g - pose["hip"][1] * S
+    nx, ny = _pt(hx, hy, pose["torso"], L_TORSO * S)
+    ex, ey = _pt(nx, ny + 8 * S, pose["ua"][i], L_UA * S)
+    return _pt(ex, ey, pose["fa"][i], L_FA * S), (nx, ny)
+
+
+class ThreeUnseen(Stage):
+    """Three figures on numbered pedestals under spotlights (a giant 3 behind them). The camera visits each:
+    1 a man in a long robe whose hem drags on the floor, chin up; 2 a giver pointing at the person he gave a gift to,
+    with a speech bubble; 3 a seller at a stall with his hand raised in an oath over a scale and coins. After each
+    reveal its spotlight goes out. The close shows all three, dark, numbers glowing for a 1/2/3 comment.
+    Beats: hook, said, one, two, three, cta. Allah is not depicted: the lights going out are a symbol only."""
+    text_y = 0.24
+    text_zone = (0.165, 0.42)
+    ambience = "night_room"
+
+    def build(self):
+        w, h, u = self.w, self.h, self.u
+        self.base = vgrad(w, h, [(0, (12, 12, 28)), (0.6, (30, 26, 48)), (0.80, (40, 32, 50)), (0.801, (26, 22, 32)), (1, (14, 12, 18))])
+        self.gy = h * 0.80
+        self.f_big = self.font("Lora.ttf", 520)
+        self.f_num = self.font("Lora.ttf", 76)
+        self.f_bub = self.font("Lora.ttf", 64)
+
+    def bd(self, name, default=4.0):
+        return getattr(self, "beats", {}).get(name, (0, default))[1]
+
+    def layout(self, t, T):
+        w = self.w
+        row = [(w * 0.2, 0.52), (w * 0.5, 0.52), (w * 0.8, 0.52)]
+        foc = lambda i: [(w * 0.5 + (j - i) * w * 1.15, 1.0) for j in range(3)]
+        keys = [(T["hook"], row), (T["one"], foc(0)), (T["two"], foc(1)), (T["three"], foc(2)), (T["cta"], row)]
+        cur = keys[0][1]
+        for k in range(1, len(keys)):
+            tk, lay = keys[k]
+            if t >= tk:
+                e = ease((t - tk) / 0.75)
+                prev = keys[k - 1][1] if k > 1 else row
+                cur = [(lerp(p[0], q[0], e), lerp(p[1], q[1], e)) for p, q in zip(prev, lay)]
+        return cur
+
+    def lit(self, j, t, T):
+        names = ("one", "two", "three")
+        on = ease((t - T["hook"] - 0.2) / 0.6)
+        off_t = T[names[j]] + self.bd(names[j]) - 0.95
+        if t > off_t:
+            on *= 1 - 0.88 * ease((t - off_t) / 0.4)
+        return on
+
+    def station(self, im, j, cx, k, L, t, T, dg):
+        w, h, u = self.w, self.h, self.u
+        gy = self.gy
+        S = 1.2 * k * u
+        d = ImageDraw.Draw(im, "RGBA")
+        # spotlight cone + pool
+        dg.polygon([(cx - 50 * k * u, 0), (cx + 50 * k * u, 0), (cx + 230 * k * u, gy), (cx - 230 * k * u, gy)], fill=int(34 * L))
+        dg.ellipse([cx - 250 * k * u, gy - 40 * k * u, cx + 250 * k * u, gy + 40 * k * u], fill=int(120 * L))
+        # pedestal with its number
+        pc = (int(lerp(40, 70, L)), int(lerp(36, 58, L)), int(lerp(52, 70, L)), 255)
+        d.rounded_rectangle([cx - 170 * k * u, gy, cx + 170 * k * u, gy + 110 * k * u], radius=int(16 * k * u), fill=pc)
+        nf = self.font("Lora.ttf", 76 * k)
+        d.text((cx, gy + 56 * k * u), str(j + 1), font=nf, fill=(255, 214, 140, int(255 * (0.45 + 0.55 * max(L, 0.35)))), anchor="mm")
+        ink = (int(lerp(110, 245, L)), int(lerp(104, 236, L)), int(lerp(110, 222, L)))
+        names = ("one", "two", "three")
+        act = ease((t - T[names[j]] - 0.5) / 0.8) if t > T[names[j]] else 0.0
+        if j == 0:                                    # the long robe dragging on the floor
+            x = cx + 40 * k * u * math.sin(t * 0.8) * act
+            pose = _mix(POSES["stand"], dict(POSES["stand"], torso=97, head=26), act)
+            _, (nx, ny) = _hand(x, gy, pose, S, 0)
+            sway = 10 * k * u * math.sin(t * 2.4)
+            robe = [(nx - 20 * S, ny + 10 * S), (nx + 20 * S, ny + 10 * S), (x + 46 * S, gy), (x - 46 * S, gy),
+                    (x - 46 * S - (50 + 110 * act) * S + sway, gy + 2 * S), (x - 46 * S - (40 + 100 * act) * S + sway, gy - 12 * S)]
+            rc = (int(lerp(60, 120, L)), int(lerp(30, 40, L)), int(lerp(40, 50, L)), 255)
+            d.polygon(robe, fill=rc)
+            d.line(robe[2:5], fill=(214, 176, 96, int(255 * L)), width=max(2, int(4 * S)))
+            self.fig(im, x, gy, pose, 1.2 * k, col=ink); d = ImageDraw.Draw(im, "RGBA")
+            if act > 0.2:                             # dust where the hem drags
+                for q in range(4):
+                    r = (8 + 5 * q) * S
+                    dx = x - 70 * S - (70 + 120 * act) * S - q * 26 * S
+                    d.ellipse([dx - r, gy - r * 1.4, dx + r, gy + r * 0.3], fill=(150, 130, 120, int(70 * act * L)))
+        elif j == 1:                                  # the giver reminds the receiver of his gift
+            gx, rx = cx - 90 * k * u, cx + 110 * k * u
+            give = ease((t - T["two"] - 0.1) / 0.9) if t > T["two"] else 0.0
+            point = ease((t - T["two"] - 1.3) / 0.5) if t > T["two"] + 1.3 else 0.0
+            pose = _mix(_mix(POSES["stand"], dict(_POSE_POINT, ua=(20, 262), fa=(10, 268)), max(give * (1 - point), 0)), dict(_POSE_POINT, head=16), point)
+            self.fig(im, gx, gy, pose, 1.2 * k, col=ink)
+            self.fig(im, rx, gy, POSES["sit_sad"], 1.1 * k, col=ink, flip=True); d = ImageDraw.Draw(im, "RGBA")
+            (hx, hy), _ = _hand(gx, gy, pose, S, 0)
+            bx = lerp(gx + 60 * S, rx - 20 * S, give)
+            by = lerp(gy - 190 * S, gy - 120 * S, give) if give < 1 else gy - 120 * S
+            bs = 34 * S
+            d.rectangle([bx - bs, by - bs, bx + bs, by + bs], fill=(196, 60, 70, int(255 * max(L, 0.4))))
+            d.rectangle([bx - bs * 0.18, by - bs, bx + bs * 0.18, by + bs], fill=(240, 210, 120, int(255 * max(L, 0.4))))
+            d.rectangle([bx - bs, by - bs * 0.18, bx + bs, by + bs * 0.18], fill=(240, 210, 120, int(255 * max(L, 0.4))))
+            if point > 0 and L > 0.3:
+                ba = point * min(1, L * 1.4)
+                bubble(d, dg, gx - 30 * S, gy - 470 * S, 110 * S, 64 * S, ba, tail=1, glow=40)
+                d.text((gx - 30 * S, gy - 470 * S), "!!", font=self.font("Lora.ttf", 64 * k), fill=(200, 40, 40, int(255 * ba)), anchor="mm")
+        else:                                         # the seller swears over his scale
+            sx, tx = cx - 120 * k * u, cx + 90 * k * u
+            oath = ease((t - T["three"] - 1.0) / 0.5) if t > T["three"] + 1.0 else 0.0
+            pose = _mix(POSES["stand"], dict(_POSE_WAVE, ua=(80, 300), fa=(92, 330), head=10), oath)
+            self.fig(im, sx, gy, pose, 1.2 * k, col=ink); d = ImageDraw.Draw(im, "RGBA")
+            tc = (int(lerp(70, 140, L)), int(lerp(50, 100, L)), int(lerp(40, 70, L)), 255)
+            ty = gy - 150 * S
+            d.rectangle([tx - 150 * S, ty, tx + 150 * S, ty + 18 * S], fill=tc)
+            for lx in (tx - 130 * S, tx + 120 * S):
+                d.rectangle([lx, ty, lx + 12 * S, gy], fill=tc)
+            for q in range(3):                        # sacks under the table
+                qx = tx - 90 * S + q * 80 * S
+                d.ellipse([qx - 36 * S, gy - 70 * S, qx + 36 * S, gy], fill=(150, 120, 80, int(255 * max(L, 0.4))))
+            col = (214, 176, 96, int(255 * max(L, 0.4)))          # scale on the table
+            px, py = tx + 40 * S, ty - 130 * S
+            d.line([(px, ty), (px, py)], fill=col, width=max(2, int(5 * S)))
+            tilt = 0.18 * math.sin(t * 1.6) * oath
+            ax, ay = px - 70 * S * math.cos(tilt), py - 70 * S * math.sin(tilt)
+            bx2, by2 = px + 70 * S * math.cos(tilt), py + 70 * S * math.sin(tilt)
+            d.line([(ax, ay), (bx2, by2)], fill=col, width=max(2, int(5 * S)))
+            for (qx, qy) in ((ax, ay), (bx2, by2)):
+                d.chord([qx - 34 * S, qy + 34 * S, qx + 34 * S, qy + 64 * S], 0, 180, fill=col)
+                d.line([(qx, qy), (qx - 30 * S, qy + 48 * S)], fill=col, width=max(1, int(2 * S)))
+                d.line([(qx, qy), (qx + 30 * S, qy + 48 * S)], fill=col, width=max(1, int(2 * S)))
+            for q in range(5):                        # coins
+                cxq, cyq = tx - 100 * S + q * 18 * S, ty - 8 * S - (q % 2) * 10 * S
+                d.ellipse([cxq - 12 * S, cyq - 7 * S, cxq + 12 * S, cyq + 7 * S], fill=(240, 200, 90, int(255 * max(L, 0.4))))
+            if oath > 0 and L > 0.3:
+                ba = oath * min(1, L * 1.4)
+                bubble(d, dg, sx + 10 * S, gy - 480 * S, 110 * S, 64 * S, ba, tail=-1, glow=40)
+                d.text((sx + 10 * S, gy - 480 * S), "!!", font=self.font("Lora.ttf", 64 * k), fill=(200, 40, 40, int(255 * ba)), anchor="mm")
+
+    def frame(self, t):
+        w, h, u = self.w, self.h, self.u
+        T = _T(self, ("hook", "said", "one", "two", "three", "cta"))
+        im = to_img(self.base); d = ImageDraw.Draw(im, "RGBA")
+        glow = Image.new("L", (w, h), 0); dg = ImageDraw.Draw(glow)
+        # the giant 3 behind the row (hook and said), then 1/2/3 glowing at the close
+        a3 = ease((t - T["hook"]) / 0.5) * (1 - ease((t - T["one"]) / 0.5))
+        if a3 > 0:
+            z = 1.25 - 0.25 * ease((t - T["hook"]) / 0.7)
+            d.text((w / 2, h * 0.60), "3", font=self.font("Lora.ttf", 520 * z), fill=(214, 176, 96, int(60 * a3)), anchor="mm")
+            dg.ellipse([w * 0.2, h * 0.40, w * 0.8, h * 0.78], fill=int(50 * a3))
+        lay = self.layout(t, T)
+        for j in range(3):
+            cx, k = lay[j]
+            if -w * 0.6 < cx < w * 1.6:
+                self.station(im, j, cx, k, self.lit(j, t, T), t, T, dg)
+        if t > T["cta"] + 0.5:                         # numbers pulse for the comment prompt
+            a = ease((t - T["cta"] - 0.5) / 0.6)
+            for j in range(3):
+                cx, k = lay[j]
+                pulse = 0.5 + 0.5 * math.sin(t * 4 - j * 0.9)
+                dg.ellipse([cx - 90 * k * u, self.gy + 10 * k * u, cx + 90 * k * u, self.gy + 100 * k * u], fill=int(150 * a * pulse))
+        return self.finish(im, glow, col=(255, 220, 160), blur=24, t=t)
+
+
+BATCH6["three_unseen"] = ThreeUnseen
