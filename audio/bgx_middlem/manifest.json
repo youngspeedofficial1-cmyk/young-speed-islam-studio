@@ -9,9 +9,7 @@
   "speed": null,
   "seed": null,
   "num_step": 32,
-  "takes": null,
-  "cer": 0.0,
-  "asr": ""
+  "takes": null
  },
  "1": {
   "file": "01.wav",
@@ -23,15 +21,25 @@
   "speed": null,
   "seed": null,
   "num_step": 32,
-  "takes": null,
-  "cer": 0.0,
-  "asr": ""
+  "takes": null
  },
  "2": {
   "file": "02.wav",
   "text": "So brave!",
   "engine": "omnivoice",
   "hash": "2fb9b632f1e49437e303fe8dad37fa3f5d3539a2",
+  "ref": null,
+  "instruct": "male, middle-aged, low pitch",
+  "speed": null,
+  "seed": null,
+  "num_step": 32,
+  "takes": null
+ },
+ "3": {
+  "file": "03.wav",
+  "text": "Don't forget what I did for you!",
+  "engine": "omnivoice",
+  "hash": "507e3855a065db24a7d84f3fc6a1e92de6fd6e09",
   "ref": null,
   "instruct": "male, middle-aged, low pitch",
   "speed": null,

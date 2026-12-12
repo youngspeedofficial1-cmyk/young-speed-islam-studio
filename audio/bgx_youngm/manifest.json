@@ -9,9 +9,7 @@
   "speed": null,
   "seed": null,
   "num_step": 32,
-  "takes": null,
-  "cer": 0.0,
-  "asr": ""
+  "takes": null
  },
  "1": {
   "file": "01.wav",
@@ -23,9 +21,7 @@
   "speed": null,
   "seed": null,
   "num_step": 32,
-  "takes": null,
-  "cer": 0.0,
-  "asr": ""
+  "takes": null
  },
  "2": {
   "file": "02.wav",
@@ -37,9 +33,7 @@
   "speed": null,
   "seed": null,
   "num_step": 32,
-  "takes": null,
-  "cer": 0.0,
-  "asr": ""
+  "takes": null
  },
  "3": {
   "file": "03.wav",
@@ -51,9 +45,7 @@
   "speed": null,
   "seed": null,
   "num_step": 32,
-  "takes": null,
-  "cer": 0.0,
-  "asr": ""
+  "takes": null
  },
  "4": {
   "file": "04.wav",
@@ -65,15 +57,25 @@
   "speed": null,
   "seed": null,
   "num_step": 32,
-  "takes": null,
-  "cer": 0.0,
-  "asr": ""
+  "takes": null
  },
  "5": {
   "file": "05.wav",
   "text": "Relax. No one will know.",
   "engine": "omnivoice",
   "hash": "5336b803a7506c82121648bfc93ff597cd93730e",
+  "ref": null,
+  "instruct": "male, young adult, moderate pitch",
+  "speed": null,
+  "seed": null,
+  "num_step": 32,
+  "takes": null
+ },
+ "6": {
+  "file": "06.wav",
+  "text": "I swear, it's the best quality!",
+  "engine": "omnivoice",
+  "hash": "8b50ec566b720a64ce0426effbbc58f5cec5d724",
   "ref": null,
   "instruct": "male, young adult, moderate pitch",
   "speed": null,
