@@ -45,6 +45,32 @@
   "speed": null,
   "seed": null,
   "num_step": 32,
+  "takes": null
+ },
+ "4": {
+  "file": "04.wav",
+  "text": "You have my word!",
+  "engine": "omnivoice",
+  "hash": "a4586383ad7d67b157d1a92adc2c6ddd4ec5a39a",
+  "ref": null,
+  "instruct": "male, middle-aged, low pitch",
+  "speed": null,
+  "seed": null,
+  "num_step": 32,
+  "takes": null,
+  "cer": 0.0,
+  "asr": ""
+ },
+ "5": {
+  "file": "05.wav",
+  "text": "Next month. Maybe.",
+  "engine": "omnivoice",
+  "hash": "1a7038d65ec45cbb55a8d2403411f70c69a8db1a",
+  "ref": null,
+  "instruct": "male, middle-aged, low pitch",
+  "speed": null,
+  "seed": null,
+  "num_step": 32,
   "takes": null,
   "cer": 0.0,
   "asr": ""

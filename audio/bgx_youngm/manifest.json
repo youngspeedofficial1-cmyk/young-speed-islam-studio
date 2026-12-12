@@ -81,6 +81,18 @@
   "speed": null,
   "seed": null,
   "num_step": 32,
+  "takes": null
+ },
+ "7": {
+  "file": "07.wav",
+  "text": "Where is my pay?",
+  "engine": "omnivoice",
+  "hash": "a99685f649a248b839ebcc996bf71773f32450ad",
+  "ref": null,
+  "instruct": "male, young adult, moderate pitch",
+  "speed": null,
+  "seed": null,
+  "num_step": 32,
   "takes": null,
   "cer": 0.0,
   "asr": ""
