@@ -1,0 +1,32 @@
+{
+ "videos": [
+  {
+   "name": "three_unseen_en",
+   "voice_en": "en-US-AndrewNeural",
+   "rate_en": "-16%",
+   "lines": [
+    {
+     "say_en": "Three people Allah will not even look at, on the Day of Judgment."
+    },
+    {
+     "say_en": "The Prophet, peace be upon him, said: Three are the persons with whom Allah would neither speak on the Day of Resurrection, nor would look at them."
+    },
+    {
+     "say_en": "One. The dragger of the lower garment."
+    },
+    {
+     "say_en": "Two. The recounter of obligation."
+    },
+    {
+     "say_en": "Three. The seller of goods by false oath."
+    },
+    {
+     "say_en": "Which one do people take lightly today? Comment one, two, or three."
+    },
+    {
+     "say_en": "Follow and subscribe, for a daily reminder."
+    }
+   ]
+  }
+ ]
+}

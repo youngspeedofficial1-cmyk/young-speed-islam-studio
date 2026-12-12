@@ -1,0 +1,53 @@
+{
+ "videos": [
+  {
+   "name": "bgx_middlem",
+   "instruct": "male, middle-aged, low pitch",
+   "language": "en",
+   "num_step": 32,
+   "lines": [
+    {
+     "say_en": "I hate you!"
+    },
+    {
+     "say_en": "Fresh wheat! Best price in the market!"
+    },
+    {
+     "say_en": "So brave!"
+    },
+    {
+     "say_en": "Don't forget what I did for you!"
+    }
+   ]
+  },
+  {
+   "name": "bgx_youngm",
+   "instruct": "male, young adult, moderate pitch",
+   "language": "en",
+   "num_step": 32,
+   "lines": [
+    {
+     "say_en": "Haha, look at him!"
+    },
+    {
+     "say_en": "I swear, I was there!"
+    },
+    {
+     "say_en": "I'm better than you."
+    },
+    {
+     "say_en": "I don't care if it's true. I'm not listening."
+    },
+    {
+     "say_en": "It's just a small lie."
+    },
+    {
+     "say_en": "Relax. No one will know."
+    },
+    {
+     "say_en": "I swear, it's the best quality!"
+    }
+   ]
+  }
+ ]
+}
