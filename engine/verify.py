@@ -145,7 +145,8 @@ def check_quran(lines, reg=()):
         # quoted translations: this line + preceding consecutive quoted lines that this ref closes
         qlines = [i]
         j = i - 1
-        while j >= 0 and quotes(lines[j]["text"]) and not refs_in(lines[j].get("sub", "")):
+        while (j >= 0 and quotes(lines[j]["text"]) and not refs_in(lines[j].get("sub", ""))
+               and not lines[j].get("text0_ref") and not HADITH_RE.search(lines[j].get("sub", ""))):   # stop at hadith lines
             qlines.insert(0, j); j -= 1
         for k in qlines:
             for field in ("text", "sub", "text2"):

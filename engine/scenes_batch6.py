@@ -828,3 +828,130 @@ class ThreeAgainst(ThreeUnseen):
 
 
 BATCH6["three_against"] = ThreeAgainst
+
+
+# ====================================================================== Ayat al-Kursi before sleep (Bukhari 2311)
+class NightGuard(Stage):
+    """A quiet night town; one house cut open to show a person asleep. Dark wisps drift around it; on "a guard",
+    a golden dome forms over the house and pushes them away; the sleeper rests (Zzz) under a ring of stars; then
+    dawn breaks, the dome melts into sunlight and the sleeper sits up. Nobody from the story is depicted (the
+    thief who was Shaytan is not shown: the wisps are abstract). Beats: hook, guard, truth, ayah, cta."""
+    text_y = 0.24
+    text_zone = (0.165, 0.42)
+    ambience = "night_room"
+
+    def build(self):
+        w, h, u, rng = self.w, self.h, self.u, self.rng
+        self.night = vgrad(w, h, [(0, (8, 10, 30)), (0.55, (22, 26, 60)), (0.84, (34, 36, 70)), (0.841, (14, 14, 26)), (1, (8, 8, 16))])
+        self.dawn = vgrad(w, h, [(0, (40, 60, 110)), (0.45, (150, 120, 150)), (0.70, (250, 170, 120)), (0.84, (255, 210, 150)), (0.841, (40, 30, 34)), (1, (20, 16, 20))])
+        self.gy = h * 0.84
+        self.stars = [(rng.uniform(0, w), rng.uniform(0, h * 0.62), rng.uniform(0.6, 2.0), rng.uniform(0, 6)) for _ in range(110)]
+        self.town = []
+        x = -20 * u
+        while x < w + 20 * u:
+            bw = rng.uniform(70, 130) * u
+            self.town.append((x, bw, rng.uniform(60, 150) * u, rng.random() < 0.35))
+            x += bw + rng.uniform(4, 16) * u
+        self.wisps = [(rng.uniform(0, 6.28), rng.uniform(0.6, 1.2), rng.uniform(0.8, 1.3)) for _ in range(6)]
+
+    def frame(self, t):
+        w, h, u = self.w, self.h, self.u
+        T = _T(self, ("hook", "guard", "truth", "ayah", "cta"))
+        dur = lambda k: getattr(self, "beats", {}).get(k, (0, 5.0))[1]
+        day = ease((t - T["cta"] - 0.2) / 2.2) if t > T["cta"] else 0.0
+        base = (np.asarray(self.night, np.float32) * (1 - day) + np.asarray(self.dawn, np.float32) * day).astype(np.uint8)
+        im = to_img(base); d = ImageDraw.Draw(im, "RGBA")
+        glow = Image.new("L", (w, h), 0); dg = ImageDraw.Draw(glow)
+        gy, hx = self.gy, w * 0.5
+        # stars and moon (fade at dawn); a ring of stars during the ayah
+        ring = ease((t - T["ayah"]) / 1.2) * (1 - day) if t > T["ayah"] else 0.0
+        for i, (sx, sy, br, sd) in enumerate(self.stars):
+            tw = 0.55 + 0.45 * math.sin(t * 1.8 + sd)
+            x, y = sx, sy
+            if ring > 0 and i < 40:
+                q = i / 40 * math.tau + t * 0.05
+                x = lerp(sx, w * 0.5 + math.cos(q) * w * 0.36, ring)
+                y = lerp(sy, h * 0.56 + math.sin(q) * w * 0.20, ring)
+            r = br * u * (1 + 0.5 * ring * (i < 40))
+            d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 250, 230, int(200 * tw * (1 - day))))
+        mx, my, mr = w * 0.84, h * 0.535, 40 * u
+        d.ellipse([mx - mr, my - mr, mx + mr, my + mr], fill=(250, 238, 200, int(255 * (1 - day))))
+        d.ellipse([mx - mr * 0.55, my - mr * 1.1, mx + mr * 1.35, my + mr * 0.8], fill=tuple(int(c) for c in base[int(my), int(mx)]) + (int(255 * (1 - day)),))
+        dg.ellipse([mx - mr * 2.4, my - mr * 2.4, mx + mr * 2.4, my + mr * 2.4], fill=int(50 * (1 - day)))
+        if day > 0:                                           # the sun rises behind the town
+            sy = lerp(gy + 60 * u, gy - 120 * u, day)
+            sx_ = w * 0.18
+            dg.ellipse([sx_ - 260 * u, sy - 260 * u, sx_ + 260 * u, sy + 260 * u], fill=int(160 * day))
+            d.ellipse([sx_ - 90 * u, sy - 90 * u, sx_ + 90 * u, sy + 90 * u], fill=(255, 236, 190, int(255 * day)))
+            gcol = tuple(int(c) for c in base[min(h - 1, int(gy) + 4), 5])
+            d.rectangle([0, gy, w, h], fill=gcol + (255,))                 # keep the sun behind the ground
+            dg.rectangle([0, gy, w, h], fill=0)
+        # the town silhouette
+        for x, bw, bh, lit in self.town:
+            if abs(x + bw / 2 - hx) < w * 0.24:
+                continue
+            col = (int(lerp(16, 60, day)), int(lerp(16, 44, day)), int(lerp(32, 52, day)), 255)
+            d.rectangle([x, gy - bh, x + bw, gy], fill=col)
+            if lit and day < 0.8:
+                d.rectangle([x + bw * 0.4, gy - bh * 0.6, x + bw * 0.6, gy - bh * 0.4], fill=(255, 210, 130, int(180 * (1 - day))))
+        # dark wisps (abstract): close in the hook, pushed out once the guard appears
+        dome = ease((t - T["guard"] - 0.55 * dur("guard")) / 0.9) if t > T["guard"] else 0.0
+        fade_w = 1 - ease((t - T["ayah"]) / 1.0) if t > T["ayah"] else 1.0
+        R = w * 0.44
+        for k, (ph, sp, sz) in enumerate(self.wisps):
+            if fade_w <= 0:
+                break
+            ang = ph + t * 0.45 * sp
+            rad = lerp(w * 0.34, w * 0.62, dome) + 30 * u * math.sin(t * 1.3 + k)
+            for q in range(9):
+                a2 = ang - q * 0.07
+                x = hx + math.cos(a2) * rad
+                y = gy - abs(math.sin(a2)) * rad * 0.9 - 40 * u
+                r = (26 - q * 2.2) * u * sz
+                d.ellipse([x - r, y - r, x + r, y + r], fill=(6, 4, 12, int(120 * fade_w * (1 - q / 10))))
+        # the house, cut open
+        hw, wh = w * 0.28, h * 0.13
+        wall = (int(lerp(60, 120, day)), int(lerp(48, 96, day)), int(lerp(60, 90, day)), 255)
+        inner = (int(lerp(70, 210, day)), int(lerp(52, 176, day)), int(lerp(46, 140, day)), 255)
+        d.rectangle([hx - hw, gy - wh, hx + hw, gy], fill=wall)
+        d.rectangle([hx - hw + 14 * u, gy - wh + 14 * u, hx + hw - 14 * u, gy], fill=inner)
+        d.polygon([(hx - hw - 24 * u, gy - wh), (hx + hw + 24 * u, gy - wh), (hx, gy - wh - h * 0.07)], fill=wall)
+        lamp = 1 - day
+        dg.ellipse([hx + hw * 0.55 - 70 * u, gy - wh * 0.75 - 70 * u, hx + hw * 0.55 + 70 * u, gy - wh * 0.75 + 70 * u], fill=int(110 * lamp))
+        d.ellipse([hx + hw * 0.55 - 14 * u, gy - wh * 0.75 - 14 * u, hx + hw * 0.55 + 14 * u, gy - wh * 0.75 + 14 * u], fill=(255, 220, 150, int(255 * max(lamp, 0.2))))
+        # the bed and the sleeper (sits up at dawn)
+        bx0, bx1, by = hx - hw * 0.75, hx + hw * 0.35, gy - 46 * u
+        d.rectangle([bx0, by, bx1, by + 22 * u], fill=(140, 100, 80, 255))
+        d.rectangle([bx0, by + 22 * u, bx0 + 10 * u, gy], fill=(120, 84, 66, 255))
+        d.rectangle([bx1 - 10 * u, by + 22 * u, bx1, gy], fill=(120, 84, 66, 255))
+        wake = ease((t - T["cta"] - 1.6) / 0.8) if t > T["cta"] + 1.6 else 0.0
+        hxh, hyh = lerp(bx0 + 36 * u, bx0 + 70 * u, wake), lerp(by - 16 * u, by - 92 * u, wake)
+        d.rounded_rectangle([bx0 + 6 * u, by - 22 * u, bx0 + 66 * u, by + 2 * u], radius=int(10 * u), fill=(236, 230, 220, 255))
+        d.line([(hxh, hyh), (lerp(bx0 + 90 * u, bx0 + 72 * u, wake), lerp(by - 10 * u, by - 10 * u, wake))], fill=(236, 226, 214, 255), width=max(3, int(8 * u)))
+        d.ellipse([hxh - 20 * u, hyh - 20 * u, hxh + 20 * u, hyh + 20 * u], fill=(236, 226, 214, 255))
+        breath = 4 * u * math.sin(t * 1.6) * (1 - wake)
+        d.rounded_rectangle([bx0 + 60 * u, by - 26 * u - breath, bx1 - 6 * u, by + 6 * u], radius=int(14 * u), fill=(90, 110, 170, 255))
+        if T["truth"] < t < T["cta"] + 1.6:              # Zzz
+            for q in range(3):
+                k3 = ((t - T["truth"]) * 0.5 + q / 3) % 1.0
+                zx, zy = bx0 + 60 * u + k3 * 90 * u, by - 40 * u - k3 * 160 * u
+                d.text((zx, zy), "z", font=self.font("Lora.ttf", 30 + 20 * k3), fill=(230, 230, 255, int(200 * (1 - k3))), anchor="mm")
+        # the guard: a golden dome over the house
+        if dome > 0:
+            a = dome * (1 - 0.7 * day)
+            box = [hx - R, gy - R, hx + R, gy + R]
+            dg.pieslice(box, 180, 360, fill=int(60 * a))
+            d.arc(box, 180, 360, fill=(255, 214, 130, int(230 * a)), width=max(2, int(5 * u)))
+            for q in range(3):                             # pulses travelling up the dome
+                k4 = ((t - T["guard"]) * 0.35 + q / 3) % 1.0
+                rr = R * (0.6 + 0.4 * k4)
+                d.arc([hx - rr, gy - rr, hx + rr, gy + rr], 180, 360, fill=(255, 220, 150, int(90 * a * (1 - k4))), width=max(1, int(3 * u)))
+            for q in range(14):                            # rising sparks along the rim
+                k5 = ((t * 0.3 + q / 14) % 1.0)
+                ang = math.pi + q / 14 * math.pi
+                sx, sy = hx + math.cos(ang) * R, gy + math.sin(ang) * R - k5 * 30 * u
+                d.ellipse([sx - 3 * u, sy - 3 * u, sx + 3 * u, sy + 3 * u], fill=(255, 230, 170, int(200 * a * (1 - k5))))
+        return self.finish(im, glow, col=(255, 214, 150), blur=24, t=t)
+
+
+BATCH6["night_guard"] = NightGuard
