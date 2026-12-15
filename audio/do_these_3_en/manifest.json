@@ -1,0 +1,50 @@
+{
+ "0": {
+  "file": "00.mp3",
+  "text": "Do these three things, and Allah will do the same for you.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "353bb6662eb3781a5e6aa20c67ae7bb5c49d542d"
+ },
+ "1": {
+  "file": "01.mp3",
+  "text": "The Prophet, peace be upon him, said: He who alleviates the suffering of a brother out of the sufferings of the world, Allah would alleviate his suffering from the sufferings of the Day of Resurrection.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "d44af49697d1260c1194dfc34043507d6faf6bf3"
+ },
+ "2": {
+  "file": "02.mp3",
+  "text": "And he who conceals the faults of a Muslim, Allah would conceal his faults in the world and in the Hereafter.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "3a9bedc4521ecd42fa8c83c914c61f65e09c3b8a"
+ },
+ "3": {
+  "file": "03.mp3",
+  "text": "Allah is at the back of a servant, so long as the servant is at the back of his brother.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "22ec070c4e4118bd903bb35f8142fb8bb7e84654"
+ },
+ "4": {
+  "file": "04.mp3",
+  "text": "Who will you help today? Send this to a friend.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "f4f74934847a5e76bc6196dfb09e8ca647a0bb56"
+ },
+ "5": {
+  "file": "05.mp3",
+  "text": "Follow and subscribe, for a daily reminder.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "365403d947a7a85d497930e3135a6fcbf346235d"
+ }
+}

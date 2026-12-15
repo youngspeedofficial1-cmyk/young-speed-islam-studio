@@ -1,0 +1,58 @@
+{
+ "0": {
+  "file": "00.mp3",
+  "text": "Three signs of a hypocrite. Check yourself honestly.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "5dce6cecc5d388f9d453e7032085487ecbd8856c"
+ },
+ "1": {
+  "file": "01.mp3",
+  "text": "The Prophet, peace be upon him, said: The signs of a hypocrite are three.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "b8186072425fdf1953236fd3ad05583cdd24569c"
+ },
+ "2": {
+  "file": "02.mp3",
+  "text": "One. Whenever he speaks, he tells a lie.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "c57f470bb6c906771cf01bd07f93d2105eb1d17f"
+ },
+ "3": {
+  "file": "03.mp3",
+  "text": "Two. Whenever he promises, he always breaks it.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "876e21f5302581c1123adff6d44f7b23873539e1"
+ },
+ "4": {
+  "file": "04.mp3",
+  "text": "Three. If you trust him, he proves to be dishonest.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "2efa1f80fbf375ba1126566b958bc384f08e7974"
+ },
+ "5": {
+  "file": "05.mp3",
+  "text": "Which one do you need to fix today? Comment one, two, or three.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "e8665ff5d4f2f4ad3b47ec24d401869992f61ead"
+ },
+ "6": {
+  "file": "06.mp3",
+  "text": "Follow and subscribe, for a daily reminder.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "365403d947a7a85d497930e3135a6fcbf346235d"
+ }
+}
