@@ -1075,9 +1075,9 @@ def build_audio(clips, starts, shots, total, path, breaths=(), cues=()):
     save_wav(raw, mix.reshape(-1) * 0.7, ch=2)
     # two-pass loudnorm in linear mode: one gain for the whole mix, so quiet silent scenes don't pull the level down
     r = subprocess.run(["ffmpeg", "-hide_banner", "-y", "-i", raw, "-af",
-                        f"loudnorm=I={TARGET_LUFS}:TP=-1.5:LRA=20:print_format=json", "-f", "null", "-"],
+                        f"loudnorm=I={TARGET_LUFS}:TP=-2.0:LRA=20:print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True)
-    af = f"loudnorm=I={TARGET_LUFS}:TP=-1.5:LRA=20"
+    af = f"loudnorm=I={TARGET_LUFS}:TP=-2.0:LRA=20"
     try:
         m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
         af += (f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"

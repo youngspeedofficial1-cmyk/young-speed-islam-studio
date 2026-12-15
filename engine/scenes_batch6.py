@@ -955,3 +955,93 @@ class NightGuard(Stage):
 
 
 BATCH6["night_guard"] = NightGuard
+
+
+# ====================================================================== Part 2: Muslim 107
+from scenes_explainer import R_HEAD           # noqa: E402
+from scenes_light import _POSE_OLD             # noqa: E402
+from scenes_batch5 import _POSE_PROUD, _POSE_HIPS   # noqa: E402
+
+
+def _head(x, g, pose, S, flip=False):
+    A = (lambda a: 180 - a) if flip else (lambda a: a)
+    hx, hy = x + (-1 if flip else 1) * pose["hip"][0] * S, g - pose["hip"][1] * S
+    nx, ny = _pt(hx, hy, A(pose["torso"]), L_TORSO * S)
+    return _pt(nx, ny, A(pose["torso"] + pose["head"]), (R_HEAD + 8) * S), (nx, ny)
+
+
+class ThreeUnseen2(ThreeUnseen):
+    """Part 2 of ThreeUnseen (same pedestals, spotlights that go out). New props:
+    1 an old man with a cane walks toward a doorway glowing red (a symbol, nothing shown inside);
+    2 a king in a crown speaks from a podium (speech bubble);
+    3 a poor man with a patched bundle turns his chin up at a seated person who reaches out to him."""
+
+    def station(self, im, j, cx, k, L, t, T, dg):
+        w, h, u = self.w, self.h, self.u
+        gy = self.gy
+        S = 1.2 * k * u
+        d = ImageDraw.Draw(im, "RGBA")
+        dg.polygon([(cx - 50 * k * u, 0), (cx + 50 * k * u, 0), (cx + 230 * k * u, gy), (cx - 230 * k * u, gy)], fill=int(34 * L))
+        dg.ellipse([cx - 250 * k * u, gy - 40 * k * u, cx + 250 * k * u, gy + 40 * k * u], fill=int(120 * L))
+        pc = (int(lerp(40, 70, L)), int(lerp(36, 58, L)), int(lerp(52, 70, L)), 255)
+        d.rounded_rectangle([cx - 170 * k * u, gy, cx + 170 * k * u, gy + 110 * k * u], radius=int(16 * k * u), fill=pc)
+        d.text((cx, gy + 56 * k * u), str(j + 1), font=self.font("Lora.ttf", 76 * k), fill=(255, 214, 140, int(255 * (0.45 + 0.55 * max(L, 0.35)))), anchor="mm")
+        ink = (int(lerp(110, 245, L)), int(lerp(104, 236, L)), int(lerp(110, 222, L)))
+        names = ("one", "two", "three")
+        lt = t - T[names[j]] if t > T[names[j]] else -1.0
+        act = ease((lt - 0.3) / 0.8) if lt > 0 else 0.0
+        if j == 0:                                    # old man with a cane, toward a red-lit doorway
+            dx = cx + 120 * k * u
+            d.rectangle([dx - 46 * S, gy - 250 * S, dx + 46 * S, gy], fill=(30, 12, 16, 255))
+            d.rectangle([dx - 46 * S, gy - 250 * S, dx + 46 * S, gy], outline=(90, 60, 60, 255), width=max(2, int(6 * S)))
+            red = 0.35 + 0.65 * act
+            d.rectangle([dx - 38 * S, gy - 242 * S, dx + 38 * S, gy], fill=(170, 30, 40, int(150 * red)))
+            dg.rectangle([dx - 40 * S, gy - 244 * S, dx + 40 * S, gy], fill=int(70 * red * L))
+            d.polygon([(dx - 38 * S, gy), (dx + 38 * S, gy), (dx - 10 * S, gy + 40 * S), (dx - 150 * S, gy + 40 * S)], fill=(170, 30, 40, int(60 * red)))
+            x = cx - 120 * k * u + 70 * k * u * act + 6 * k * u * math.sin(t * 3) * act
+            self.fig(im, x, gy, _POSE_OLD, 1.2 * k, col=ink); d = ImageDraw.Draw(im, "RGBA")
+            (hx, hy), _ = _hand(x, gy, _POSE_OLD, S, 0)
+            d.line([(hx, hy), (hx + 14 * S, gy)], fill=(150, 110, 80, 255), width=max(2, int(6 * S)))
+            (hcx, hcy), _ = _head(x, gy, _POSE_OLD, S)
+            d.chord([hcx - R_HEAD * S, hcy - R_HEAD * S, hcx + R_HEAD * S, hcy + R_HEAD * S], 180, 360, fill=(200, 200, 205, 255))   # grey hair
+        elif j == 1:                                  # the king speaks from his podium
+            kx = cx - 40 * k * u
+            pose = dict(POSES["stand"], ua=(300, 250), fa=(40, 262), head=10) if act > 0 else POSES["stand"]
+            pose = _mix(POSES["stand"], pose, act)
+            robe = [(kx - 24 * S, gy - 300 * S), (kx + 24 * S, gy - 300 * S), (kx + 60 * S, gy), (kx - 60 * S, gy)]
+            d.polygon(robe, fill=(120, 30, 50, 255))
+            self.fig(im, kx, gy, pose, 1.2 * k, col=ink); d = ImageDraw.Draw(im, "RGBA")
+            (hcx, hcy), _ = _head(kx, gy, pose, S)
+            cy0 = hcy - R_HEAD * S * 0.7
+            crown = [(hcx - 26 * S, cy0), (hcx - 26 * S, cy0 - 30 * S), (hcx - 13 * S, cy0 - 14 * S), (hcx, cy0 - 36 * S),
+                     (hcx + 13 * S, cy0 - 14 * S), (hcx + 26 * S, cy0 - 30 * S), (hcx + 26 * S, cy0)]
+            d.polygon(crown, fill=(240, 200, 80, 255))
+            dg.polygon(crown, fill=int(120 * L))
+            px = cx + 110 * k * u
+            d.polygon([(px - 70 * S, gy - 200 * S), (px + 70 * S, gy - 200 * S), (px + 50 * S, gy), (px - 50 * S, gy)], fill=(110, 80, 60, 255))
+            d.ellipse([px - 22 * S, gy - 150 * S, px + 22 * S, gy - 106 * S], fill=(214, 176, 96, 255))
+            talk = ease((lt - 2.3) / 0.3) if lt > 2.3 else 0.0
+            if talk > 0 and L > 0.3:
+                ba = talk * min(1, L * 1.4)
+                bubble(d, dg, kx + 40 * S, gy - 500 * S, 110 * S, 64 * S, ba, tail=-1, glow=40)
+                d.text((kx + 40 * S, gy - 500 * S), "!!", font=self.font("Lora.ttf", 64 * k), fill=(200, 40, 40, int(255 * ba)), anchor="mm")
+        else:                                         # the proud poor man turns away from someone reaching out
+            mx, sx = cx - 70 * k * u, cx + 130 * k * u
+            turn = ease((lt - 2.4) / 0.4) if lt > 2.4 else 0.0
+            pose = _mix(POSES["stand"], dict(_POSE_HIPS, head=28, torso=96), act)
+            sit = dict(POSES["sit_sad"]); sit["ua"] = (40, sit["ua"][1]); sit["fa"] = (60, sit["fa"][1]); sit["head"] = 12
+            self.fig(im, sx, gy, _mix(POSES["sit_sad"], sit, act), 1.1 * k, col=ink, flip=True)
+            self.fig(im, mx, gy, pose, 1.2 * k, col=ink, flip=turn > 0.5); d = ImageDraw.Draw(im, "RGBA")
+            # bundle on a stick, with patches
+            (hcx, hcy), (nx, ny) = _head(mx, gy, pose, S, flip=turn > 0.5)
+            side = 1 if turn > 0.5 else -1
+            st0, st1 = (nx + side * 10 * S, ny + 10 * S), (nx - side * 90 * S, ny - 70 * S)
+            d.line([st0, st1], fill=(150, 110, 80, 255), width=max(2, int(5 * S)))
+            d.ellipse([st1[0] - 34 * S, st1[1] - 6 * S, st1[0] + 34 * S, st1[1] + 52 * S], fill=(130, 110, 90, 255))
+            for q, col in enumerate(((180, 150, 110), (100, 120, 140))):
+                px_, py_ = st1[0] - 14 * S + q * 22 * S, st1[1] + 12 * S + q * 12 * S
+                d.rectangle([px_ - 8 * S, py_ - 8 * S, px_ + 8 * S, py_ + 8 * S], fill=col + (255,))
+        return None
+
+
+BATCH6["three_unseen2"] = ThreeUnseen2
