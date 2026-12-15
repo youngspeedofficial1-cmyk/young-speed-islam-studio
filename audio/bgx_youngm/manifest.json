@@ -93,6 +93,18 @@
   "speed": null,
   "seed": null,
   "num_step": 32,
+  "takes": null
+ },
+ "8": {
+  "file": "08.wav",
+  "text": "Thank you, brother!",
+  "engine": "omnivoice",
+  "hash": "a88750587a78a86bec4a6817965da5ba38bd7cba",
+  "ref": null,
+  "instruct": "male, young adult, moderate pitch",
+  "speed": null,
+  "seed": null,
+  "num_step": 32,
   "takes": null,
   "cer": 0.0,
   "asr": ""

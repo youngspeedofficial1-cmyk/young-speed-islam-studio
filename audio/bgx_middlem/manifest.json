@@ -57,15 +57,25 @@
   "speed": null,
   "seed": null,
   "num_step": 32,
-  "takes": null,
-  "cer": 0.0,
-  "asr": ""
+  "takes": null
  },
  "5": {
   "file": "05.wav",
   "text": "Next month. Maybe.",
   "engine": "omnivoice",
   "hash": "1a7038d65ec45cbb55a8d2403411f70c69a8db1a",
+  "ref": null,
+  "instruct": "male, middle-aged, low pitch",
+  "speed": null,
+  "seed": null,
+  "num_step": 32,
+  "takes": null
+ },
+ "6": {
+  "file": "06.wav",
+  "text": "I'll pay you back tomorrow. I promise!",
+  "engine": "omnivoice",
+  "hash": "106d5997bef4c7eb3e2d18309825e8b234f52d38",
   "ref": null,
   "instruct": "male, middle-aged, low pitch",
   "speed": null,
