@@ -1,0 +1,29 @@
+{
+ "videos": [
+  {
+   "name": "do_these_3_en",
+   "voice_en": "en-US-AndrewNeural",
+   "rate_en": "-16%",
+   "lines": [
+    {
+     "say_en": "Do these three things, and Allah will do the same for you."
+    },
+    {
+     "say_en": "The Prophet, peace be upon him, said: He who alleviates the suffering of a brother out of the sufferings of the world, Allah would alleviate his suffering from the sufferings of the Day of Resurrection."
+    },
+    {
+     "say_en": "And he who conceals the faults of a Muslim, Allah would conceal his faults in the world and in the Hereafter."
+    },
+    {
+     "say_en": "Allah is at the back of a servant, so long as the servant is at the back of his brother."
+    },
+    {
+     "say_en": "Who will you help today? Send this to a friend."
+    },
+    {
+     "say_en": "Follow and subscribe, for a daily reminder."
+    }
+   ]
+  }
+ ]
+}
