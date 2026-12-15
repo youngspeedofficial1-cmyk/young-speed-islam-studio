@@ -1,0 +1,159 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "thumb_y": 0.3,
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay",
+   "ai_disclosure": "not needed (animated, stock TTS narration, generic character voices, no music)",
+   "name": "hypocrite_signs_en",
+   "theme": "dark",
+   "sfx": "dramatic",
+   "hook_type": "number",
+   "style": "premium_cinematic",
+   "topic": "the three signs of a hypocrite (Bukhari 33)",
+   "title": "3 Signs of a Hypocrite",
+   "thumb_title": "{3} Signs of a Hypocrite",
+   "thumb_title_ur": "منافق کی تین نشانیاں",
+   "thumb_t": 4.5,
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#hypocrisy",
+    "#honesty",
+    "#sunnah",
+    "#muslim",
+    "#islam"
+   ],
+   "sources": [
+    {
+     "ref": "Sahih al-Bukhari 33",
+     "url": "https://sunnah.com/bukhari:33",
+     "grade": "sahih (Bukhari; also Muslim 59)",
+     "wording": "English per sunnah.com (Muhsin Khan)",
+     "arabic": "حَدَّثَنَا سُلَيْمَانُ أَبُو الرَّبِيعِ، قَالَ حَدَّثَنَا إِسْمَاعِيلُ بْنُ جَعْفَرٍ، قَالَ حَدَّثَنَا نَافِعُ بْنُ مَالِكِ بْنِ أَبِي عَامِرٍ أَبُو سُهَيْلٍ، عَنْ أَبِيهِ، عَنْ أَبِي هُرَيْرَةَ، عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ آيَةُ الْمُنَافِقِ ثَلاَثٌ إِذَا حَدَّثَ كَذَبَ، وَإِذَا وَعَدَ أَخْلَفَ، وَإِذَا اؤْتُمِنَ خَانَ ‏\"‏‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-15"
+    }
+   ],
+   "lines": [
+    {
+     "text": "3 signs of a hypocrite. Check yourself honestly 😨",
+     "text2": "منافق کی تین نشانیاں… اپنے آپ کو ایمانداری سے دیکھیں",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "amb": [
+      "whoosh@-12"
+     ],
+     "claim": "interpretation",
+     "scene": "hypocrite_masks",
+     "say": "Three signs of a hypocrite. Check yourself honestly."
+    },
+    {
+     "text": "The Prophet ﷺ said: “The signs of a {hypocrite} are three:”",
+     "text2": "”منافق کی {نشانیاں} تین ہیں“",
+     "beat": "said",
+     "mood": "heavy",
+     "text0": "آيَةُ الْمُنَافِقِ ثَلاَثٌ",
+     "text0_ref": "Sahih al-Bukhari 33",
+     "scene": "hypocrite_masks",
+     "say": "The Prophet, peace be upon him, said: The signs of a hypocrite are three."
+    },
+    {
+     "text": "#1 “Whenever he speaks, he tells a {lie}.”",
+     "text2": "۱۔ ”جب بات کرے تو {جھوٹ} بولے“",
+     "beat": "one",
+     "mood": "firm",
+     "sfx": "hit",
+     "amb": [
+      "thud@-10+5.4"
+     ],
+     "hold": 6.4,
+     "text0": "إِذَا حَدَّثَ كَذَبَ",
+     "text0_ref": "Sahih al-Bukhari 33",
+     "bg": [
+      {
+       "clip": "clips/bg/bgx_youngm_01.wav",
+       "at": 3.6,
+       "pan": -0.3,
+       "gain": -3.0
+      }
+     ],
+     "scene": "hypocrite_masks",
+     "say": "One. Whenever he speaks, he tells a lie."
+    },
+    {
+     "text": "#2 “Whenever he promises, he always {breaks} it (his promise).”",
+     "text2": "۲۔ ”جب وعدہ کرے تو {توڑ} دے“",
+     "beat": "two",
+     "mood": "firm",
+     "sfx": "hit",
+     "amb": [
+      "thud@-10+7.0"
+     ],
+     "hold": 8.0,
+     "text0": "وَإِذَا وَعَدَ أَخْلَفَ",
+     "text0_ref": "Sahih al-Bukhari 33",
+     "bg": [
+      {
+       "clip": "clips/bg/bgx_middlem_06.wav",
+       "at": 4.2,
+       "pan": -0.3,
+       "gain": -3.0
+      }
+     ],
+     "scene": "hypocrite_masks",
+     "say": "Two. Whenever he promises, he always breaks it."
+    },
+    {
+     "text": "#3 “If you trust him, he proves to be {dishonest}.”",
+     "text2": "۳۔ ”جب امانت دی جائے تو {خیانت} کرے“",
+     "beat": "three",
+     "mood": "firm",
+     "sfx": "hit",
+     "amb": [
+      "thud@-10+6.95"
+     ],
+     "hold": 7.9,
+     "text0": "وَإِذَا اؤْتُمِنَ خَانَ",
+     "text0_ref": "Sahih al-Bukhari 33",
+     "sub": "(Sahih al-Bukhari 33)",
+     "bg": [
+      {
+       "clip": "clips/bg/bgx_youngm_05.wav",
+       "at": 4.5,
+       "pan": -0.3,
+       "gain": -3.0
+      }
+     ],
+     "scene": "hypocrite_masks",
+     "say": "Three. If you trust him, he proves to be dishonest."
+    },
+    {
+     "text": "Which one do you need to fix today? Comment 1, 2 or 3 👇",
+     "text2": "آج آپ کو کون سی ٹھیک کرنی ہے؟ کمنٹ کریں: ۱، ۲ یا ۳",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "scene": "hypocrite_masks",
+     "say": "Which one do you need to fix today? Comment one, two, or three."
+    },
+    {
+     "text": "Follow & Subscribe for a daily reminder 🤍",
+     "text2": "روزانہ یاد دہانی کے لیے فالو اور سبسکرائب کریں",
+     "beat": "end",
+     "mood": "soft",
+     "claim": "interpretation",
+     "hold": 2.2,
+     "scene": "end_screen",
+     "say": "Follow and subscribe, for a daily reminder."
+    }
+   ]
+  }
+ ]
+}

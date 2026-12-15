@@ -1,0 +1,120 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "thumb_y": 0.3,
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay",
+   "ai_disclosure": "not needed (animated, stock TTS narration, generic character voices, no music)",
+   "name": "do_these_3_en",
+   "theme": "light",
+   "sfx": "calm",
+   "hook_type": "number",
+   "style": "animated_story",
+   "topic": "relieve, conceal, help: Allah does the same for you (Muslim 2699)",
+   "title": "Do These 3 Things",
+   "thumb_title": "Do These {3} Things",
+   "thumb_title_ur": "یہ تین کام کریں",
+   "thumb_t": 10.0,
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#kindness",
+    "#brotherhood",
+    "#sunnah",
+    "#muslim",
+    "#islam"
+   ],
+   "sources": [
+    {
+     "ref": "Sahih Muslim 2699",
+     "url": "https://sunnah.com/muslim:2699a",
+     "grade": "sahih (Muslim)",
+     "wording": "English per sunnah.com (Abdul Hamid Siddiqui)",
+     "arabic": "حَدَّثَنَا يَحْيَى بْنُ يَحْيَى التَّمِيمِيُّ، وَأَبُو بَكْرِ بْنُ أَبِي شَيْبَةَ وَمُحَمَّدُ بْنُ الْعَلاَءِ الْهَمْدَانِيُّ - وَاللَّفْظُ لِيَحْيَى - قَالَ يَحْيَى أَخْبَرَنَا وَقَالَ الآخَرَانِ، حَدَّثَنَا أَبُو مُعَاوِيَةَ، عَنِ الأَعْمَشِ، عَنْ أَبِي صَالِحٍ، عَنْ أَبِي هُرَيْرَةَ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً مِنْ كُرَبِ الدُّنْيَا نَفَّسَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ يَوْمِ الْقِيَامَةِ وَمَنْ يَسَّرَ عَلَى مُعْسِرٍ يَسَّرَ اللَّهُ عَلَيْهِ فِي الدُّنْيَا وَالآخِرَةِ وَمَنْ سَتَرَ مُسْلِمًا سَتَرَهُ اللَّهُ فِي الدُّنْيَا وَالآخِرَةِ وَاللَّهُ فِي عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِي عَوْنِ أَخِيهِ وَمَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ وَمَا اجْتَمَعَ قَوْمٌ فِي بَيْتٍ مِنْ بُيُوتِ اللَّهِ يَتْلُونَ كِتَابَ اللَّهِ وَيَتَدَارَسُونَهُ بَيْنَهُمْ إِلاَّ نَزَلَتْ عَلَيْهِمُ السَّكِينَةُ وَغَشِيَتْهُمُ الرَّحْمَةُ وَحَفَّتْهُمُ الْمَلاَئِكَةُ وَذَكَرَهُمُ اللَّهُ فِيمَنْ عِنْدَهُ وَمَنْ بَطَّأَ بِهِ عَمَلُهُ لَمْ يُسْرِعْ بِهِ نَسَبُهُ ‏\"‏ ‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-15"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Do these 3 things… and Allah will do the same for you 🤍",
+     "text2": "یہ تین کام کریں… اللہ آپ کے ساتھ بھی یہی کرے گا",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "claim": "interpretation",
+     "scene": "do_three",
+     "say": "Do these three things, and Allah will do the same for you."
+    },
+    {
+     "text": "#1 The Prophet ﷺ said: “He who alleviates the suffering of a brother out of the sufferings of the world, Allah would {alleviate} his suffering from the sufferings of the Day of Resurrection,”",
+     "text2": "۱۔ ”جو کسی کی دنیا کی تکلیف دور کرے، اللہ قیامت کے دن اس کی تکلیف {دور} کرے گا“",
+     "beat": "one",
+     "mood": "hope",
+     "sfx": "rise",
+     "text0": "مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً مِنْ كُرَبِ الدُّنْيَا نَفَّسَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ يَوْمِ الْقِيَامَةِ",
+     "text0_ref": "Sahih Muslim 2699",
+     "zone_end": 0.545,
+     "scene": "do_three",
+     "say": "The Prophet, peace be upon him, said: He who alleviates the suffering of a brother out of the sufferings of the world, Allah would alleviate his suffering from the sufferings of the Day of Resurrection."
+    },
+    {
+     "text": "#2 “he who conceals (the faults) of a Muslim, Allah would {conceal} his faults in the world and in the Hereafter.”",
+     "text2": "۲۔ ”جو کسی مسلمان کا عیب چھپائے، اللہ دنیا و آخرت میں اس کے عیب {چھپائے} گا“",
+     "beat": "two",
+     "mood": "hope",
+     "sfx": "rise",
+     "text0": "وَمَنْ سَتَرَ مُسْلِمًا سَتَرَهُ اللَّهُ فِي الدُّنْيَا وَالآخِرَةِ",
+     "text0_ref": "Sahih Muslim 2699",
+     "scene": "do_three",
+     "say": "And he who conceals the faults of a Muslim, Allah would conceal his faults in the world and in the Hereafter."
+    },
+    {
+     "text": "#3 “Allah is at the back of a servant so long as the servant is at the back of his {brother}”",
+     "text2": "۳۔ ”اللہ بندے کی مدد میں رہتا ہے جب تک بندہ اپنے {بھائی} کی مدد میں رہے“",
+     "beat": "three",
+     "mood": "hope",
+     "sfx": "rise",
+     "hold": 7.8,
+     "text0": "وَاللَّهُ فِي عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِي عَوْنِ أَخِيهِ",
+     "text0_ref": "Sahih Muslim 2699",
+     "sub": "(Sahih Muslim 2699)",
+     "bg": [
+      {
+       "clip": "clips/bg/bgx_youngm_08.wav",
+       "at": 5.75,
+       "pan": 0.3,
+       "gain": -3.0
+      }
+     ],
+     "scene": "do_three",
+     "say": "Allah is at the back of a servant, so long as the servant is at the back of his brother."
+    },
+    {
+     "text": "Who will you help today? Send this to a friend 🤍",
+     "text2": "آج آپ کس کی مدد کریں گے؟ کسی دوست کو بھیجیں",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "scene": "do_three",
+     "say": "Who will you help today? Send this to a friend."
+    },
+    {
+     "text": "Follow & Subscribe for a daily reminder 🤍",
+     "text2": "روزانہ یاد دہانی کے لیے فالو اور سبسکرائب کریں",
+     "beat": "end",
+     "mood": "soft",
+     "claim": "interpretation",
+     "hold": 2.2,
+     "scene": "end_screen_light",
+     "say": "Follow and subscribe, for a daily reminder."
+    }
+   ]
+  }
+ ]
+}

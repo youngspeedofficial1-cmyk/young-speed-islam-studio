@@ -172,8 +172,10 @@ def check_hadith(spec):
             s = ln.get(field, "")
             if not HADITH_RE.search(s):
                 continue
-            m = re.search(r"\(([^()]+)\)", s)
-            ref = (m.group(1) if m else s).strip()
+            groups = [g for g in re.findall(r"\(([^()]+)\)", s) if HADITH_RE.search(g)]
+            if not groups and field != "sub":
+                continue                      # e.g. "the faults of a Muslim": a word, not a reference
+            ref = (groups[0] if groups else s).strip()
             num = re.findall(r"\d+[a-z]?", ref)
             hit = next((r for r in reg if num and all(n in r.get("ref", "") for n in num[:1]) and
                         re.sub(r"[^a-z]", "", ref.lower())[:5] in re.sub(r"[^a-z]", "", r.get("ref", "").lower())), None)

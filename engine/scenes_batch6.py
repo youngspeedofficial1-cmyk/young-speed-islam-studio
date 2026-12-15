@@ -1045,3 +1045,423 @@ class ThreeUnseen2(ThreeUnseen):
 
 
 BATCH6["three_unseen2"] = ThreeUnseen2
+
+
+# ====================================================================== batch 7 (Dec 15 2026)
+from scenes_light import _POSE_DUA, _POSE_TIRED   # noqa: E402
+
+
+class HypocriteMasks(ThreeUnseen):
+    """Pedestal series (YouTube). Each figure wears a smiling mask; at the end of its reveal the mask drops and the
+    face behind it is dark, and the spotlight goes out. 1 a liar talking to a listener; 2 a borrower holding coins,
+    promising to pay back; 3 a man hiding a box he was trusted with behind his back. Beats: hook, said, one, two,
+    three, cta."""
+
+    def mask(self, d, x, g, pose, S, drop, flip=False):
+        (hcx, hcy), _ = _head(x, g, pose, S, flip=flip)
+        r = R_HEAD * S
+        if drop > 0:                                 # the face behind the mask
+            d.ellipse([hcx - r, hcy - r, hcx + r, hcy + r], fill=(40, 34, 44, 255))
+        mx = hcx + 40 * S * drop
+        my = lerp(hcy, g - 10 * S, ease(drop) ** 2)
+        rot = 2.4 * drop
+        if drop >= 1:
+            my = g - 10 * S
+        mw, mh = r * 1.35, r * 1.5
+        pts = []
+        for q in range(20):
+            a = q / 20 * math.tau
+            px, py = math.cos(a) * mw, math.sin(a) * mh
+            pts.append((mx + px * math.cos(rot) - py * math.sin(rot), my + px * math.sin(rot) + py * math.cos(rot)))
+        d.polygon(pts, fill=(250, 244, 232, 255), outline=(200, 180, 150, 255))
+        c, s_ = math.cos(rot), math.sin(rot)
+        P = lambda px, py: (mx + px * c - py * s_, my + px * s_ + py * c)
+        for ex in (-0.45, 0.45):
+            e = P(ex * mw, -0.25 * mh)
+            d.ellipse([e[0] - 3 * S, e[1] - 3 * S, e[0] + 3 * S, e[1] + 3 * S], fill=(40, 30, 30, 255))
+        sm = [P(px * mw, 0.25 * mh + 0.25 * mh * (1 - px * px * 4)) for px in np.linspace(-0.45, 0.45, 9)]
+        d.line(sm, fill=(190, 60, 60, 255), width=max(2, int(3 * S)))
+
+    def station(self, im, j, cx, k, L, t, T, dg):
+        w, h, u = self.w, self.h, self.u
+        gy = self.gy
+        S = 1.2 * k * u
+        d = ImageDraw.Draw(im, "RGBA")
+        dg.polygon([(cx - 50 * k * u, 0), (cx + 50 * k * u, 0), (cx + 230 * k * u, gy), (cx - 230 * k * u, gy)], fill=int(34 * L))
+        dg.ellipse([cx - 250 * k * u, gy - 40 * k * u, cx + 250 * k * u, gy + 40 * k * u], fill=int(120 * L))
+        pc = (int(lerp(40, 70, L)), int(lerp(36, 58, L)), int(lerp(52, 70, L)), 255)
+        d.rounded_rectangle([cx - 170 * k * u, gy, cx + 170 * k * u, gy + 110 * k * u], radius=int(16 * k * u), fill=pc)
+        d.text((cx, gy + 56 * k * u), str(j + 1), font=self.font("Lora.ttf", 76 * k), fill=(255, 214, 140, int(255 * (0.45 + 0.55 * max(L, 0.35)))), anchor="mm")
+        ink = (int(lerp(110, 245, L)), int(lerp(104, 236, L)), int(lerp(110, 222, L)))
+        names = ("one", "two", "three")
+        lt = t - T[names[j]] if t > T[names[j]] else -1.0
+        D = self.bd(names[j])
+        act = ease((lt - 0.3) / 0.7) if lt > 0 else 0.0
+        drop = min(1.0, max(0.0, (lt - (D - 1.5)) / 0.6)) if lt > 0 else 0.0
+        hx_, lx = cx - 70 * k * u, cx + 110 * k * u
+        if j == 0:
+            pose = _mix(POSES["stand"], dict(_POSE_POINT, ua=(20, 262), fa=(40, 268)), act)
+            self.fig(im, lx, gy, POSES["stand"], 1.1 * k, col=ink, flip=True)
+        elif j == 1:
+            pose = _mix(POSES["stand"], dict(POSES["stand"], ua=(320, 262), fa=(350, 268)), act)
+            self.fig(im, lx, gy, dict(POSES["stand"], ua=(220, 262), fa=(200, 268)), 1.1 * k, col=ink, flip=True)
+        else:
+            pose = _mix(POSES["stand"], dict(POSES["stand"], ua=(240, 300), fa=(210, 268), head=6), act)
+        self.fig(im, hx_, gy, pose, 1.2 * k, col=ink); d = ImageDraw.Draw(im, "RGBA")
+        if j == 1 and act > 0:                       # coins in the borrower's hand
+            (cx2, cy2), _ = _hand(hx_, gy, pose, S, 0)
+            for q in range(4):
+                d.ellipse([cx2 - 14 * S, cy2 - 8 * S - q * 8 * S, cx2 + 14 * S, cy2 - q * 8 * S], fill=(240, 200, 90, 255))
+        if j == 2:                                   # the box he was trusted with, hidden behind his back
+            (bx, by), _ = _hand(hx_, gy, pose, S, 0)
+            bs = 30 * S
+            d.rectangle([bx - bs - 10 * S, by - bs, bx + bs - 10 * S, by + bs * 0.6], fill=(150, 100, 60, 255), outline=(214, 176, 96, 255), width=max(2, int(3 * S)))
+            d.rectangle([bx - 18 * S, by - bs * 0.2, bx - 2 * S, by + bs * 0.1], fill=(214, 176, 96, 255))
+        self.mask(d, hx_, gy, pose, S, drop)
+        if drop > 0 and drop < 1:
+            dg.ellipse([hx_ - 60 * S, gy - 60 * S, hx_ + 120 * S, gy + 20 * S], fill=int(60 * (1 - drop)))
+        return None
+
+
+BATCH6["hypocrite_masks"] = HypocriteMasks
+
+
+class WarLove(Stage):
+    """Hadith qudsi (Bukhari 6502). A storm with lightning gathers over a man who raises his fist at someone praying;
+    then the worshipper climbs a staircase whose steps light up one by one; at the top a calm glow surrounds him,
+    soft sparks at his ear and eye ("his hearing… his sight"), and gentle gold falls into his raised hands when he asks.
+    Nothing stands for Allah: no light source above, no figure. Beats: hook, war, nawafil, love, asks, cta."""
+    text_y = 0.24
+    text_zone = (0.165, 0.42)
+    ambience = "night_room"
+
+    def build(self):
+        w, h, u, rng = self.w, self.h, self.u, self.rng
+        self.base = vgrad(w, h, [(0, (12, 12, 26)), (0.6, (28, 24, 46)), (0.86, (36, 30, 46)), (0.861, (20, 18, 26)), (1, (10, 10, 14))])
+        self.gy = h * 0.86
+        self.clouds = [(rng.uniform(-0.1, 0.55) * w, rng.uniform(0.47, 0.56) * h, rng.uniform(60, 120) * u) for _ in range(14)]
+        self.steps = [(w * (0.30 + 0.085 * i), self.gy - i * h * 0.038) for i in range(7)]
+        self.sparks = [(rng.uniform(-1, 1), rng.uniform(0, 1), rng.uniform(0.6, 1.4)) for _ in range(40)]
+
+    def frame(self, t):
+        w, h, u = self.w, self.h, self.u
+        T = _T(self, ("hook", "war", "nawafil", "love", "asks", "cta"))
+        im = to_img(self.base); d = ImageDraw.Draw(im, "RGBA")
+        glow = Image.new("L", (w, h), 0); dg = ImageDraw.Draw(glow)
+        gy = self.gy
+        climb = ease((t - T["nawafil"]) / 1.0) if t > T["nawafil"] else 0.0      # switch to the staircase
+        storm = (1 - climb) * (0.5 + 0.5 * ease((t - T["war"]) / 0.8) if t > T["war"] else 0.5) if t > T["hook"] else 0.0
+        warm = ease((t - T["love"]) / 1.2) if t > T["love"] else 0.0
+        if warm > 0:
+            tx, ty = self.steps[-1]
+            dg.ellipse([tx - w * 0.45, ty - h * 0.25, tx + w * 0.45, ty + h * 0.12], fill=int(45 * warm))
+        # left: the storm over the hostile man
+        if storm > 0.01:
+            for cx, cy, r in self.clouds:
+                d.ellipse([cx - r, cy - r * 0.55, cx + r, cy + r * 0.55], fill=(60, 50, 64, int(220 * storm)))
+            fl = 0.0
+            if t > T["war"]:
+                for k in range(4):
+                    tk = T["war"] + 0.9 + k * 1.6
+                    if tk < t < tk + 0.25:
+                        fl = 1 - (t - tk) / 0.25
+                        x0 = w * (0.14 + 0.08 * k % 0.3)
+                        pts = [(x0, h * 0.55)]
+                        for q in range(6):
+                            pts.append((pts[-1][0] + (18 if q % 2 else -14) * u, pts[-1][1] + 38 * u))
+                        d.line(pts, fill=(255, 240, 220, int(255 * fl)), width=max(2, int(5 * u)))
+                        dg.line(pts, fill=int(255 * fl), width=int(26 * u))
+            if fl > 0:
+                d.rectangle([0, 0, w, h], fill=(180, 40, 50, int(40 * fl * storm)))
+            hx = w * 0.24
+            fist = ease((t - T["war"] - 0.3) / 0.5) if t > T["war"] else 0.0
+            pose = _mix(POSES["stand"], dict(POSES["stand"], ua=(60, 262), fa=(80, 268), head=-6, torso=84), fist)
+            self.fig(im, hx, gy, pose, 1.2, col=(150, 130, 140), alpha=storm); d = ImageDraw.Draw(im, "RGBA")
+        # the worshipper: praying on the right, then climbing
+        n_on = 0
+        if climb > 0:
+            k_c = (t - T["nawafil"] - 0.6) / max(0.5, self.beats.get("nawafil", (0, 5))[1] - 1.2) if hasattr(self, "beats") else 0
+            n_on = int(max(0, min(7, k_c * 7 + 1)))
+            for i, (sx, sy) in enumerate(self.steps):
+                lit = 1.0 if i < n_on else 0.25
+                col = (int(lerp(70, 240, lit)), int(lerp(62, 200, lit)), int(lerp(80, 130, lit)), int(255 * climb))
+                d.rectangle([sx - w * 0.06, sy - h * 0.012, sx + w * 0.06, sy], fill=col)
+                d.rectangle([sx - w * 0.06, sy, sx + w * 0.06, gy], fill=(40, 34, 48, int(200 * climb)))
+                if i < n_on:
+                    dg.rectangle([sx - w * 0.06, sy - h * 0.02, sx + w * 0.06, sy], fill=int(150 * climb))
+        if climb <= 0:
+            px, py, pose = w * 0.70, gy, _POSE_DUA
+        else:
+            si = max(0, n_on - 1)
+            sx, sy = self.steps[min(si, 6)]
+            px, py = lerp(w * 0.70, sx, climb), lerp(gy, sy - h * 0.012, climb)
+            pose = run_pose(t, 6) if n_on < 7 and t < T["love"] else POSES["stand"]
+            if t > T["asks"]:
+                pose = _mix(POSES["stand"], _POSE_DUA, ease((t - T["asks"]) / 0.6))
+        dg.ellipse([px - 120 * u, py - 330 * u, px + 120 * u, py + 20 * u], fill=int(70 + 110 * warm))
+        self.fig(im, px, py, pose, 1.1, col=(250, 240, 220)); d = ImageDraw.Draw(im, "RGBA")
+        if warm > 0:                                   # calm rings and sparks at the ear and the eye
+            (hcx, hcy), _ = _head(px, py, pose, 1.1 * u)
+            for q in range(3):
+                kq = ((t - T["love"]) * 0.4 + q / 3) % 1.0
+                rr = (60 + 160 * kq) * u
+                d.ellipse([px - rr, hcy - rr * 0.9, px + rr, hcy + rr * 0.9], outline=(255, 220, 150, int(120 * warm * (1 - kq))), width=max(2, int(3 * u)))
+            L = self.beats.get("love", (0, 5))[1] if hasattr(self, "beats") else 5
+            for spot, (ox, oy), t0 in (("ear", (-14, 0), 0.25), ("eye", (10, -6), 0.6)):
+                ks = ease((t - T["love"] - t0 * L) / 0.4) if t > T["love"] + t0 * L else 0.0
+                if ks > 0:
+                    sx, sy = hcx + ox * u, hcy + oy * u
+                    rr = (8 + 4 * math.sin(t * 6)) * u
+                    d.ellipse([sx - rr, sy - rr, sx + rr, sy + rr], fill=(255, 236, 170, int(255 * ks)))
+                    dg.ellipse([sx - 40 * u, sy - 40 * u, sx + 40 * u, sy + 40 * u], fill=int(200 * ks))
+        if t > T["asks"] + 0.4:                        # gold falls gently into raised hands
+            a = ease((t - T["asks"] - 0.4) / 0.6)
+            for ox, ph, sp in self.sparks:
+                k6 = ((t * 0.35 * sp + ph) % 1.0)
+                x = px + ox * 90 * u
+                y = lerp(h * 0.47, py - 230 * u, k6)
+                d.ellipse([x - 4 * u, y - 4 * u, x + 4 * u, y + 4 * u], fill=(255, 226, 150, int(220 * a * (1 - k6 * 0.5))))
+        return self.finish(im, glow, col=(255, 214, 150), blur=24, t=t)
+
+
+BATCH6["war_love"] = WarLove
+
+
+class Counter100(LightStage):
+    """Light theme. A ring of 100 beads fills with gold while a counter runs 0 -> 100; then the middle of the ring shows
+    each reward in turn: 10 chains breaking (ten slaves freed), +100 good deeds, a 10x10 grid of dark dots wiped away
+    (100 sins), a shield with a sun crossing to a moon above it (protection till night). The close shows the full ring
+    with the four rewards orbiting. Beats: hook, dhikr, slaves, good, sins, shield, cta."""
+    text_y = 0.24
+    text_zone = (0.165, 0.42)
+    band = 1.0
+    ambience = "night_room"
+
+    def build(self):
+        w, h, u = self.w, self.h, self.u
+        self.base = vgrad(w, h, [(0, (253, 248, 238)), (0.55, (248, 236, 218)), (1, (238, 220, 198))])
+        self.cx, self.cy, self.R = w * 0.5, h * 0.69, w * 0.32
+        self.f_cnt = self.font("Lora.ttf", 150)
+        self.f_lab = self.font("Lora.ttf", 56)
+        self.f_big = self.font("Lora.ttf", 170)
+
+    def chain(self, d, x, y, s, brk, a):
+        u = self.u
+        col = (110, 100, 92, int(255 * a))
+        lw, lh = 26 * u * s, 15 * u * s
+        for side in (-1, 1):                          # two links that pull apart when the chain breaks
+            ox = side * (lw * 0.55 + 22 * u * s * brk)
+            oy = side * 5 * u * s * brk
+            rot = side * 0.4 * brk
+            pts = [(x + ox + math.cos(q / 16 * math.tau) * lw * math.cos(rot) - math.sin(q / 16 * math.tau) * lh * math.sin(rot),
+                    y + oy + math.cos(q / 16 * math.tau) * lw * math.sin(rot) + math.sin(q / 16 * math.tau) * lh * math.cos(rot)) for q in range(17)]
+            d.line(pts, fill=col, width=max(3, int(6 * u * s)))
+        if 0.05 < brk < 1:
+            for q in range(6):
+                ang = q / 6 * math.tau
+                r = 46 * u * s * brk
+                d.line([(x, y), (x + math.cos(ang) * r, y + math.sin(ang) * r)], fill=(240, 180, 60, int(230 * a * (1 - brk))), width=max(2, int(4 * u)))
+
+    def frame(self, t):
+        w, h, u = self.w, self.h, self.u
+        T = _T(self, ("hook", "dhikr", "slaves", "good", "sins", "shield", "cta"))
+        bd = lambda k: self.beats.get(k, (0, 5))[1] if hasattr(self, "beats") else 5
+        im = to_img(self.base); d = ImageDraw.Draw(im, "RGBA")
+        glow = Image.new("L", (w, h), 0); dg = ImageDraw.Draw(glow)
+        cx, cy, R = self.cx, self.cy, self.R
+        # the bead ring
+        n = 0
+        if t > T["dhikr"]:
+            n = int(min(100, max(0, (t - T["dhikr"] - 0.3) / max(1.0, bd("dhikr") - 0.8) * 100)))
+        appear = ease((t - T["hook"]) / 0.8)
+        for i in range(100):
+            ang = -math.pi / 2 + i / 100 * math.tau
+            bx, by = cx + math.cos(ang) * R, cy + math.sin(ang) * R
+            r = 11 * u
+            on = i < n
+            col = (214, 160, 60) if on else (210, 198, 180)
+            d.ellipse([bx - r, by - r, bx + r, by + r], fill=col + (int(255 * appear),))
+            if on and i >= n - 3:
+                dg.ellipse([bx - 30 * u, by - 30 * u, bx + 30 * u, by + 30 * u], fill=120)
+        ink = (60, 46, 36)
+        mid = None
+        for k in ("cta", "shield", "sins", "good", "slaves"):
+            if t > T[k]:
+                mid = k
+                break
+        fade_in = ease((t - T[mid]) / 0.5) if mid else 0.0
+        if mid is None or mid == "cta":
+            num = n if mid is None else 100
+            a = appear * (1 if mid is None else ease((t - T["cta"]) / 0.5))
+            d.text((cx, cy - 10 * u), str(num), font=self.f_cnt, fill=ink + (int(255 * a),), anchor="mm")
+            d.text((cx, cy + 90 * u), "TIMES", font=self.f_lab, fill=(150, 120, 90, int(255 * a)), anchor="mm")
+            if mid == "cta":
+                dg.ellipse([cx - R * 1.2, cy - R * 1.2, cx + R * 1.2, cy + R * 1.2], fill=int(60 * a))
+                for q, icon in enumerate(("10", "+100", "-100", "")):
+                    ang = t * 0.5 + q / 4 * math.tau
+                    ox, oy = cx + math.cos(ang) * R * 1.0, cy + math.sin(ang) * R * 1.0
+                    d.ellipse([ox - 46 * u, oy - 46 * u, ox + 46 * u, oy + 46 * u], fill=(255, 250, 240, int(255 * a)), outline=(214, 160, 60, int(255 * a)), width=max(2, int(4 * u)))
+                    if icon:
+                        d.text((ox, oy), icon, font=self.font("Lora.ttf", 30), fill=(120, 80, 40, int(255 * a)), anchor="mm")
+                    else:
+                        d.polygon([(ox - 18 * u, oy - 20 * u), (ox + 18 * u, oy - 20 * u), (ox + 18 * u, oy + 2 * u), (ox, oy + 22 * u), (ox - 18 * u, oy + 2 * u)], fill=(214, 160, 60, int(255 * a)))
+        elif mid == "slaves":
+            lt = t - T["slaves"]
+            for q in range(10):
+                x = cx + ((q % 5) - 2) * 100 * u
+                y = cy - 70 * u + (q // 5) * 120 * u
+                brk = ease((lt - 1.0 - q * 0.22) / 0.4) if lt > 1.0 + q * 0.22 else 0.0
+                self.chain(d, x, y, 0.92, brk, fade_in)
+            d.text((cx, cy + 150 * u), "×10", font=self.f_lab, fill=(150, 110, 60, int(255 * fade_in)), anchor="mm")
+        elif mid == "good":
+            d.text((cx, cy - 20 * u), "+100", font=self.f_big, fill=(60, 140, 80, int(255 * fade_in)), anchor="mm")
+            dg.ellipse([cx - 220 * u, cy - 160 * u, cx + 220 * u, cy + 120 * u], fill=int(90 * fade_in))
+            d.text((cx, cy + 110 * u), "GOOD DEEDS", font=self.f_lab, fill=(80, 130, 90, int(255 * fade_in)), anchor="mm")
+        elif mid == "sins":
+            lt = t - T["sins"]
+            wipe = ease((lt - 0.8) / max(0.8, bd("sins") - 1.6))
+            for q in range(100):
+                gx, gy2 = q % 10, q // 10
+                x = cx - 4.5 * 34 * u + gx * 34 * u
+                y = cy - 4.5 * 30 * u + gy2 * 30 * u - 20 * u
+                gone = (gx + gy2 * 0.3) / 12.7 < wipe
+                if not gone:
+                    d.ellipse([x - 10 * u, y - 10 * u, x + 10 * u, y + 10 * u], fill=(60, 50, 50, int(230 * fade_in)))
+                elif (gx + gy2 * 0.3) / 12.7 > wipe - 0.08:
+                    dg.ellipse([x - 22 * u, y - 22 * u, x + 22 * u, y + 22 * u], fill=160)
+            d.text((cx, cy + 150 * u), "−100", font=self.f_lab, fill=(170, 70, 60, int(255 * fade_in)), anchor="mm")
+        elif mid == "shield":
+            lt = t - T["shield"]
+            sw, sh = 150 * u, 190 * u
+            pts = [(cx - sw, cy - sh * 0.6), (cx, cy - sh * 0.8), (cx + sw, cy - sh * 0.6), (cx + sw * 0.9, cy + sh * 0.2), (cx, cy + sh * 0.85), (cx - sw * 0.9, cy + sh * 0.2)]
+            d.polygon(pts, fill=(214, 160, 60, int(255 * fade_in)))
+            d.polygon([(cx + (x - cx) * 0.8, cy + (y - cy) * 0.8) for x, y in pts], fill=(240, 200, 110, int(255 * fade_in)))
+            dg.polygon(pts, fill=int(120 * fade_in))
+            k = ease(lt / max(1.0, bd("shield") - 0.4))
+            ang = math.pi + k * math.pi
+            ox, oy = cx + math.cos(ang) * R * 0.75, cy - 40 * u + math.sin(ang) * R * 0.75
+            if k < 0.5:
+                d.ellipse([ox - 30 * u, oy - 30 * u, ox + 30 * u, oy + 30 * u], fill=(255, 190, 70, int(255 * fade_in)))
+            else:
+                d.ellipse([ox - 26 * u, oy - 26 * u, ox + 26 * u, oy + 26 * u], fill=(120, 130, 170, int(255 * fade_in)))
+                d.ellipse([ox - 14 * u, oy - 30 * u, ox + 34 * u, oy + 20 * u], fill=tuple(int(c) for c in self.base[int(oy), int(ox)]) + (int(255 * fade_in),))
+        return self.finish(im, glow, col=(255, 220, 150), blur=22, t=t)
+
+
+BATCH6["counter100"] = Counter100
+
+
+class DoThree(LightStage):
+    """Light theme, two figures on a warm floor. Each deed plays, then a golden wipe shows the same deed returned:
+    1 he lifts a heavy sack off a tired man -> on a golden floor his own dark sack floats up and dissolves;
+    2 he drapes a cloth over a dark stain on the other man -> a golden cloth settles over dark spots on himself;
+    3 he steadies the other man from behind as he climbs a step -> a soft glow rises behind him.
+    Nothing stands for Allah: the returns are only light and objects. Beats: hook, one, two, three, cta."""
+    text_y = 0.24
+    text_zone = (0.165, 0.50)
+    band = 1.0
+    ambience = "night_room"
+
+    def build(self):
+        w, h, u = self.w, self.h, self.u
+        self.base = vgrad(w, h, [(0, (253, 249, 240)), (0.6, (247, 236, 220)), (0.84, (238, 222, 200)), (0.841, (214, 196, 170)), (1, (200, 180, 154))])
+        self.gold = vgrad(w, h, [(0, (255, 248, 226)), (0.6, (252, 232, 186)), (0.84, (246, 214, 150)), (0.841, (226, 190, 120)), (1, (210, 172, 104))])
+        self.gy = h * 0.84
+
+    def frame(self, t):
+        w, h, u = self.w, self.h, self.u
+        T = _T(self, ("hook", "one", "two", "three", "cta"))
+        bd = lambda k: self.beats.get(k, (0, 6))[1] if hasattr(self, "beats") else 6
+        cur = "hook"
+        for k in ("cta", "three", "two", "one"):
+            if t > T[k]:
+                cur = k
+                break
+        lt = t - T[cur]
+        D = bd(cur)
+        mirror = ease((lt - D * 0.58) / 0.7) if cur in ("one", "two", "three") else (1.0 if cur == "cta" else 0.0)
+        base = (np.asarray(self.base, np.float32) * (1 - mirror) + np.asarray(self.gold, np.float32) * mirror).astype(np.uint8)
+        im = to_img(base); d = ImageDraw.Draw(im, "RGBA")
+        glow = Image.new("L", (w, h), 0); dg = ImageDraw.Draw(glow)
+        gy = self.gy
+        ink = (60, 48, 40)
+        ax, bx = w * 0.38, w * 0.64
+        S = 1.25 * u
+        if cur == "hook":
+            a = ease(lt / 0.6)
+            for q, lab in enumerate(("1", "2", "3")):
+                x = w * (0.25 + 0.25 * q)
+                y = h * 0.66
+                pop = ease((lt - 0.3 * q) / 0.4)
+                r = 78 * u * pop
+                if r > 1:
+                    dg.ellipse([x - r * 1.6, y - r * 1.6, x + r * 1.6, y + r * 1.6], fill=int(90 * pop))
+                    d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 250, 240, 255), outline=(214, 160, 60, 255), width=max(2, int(6 * u)))
+                    d.text((x, y), lab, font=self.font("Lora.ttf", 90 * pop), fill=(150, 100, 40, 255), anchor="mm")
+        elif cur == "one":
+            act = ease((lt - 0.4) / 1.4)
+            if mirror < 0.5:
+                self.fig(im, bx, gy, _mix(_POSE_TIRED, POSES["stand"], act), 1.2, col=ink, flip=True)
+                self.fig(im, ax, gy, _mix(POSES["stand"], _POSE_LIFT, act), 1.25, col=ink); d = ImageDraw.Draw(im, "RGBA")
+                sx = lerp(bx, (ax + bx) / 2, act)
+                sy = lerp(gy - 290 * S, gy - 230 * S, act)
+                d.ellipse([sx - 60 * S, sy - 45 * S, sx + 60 * S, sy + 45 * S], fill=(120, 96, 70, 255))
+                d.line([(sx - 20 * S, sy - 45 * S), (sx, sy - 62 * S), (sx + 20 * S, sy - 45 * S)], fill=(90, 70, 50, 255), width=max(2, int(4 * S)))
+            else:
+                self.fig(im, w * 0.5, gy, POSES["look_up"], 1.25, col=ink); d = ImageDraw.Draw(im, "RGBA")
+                k = ease((lt - D * 0.58 - 0.4) / 1.4)
+                sy = lerp(gy - 300 * S, h * 0.50, k)
+                d.ellipse([w * 0.5 - 70 * S, sy - 55 * S, w * 0.5 + 70 * S, sy + 55 * S], fill=(70, 56, 50, int(255 * (1 - k))))
+                for q in range(10):
+                    ang = q / 10 * math.tau
+                    r = 90 * S * k
+                    d.ellipse([w * 0.5 + math.cos(ang) * r - 6 * u, sy + math.sin(ang) * r - 6 * u, w * 0.5 + math.cos(ang) * r + 6 * u, sy + math.sin(ang) * r + 6 * u], fill=(255, 220, 140, int(230 * k * (1 - k * 0.6))))
+                dg.ellipse([w * 0.5 - 200 * u, gy - 500 * u, w * 0.5 + 200 * u, gy + 20 * u], fill=int(100 * mirror))
+        elif cur == "two":
+            act = ease((lt - 0.4) / 1.4)
+            if mirror < 0.5:
+                self.fig(im, bx, gy, dict(_POSE_BOW, torso=80, head=-30), 1.2, col=ink, flip=True)
+                pose = _mix(POSES["stand"], dict(POSES["stand"], ua=(340, 330), fa=(350, 340)), act)
+                self.fig(im, ax, gy, pose, 1.25, col=ink); d = ImageDraw.Draw(im, "RGBA")
+                st = (bx - 10 * S, gy - 200 * S)
+                d.ellipse([st[0] - 34 * S, st[1] - 26 * S, st[0] + 34 * S, st[1] + 26 * S], fill=(50, 40, 40, 255))
+                cy0 = lerp(gy - 330 * S, gy - 250 * S, act)
+                cl = [(bx - 90 * S, cy0), (bx + 70 * S, cy0 + 10 * S * act), (bx + 60 * S, cy0 + 120 * S * act + 10 * S), (bx - 80 * S, cy0 + 110 * S * act + 10 * S)]
+                d.polygon(cl, fill=(120, 150, 200, int(255 * min(1, act * 2))))
+            else:
+                self.fig(im, w * 0.5, gy, POSES["stand"], 1.25, col=ink); d = ImageDraw.Draw(im, "RGBA")
+                k = ease((lt - D * 0.58 - 0.3) / 1.2)
+                for (ox, oy) in ((-20, -230), (24, -170), (-10, -110)):
+                    d.ellipse([w * 0.5 + ox * S - 20 * S, gy + oy * S - 16 * S, w * 0.5 + ox * S + 20 * S, gy + oy * S + 16 * S], fill=(50, 40, 40, 255))
+                cy0 = lerp(h * 0.50, gy - 330 * S, k)
+                cl = [(w * 0.5 - 110 * S, cy0), (w * 0.5 + 110 * S, cy0), (w * 0.5 + 120 * S, cy0 + 300 * S * k), (w * 0.5 - 120 * S, cy0 + 300 * S * k)]
+                d.polygon(cl, fill=(240, 200, 110, int(235 * k)))
+                dg.polygon(cl, fill=int(120 * k))
+        elif cur == "three":
+            act = ease((lt - 0.4) / 1.6)
+            stx = w * 0.62
+            d.rectangle([stx - 10 * u, gy - 120 * u, w, gy], fill=(200, 176, 140, 255))
+            if mirror < 0.5:
+                bx2 = lerp(w * 0.52, w * 0.70, act)
+                by2 = lerp(gy, gy - 120 * u, ease((act - 0.4) / 0.6))
+                self.fig(im, bx2, by2, run_pose(t, 6) if act < 1 else POSES["stand"], 1.2, col=ink)
+                self.fig(im, bx2 - 120 * u, gy, dict(_POSE_REACH, torso=80), 1.25, col=ink); d = ImageDraw.Draw(im, "RGBA")
+            else:
+                self.fig(im, w * 0.70, gy - 120 * u, POSES["stand"], 1.2, col=ink)
+                self.fig(im, w * 0.40, gy, POSES["stand"], 1.25, col=ink); d = ImageDraw.Draw(im, "RGBA")
+                k = ease((lt - D * 0.58 - 0.3) / 1.0)
+                dg.ellipse([w * 0.40 - 230 * u, gy - 480 * u, w * 0.40 + 60 * u, gy + 20 * u], fill=int(190 * k))
+                for q in range(12):
+                    k7 = ((t * 0.4 + q / 12) % 1.0)
+                    x = w * 0.40 - 90 * u + math.sin(q * 2.3) * 70 * u
+                    y = gy - k7 * 420 * u
+                    d.ellipse([x - 4 * u, y - 4 * u, x + 4 * u, y + 4 * u], fill=(255, 220, 140, int(220 * k * (1 - k7))))
+        else:                                          # close: the two stand together in gold
+            a = ease(lt / 0.8)
+            self.fig(im, ax, gy, POSES["stand"], 1.25, col=ink)
+            self.fig(im, bx, gy, dict(POSES["stand"], ua=(250, 262)), 1.2, col=ink, flip=True); d = ImageDraw.Draw(im, "RGBA")
+            dg.ellipse([w * 0.5 - 330 * u, gy - 520 * u, w * 0.5 + 330 * u, gy + 40 * u], fill=int(110 * a))
+        return self.finish(im, glow, col=(255, 220, 150), blur=22, t=t)
+
+
+BATCH6["do_three"] = DoThree
