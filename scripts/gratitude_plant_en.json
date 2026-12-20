@@ -1,0 +1,29 @@
+{
+ "videos": [
+  {
+   "name": "gratitude_plant_en",
+   "voice_en": "en-US-AndrewNeural",
+   "rate_en": "-16%",
+   "lines": [
+    {
+     "say_en": "One word can make Allah increase what you have."
+    },
+    {
+     "say_en": "Allah says: If you are grateful, I will surely increase you in favor."
+    },
+    {
+     "say_en": "The Prophet, peace be upon him, said: Allah is pleased with His servant who says: Alhamdulillah, while taking a morsel of food, and while drinking."
+    },
+    {
+     "say_en": "Gratitude is not only a feeling. It is saying Alhamdulillah for the small things: a bite of food, a sip of water, a new morning."
+    },
+    {
+     "say_en": "What is one thing you are grateful for today? Comment below."
+    },
+    {
+     "say_en": "Follow and subscribe, for a daily reminder."
+    }
+   ]
+  }
+ ]
+}
