@@ -20,4 +20,13 @@ for i, ln in enumerate(spec["lines"]):
     if block > z1 - z0:
         ok = False
         print(f"line {i+1} ({ln.get('beat')}): {int(block)} px > {z1-z0} px  -> needs zone_end >= {(z0 + block + 4) / R.H:.3f}")
+# missing glyphs in the Urdu row (Nastaliq) and the main row
+from fontTools.ttLib import TTFont
+FD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts")
+cm = set(TTFont(os.path.join(FD, "NotoNastaliqUrdu.ttf")).getBestCmap())
+for i, ln in enumerate(spec["lines"]):
+    bad = sorted({c for c in ln.get("text2", "") if ord(c) > 127 and ord(c) not in cm and not (0x1F000 <= ord(c) <= 0x1FAFF)})
+    if bad:
+        ok = False
+        print(f"line {i+1}: Urdu font lacks {''.join(bad)}  -> normalise with unicodedata.normalize('NFKC', ...)")
 print("FIT OK" if ok else "FIT: fix the lines above")

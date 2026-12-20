@@ -1,0 +1,132 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "sfx": "calm",
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay; no character voices",
+   "name": "cave_sleepers_en",
+   "theme": "dark",
+   "hook_type": "number",
+   "style": "quran_focused",
+   "topic": "the People of the Cave: 309 years asleep (Al-Kahf 18:10, 18:18, 18:25)",
+   "title": "Asleep for 309 Years",
+   "thumb_title": "Asleep for {309} Years",
+   "thumb_title_ur": "۳۰۹ سال کی نیند",
+   "thumb_t": 24.95,
+   "thumb_y": 0.28,
+   "hashtags": [
+    "#islamicreminder",
+    "#quran",
+    "#surahkahf",
+    "#quranstories",
+    "#friday",
+    "#muslim",
+    "#islam"
+   ],
+   "ai_disclosure": "not needed (animated silhouettes, stock TTS narration, no music)",
+   "layout_note": "new layout: Quran story cut-away scene (previous 4: pedestals, staircase, bead counter, mirrored panels)",
+   "sources": [],
+   "lines": [
+    {
+     "text": "They fell asleep in a cave… and woke up 309 years later 😮",
+     "text2": "وہ ایک غار میں سوئے... اور ۳۰۹ سال بعد جاگے",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "amb": [
+      "wind@-22"
+     ],
+     "claim": "interpretation",
+     "scene": "cave_sleepers",
+     "say": "They fell asleep in a cave, and woke up three hundred and nine years later."
+    },
+    {
+     "text": "Allah says: “…when the youths retreated to the cave and said, “Our Lord, grant us from Yourself {mercy}…””",
+     "text2": "”ان چند نوجوانوں نے جب غار میں پناه لی تو دعا کی کہ اے ہمارے پروردگار! ہمیں اپنے پاس سے {رحمت} عطا فرما...“",
+     "beat": "youths",
+     "mood": "hope",
+     "quran": "18:10",
+     "text0": "إِذْ أَوَى الْفِتْيَةُ إِلَى الْكَهْفِ فَقَالُوا رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً",
+     "text0_quran": "18:10",
+     "sub": "(Al-Kahf 18:10)",
+     "zone_end": 0.47,
+     "scene": "cave_sleepers",
+     "say": "Allah says: When the youths retreated to the cave, and said: Our Lord, grant us from Yourself mercy."
+    },
+    {
+     "text": "“And you would think them awake, while they were {asleep}… while their dog stretched his forelegs at the entrance.”",
+     "text2": "”آپ خیال کرتے کہ وه بیدار ہیں، حالانکہ وه {سوئے} ہوئے تھے... ان کا کتا بھی چوکھٹ پر اپنے ہاتھ پھیلائے ہوئے تھا“",
+     "beat": "asleep",
+     "mood": "soft",
+     "quran": "18:18",
+     "amb": [
+      "wind@-26"
+     ],
+     "text0": "وَتَحْسَبُهُمْ أَيْقَاظًا وَهُمْ رُقُودٌ",
+     "text0_quran": "18:18",
+     "sub": "(Al-Kahf 18:18)",
+     "zone_end": 0.47,
+     "scene": "cave_sleepers",
+     "say": "And you would think them awake, while they were asleep. While their dog stretched his forelegs at the entrance."
+    },
+    {
+     "text": "“And they remained in their cave for three hundred years and exceeded by {nine}.”",
+     "text2": "”وه لوگ اپنے غار میں تین سو سال تک رہے اور {نو} سال اور زیاده گزارے“",
+     "beat": "years",
+     "mood": "firm",
+     "quran": "18:25",
+     "amb": [
+      "whoosh@-14+0.2",
+      "birds@-26+1.0"
+     ],
+     "text0": "وَلَبِثُوا فِي كَهْفِهِمْ ثَلَاثَ مِائَةٍ سِنِينَ وَازْدَادُوا تِسْعًا",
+     "text0_quran": "18:25",
+     "sub": "(Al-Kahf 18:25)",
+     "hold": 6.0,
+     "scene": "cave_sleepers",
+     "say": "And they remained in their cave for three hundred years, and exceeded by nine."
+    },
+    {
+     "text": "A few young men left everything to keep their {faith}… and Allah kept them safe for three centuries.",
+     "text2": "چند نوجوانوں نے ایمان کی خاطر سب کچھ چھوڑا... اور اللہ نے تین صدیوں تک ان کی حفاظت کی",
+     "beat": "explain",
+     "mood": "hope",
+     "sfx": "rise",
+     "claim": "interpretation",
+     "amb": [
+      "birds@-24"
+     ],
+     "scene": "cave_sleepers",
+     "say": "A few young men left everything to keep their faith. And Allah kept them safe, for three centuries."
+    },
+    {
+     "text": "Their story is in Surah Al-Kahf. Read it this Friday. Comment: in sha Allah 🤍",
+     "text2": "ان کا قصہ سورۃ الکہف میں ہے۔ اس جمعہ اسے پڑھیں",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "amb": [
+      "birds@-26"
+     ],
+     "scene": "cave_sleepers",
+     "say": "Their story is in Surah Al-Kahf. Read it this Friday. Comment: in sha Allah."
+    },
+    {
+     "text": "Follow & Subscribe for a daily reminder 🤍",
+     "text2": "روزانہ یاد دہانی کے لیے فالو اور سبسکرائب کریں",
+     "beat": "end",
+     "mood": "soft",
+     "claim": "interpretation",
+     "hold": 2.2,
+     "scene": "end_screen",
+     "say": "Follow and subscribe, for a daily reminder."
+    }
+   ]
+  }
+ ]
+}

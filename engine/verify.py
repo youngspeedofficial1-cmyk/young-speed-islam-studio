@@ -156,7 +156,15 @@ def check_quran(lines, reg=()):
                     is_ur = bool(re.search(r"[؀-ۿ]", q))
                     if is_ur and lines[k].get("font") == "arabic" and field == "text":
                         continue
-                    ok = contains(ur, norm_ur(q)) if is_ur else contains(en, norm_en(q))
+                    pieces = [x for x in re.split(r"…|\.\.\.", q) if (norm_ur(x) if is_ur else norm_en(x))]
+                    ok = bool(pieces) and all(contains(ur, norm_ur(x)) if is_ur else contains(en, norm_en(x)) for x in pieces)
+                    if ok and len(pieces) > 1:            # "…" marks an omission: the pieces must also come in order
+                        src = " ".join(ur if is_ur else en)
+                        pos = 0
+                        for x in pieces:
+                            k_ = src.find(" ".join(norm_ur(x) if is_ur else norm_en(x)), pos)
+                            ok = ok and k_ >= 0
+                            pos = max(pos, k_)
                     items.append(dict(line=k + 1, ref=ref, kind="urdu translation" if is_ur else "english translation",
                                       status="PASS" if ok else "FAIL",
                                       detail=("matches " + ("Junagarhi (QuranEnc)" if is_ur else "Saheeh International")) if ok

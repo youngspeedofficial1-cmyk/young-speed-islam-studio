@@ -478,7 +478,7 @@ class _EndScreenBase:
             d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=(214, 176, 96, 255))
             r2 = R * 0.9
             d.ellipse([cx - r2, cy - r2, cx + r2, cy + r2], fill=(22, 26, 52, 255))
-            d.text((cx, cy + R * 0.2), "YS", font=self.font("Lora.ttf", 74 * sc), fill=(245, 230, 190, 255), anchor="mm")
+            d.text((cx, cy + R * 0.2), "YS", font=self.font("Lora.ttf", max(2.0, 74 * sc)), fill=(245, 230, 190, 255), anchor="mm")
             mx, my, mr = cx, cy - R * 0.42, R * 0.22                   # crescent above the letters
             d.ellipse([mx - mr, my - mr, mx + mr, my + mr], fill=(245, 214, 140, 255))
             d.ellipse([mx - mr * 0.55, my - mr * 1.05, mx + mr * 1.25, my + mr * 0.85], fill=(22, 26, 52, 255))
@@ -1465,3 +1465,124 @@ class DoThree(LightStage):
 
 
 BATCH6["do_three"] = DoThree
+
+
+# ====================================================================== the People of the Cave (Al-Kahf 18:10, 18:18, 18:25)
+from scenes_light import draw_dog   # noqa: E402
+
+
+class CaveSleepers(Stage):
+    """A cave in cut-away with its mouth open to the sky. Four young men (silhouettes) walk in and sit in dua; then they
+    lie asleep, rolling gently to the right and left, a dog at the entrance with its forelegs stretched and a sun ray
+    sliding across the wall; then days and nights flash past outside, vines grow over the mouth, dust gathers, and a
+    counter runs to 309 years; at dawn they sit up; the name of the surah glows on the wall at the close.
+    Beats: hook, youths, asleep, years, explain, cta."""
+    text_y = 0.24
+    text_zone = (0.165, 0.42)
+    ambience = "night_room"
+
+    def build(self):
+        w, h, u, rng = self.w, self.h, self.u, self.rng
+        self.base = vgrad(w, h, [(0, (16, 14, 30)), (0.45, (40, 30, 44)), (1, (20, 14, 16))])
+        self.gy = h * 0.86
+        self.mx = w * 0.80                         # the cave mouth
+        self.rock = []
+        for i in range(60):
+            self.rock.append((rng.uniform(0, w), rng.uniform(h * 0.46, h), rng.uniform(6, 20) * u))
+        self.f_cnt = self.font("Lora.ttf", 110)
+        self.f_cap = self.font("Lora.ttf", 34)
+        self.f_ar = self.font("Amiri-Regular.ttf", 92)
+
+    def sky_col(self, t, T):
+        """Colour seen through the mouth: dawn, then a fast day/night flicker during the years, then dawn again."""
+        dawn = (240, 170, 120); day = (150, 200, 240); night = (20, 24, 60)
+        if T["years"] < t < T["explain"]:
+            k = 0.5 + 0.5 * math.sin((t - T["years"]) * 9.0)
+            return tuple(int(lerp(night[i], day[i], k)) for i in range(3)), k
+        if t >= T["explain"]:
+            return dawn, 0.8
+        return tuple(int(lerp(dawn[i], night[i], 0.25)) for i in range(3)), 0.6
+
+    def sleeper(self, d, x, y, s, roll, col):
+        """A person lying asleep under a cloak; roll (-1..1) turns him to the right and to the left."""
+        u = self.u
+        hr = 17 * u * s
+        lift = 10 * u * s * roll
+        d.ellipse([x - hr, y - hr * 2 + 6 * u * s, x + hr, y + 6 * u * s], fill=col)
+        cloak = (int(110 + 30 * roll), int(84 + 20 * roll), 70, 255)
+        d.rounded_rectangle([x + hr * 0.6, y - 34 * u * s - lift, x + 190 * u * s, y + 4 * u * s], radius=int(18 * u * s), fill=cloak)
+        d.line([(x + 40 * u * s, y - 30 * u * s - lift), (x + 170 * u * s, y - 26 * u * s - lift)], fill=(150, 120, 96, 255), width=max(1, int(3 * u * s)))
+
+    def frame(self, t):
+        w, h, u = self.w, self.h, self.u
+        T = _T(self, ("hook", "youths", "asleep", "years", "explain", "cta"))
+        bd = lambda k: self.beats.get(k, (0, 5))[1] if hasattr(self, "beats") else 5
+        im = to_img(self.base); d = ImageDraw.Draw(im, "RGBA")
+        glow = Image.new("L", (w, h), 0); dg = ImageDraw.Draw(glow)
+        gy, mx = self.gy, self.mx
+        sky, bright = self.sky_col(t, T)
+        # rock everywhere, then the arched chamber and the arched mouth cut into it
+        rockc = (58, 44, 46, 255)
+        d.rectangle([0, h * 0.45, w, h], fill=rockc)
+        for x, y, r in self.rock:
+            d.ellipse([x - r, y - r * 0.6, x + r, y + r * 0.6], fill=(70, 54, 56, 255))
+        x0, x1, top = w * 0.05, mx - 40 * u, h * 0.53
+        arch = [(x0 + (x1 - x0) * (0.5 - 0.5 * math.cos(q / 30 * math.pi)), gy - (gy - top) * math.sin(q / 30 * math.pi) ** 0.55) for q in range(31)]
+        d.polygon(arch, fill=(30, 22, 26, 255))
+        mo = [(mx - 70 * u + (w * 0.98 - mx + 70 * u) * (0.5 - 0.5 * math.cos(q / 24 * math.pi)), gy - (gy - h * 0.62) * math.sin(q / 24 * math.pi) ** 0.6) for q in range(25)]
+        d.polygon(mo, fill=sky + (255,))
+        dg.polygon(mo, fill=int(90 * bright))
+        d.rectangle([mx - 70 * u, gy - 26 * u, w, gy], fill=(int(sky[0] * 0.5), int(sky[1] * 0.45), int(sky[2] * 0.4), 255))
+        d.rectangle([0, gy, w, h], fill=(44, 32, 34, 255))
+        # chamber warmth near the mouth and the sliding sun ray
+        dg.polygon([(mx - 70 * u, h * 0.62), (mx - 70 * u, gy), (w * 0.30, gy)], fill=int(50 * bright))
+        if T["asleep"] < t < T["explain"] + 1:
+            k = ((t - T["asleep"]) / max(1.0, bd("asleep"))) % 1.0
+            rx = lerp(mx - 80 * u, w * 0.12, k)
+            dg.polygon([(mx - 70 * u, h * 0.64), (mx - 70 * u, h * 0.70), (rx, h * 0.60 + 20 * u), (rx + 40 * u, h * 0.60)], fill=110)
+        ink = (230, 220, 206, 255)
+        xs = [w * (0.14 + 0.15 * i) for i in range(4)]
+        if t < T["asleep"]:                         # walk in, then dua
+            walk = ease((t - T["hook"] - 0.3) / 2.2)
+            for i, x in enumerate(xs):
+                xi = lerp(mx + 60 * u + i * 70 * u, x, min(1, walk * 1.1 - i * 0.03))
+                pose = run_pose(t + i, 5) if walk < 1 else (_POSE_DUA if t > T["youths"] + 0.6 else POSES["stand"])
+                self.fig(im, xi, gy, pose, 1.05, col=ink[:3])
+            d = ImageDraw.Draw(im, "RGBA")
+        elif t < T["explain"]:                      # asleep, rolling right and left
+            for i, x in enumerate(xs):
+                roll = math.sin(t * 0.8 + i * 1.3)
+                self.sleeper(d, x - 40 * u, gy - 4 * u, 0.78, roll, ink)
+        else:                                       # awake at dawn
+            up = ease((t - T["explain"]) / 1.0)
+            for i, x in enumerate(xs):
+                if up < 0.5:
+                    self.sleeper(d, x - 40 * u, gy - 4 * u, 0.78, 0, ink)
+                else:
+                    self.fig(im, x, gy, _POSE_DUA if i % 2 else POSES["look_up"], 1.05, col=ink[:3])
+            d = ImageDraw.Draw(im, "RGBA")
+        if t > T["asleep"] - 0.4:                   # the dog at the entrance, forelegs stretched
+            a = ease((t - T["asleep"] + 0.4) / 0.8)
+            draw_dog(d, mx - 10 * u, gy, 0.75 * u, t, "lie", col=(150, 116, 84), tongue=0.0, facing=1)
+        if T["years"] < t:                          # vines over the mouth, dust, the counter
+            grow = ease((t - T["years"]) / max(1.0, bd("years")))
+            for q in range(7):
+                vx = mx - 60 * u + q * 26 * u
+                L = (60 + 30 * (q % 3)) * u * grow
+                d.line([(vx, h * 0.60), (vx + 6 * u * math.sin(q), h * 0.60 + L)], fill=(70, 110, 60, 255), width=max(2, int(4 * u)))
+                for r_ in range(3):
+                    ly = h * 0.60 + L * (r_ + 1) / 4
+                    d.ellipse([vx - 7 * u, ly - 4 * u, vx + 7 * u, ly + 4 * u], fill=(90, 140, 70, int(255 * grow)))
+            if t < T["explain"] + 0.6:
+                n = int(309 * min(1.0, (t - T["years"] - 0.3) / max(1.0, bd("years") - 0.8)))
+                ca = ease((t - T["years"]) / 0.4) * (1 - ease((t - T["explain"]) / 0.6))
+                d.text((w * 0.42, h * 0.505), f"{max(0, n)}", font=self.f_cnt, fill=(255, 226, 160, int(255 * ca)), anchor="mm")
+                d.text((w * 0.42, h * 0.548), "YEARS", font=self.f_cap, fill=(255, 226, 160, int(220 * ca)), anchor="mm")
+        if t > T["cta"] - 0.2:                      # the surah's name on the wall
+            a = ease((t - T["cta"] + 0.2) / 0.8)
+            d.text((w * 0.42, h * 0.52), "سُورَةُ الْكَهْفِ", font=self.f_ar, fill=(255, 220, 150, int(255 * a)), anchor="mm", direction="rtl", language="ar")
+            dg.ellipse([w * 0.12, h * 0.46, w * 0.72, h * 0.58], fill=int(90 * a))
+        return self.finish(im, glow, col=(255, 210, 150), blur=24, t=t)
+
+
+BATCH6["cave_sleepers"] = CaveSleepers
