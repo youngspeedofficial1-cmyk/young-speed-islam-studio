@@ -1586,3 +1586,135 @@ class CaveSleepers(Stage):
 
 
 BATCH6["cave_sleepers"] = CaveSleepers
+
+
+# ====================================================================== gratitude (Ibrahim 14:7, Muslim 2734)
+class GratitudePlant(LightStage):
+    """Light theme. A person sits on the floor at a cloth with bread and a glass of water; a small pot on the
+    windowsill. Each "al-hamdu lillah" floats up from him in gold Arabic to the plant, which grows a step: after the
+    ayah it shoots up, after the morsel and the drink it gains leaves, at sunrise it blooms; petals drift at the close.
+    Beats: hook, ayah, hadith, explain, cta."""
+    text_y = 0.24
+    text_zone = (0.165, 0.42)
+    band = 1.0
+    ambience = "night_room"
+
+    def build(self):
+        w, h, u, rng = self.w, self.h, self.u, self.rng
+        self.base = vgrad(w, h, [(0, (252, 247, 236)), (0.6, (246, 234, 214)), (0.86, (236, 218, 194)), (0.861, (206, 176, 140)), (1, (190, 160, 124))])
+        self.gy = h * 0.89
+        self.f_ar = self.font("Amiri-Regular.ttf", 96)
+        self.leaves = [(rng.uniform(0.15, 0.98), rng.choice((-1, 1)), rng.uniform(0.8, 1.2)) for _ in range(16)]
+        self.leaves.sort()
+        self.petals = [(rng.uniform(0, 1), rng.uniform(0, 1), rng.uniform(0.6, 1.4)) for _ in range(24)]
+
+    def growth(self, t, T, bd):
+        g = 0.12
+        g += 0.33 * ease((t - T["ayah"] - 0.8) / 2.0) if t > T["ayah"] else 0
+        hd = bd("hadith")
+        g += 0.15 * ease((t - T["hadith"] - 0.45 * hd) / 1.0) if t > T["hadith"] else 0
+        g += 0.15 * ease((t - T["hadith"] - 0.85 * hd) / 1.0) if t > T["hadith"] else 0
+        g += 0.25 * ease((t - T["explain"] - 0.5) / 2.0) if t > T["explain"] else 0
+        return min(1.0, g)
+
+    def frame(self, t):
+        w, h, u = self.w, self.h, self.u
+        T = _T(self, ("hook", "ayah", "hadith", "explain", "cta"))
+        bd = lambda k: self.beats.get(k, (0, 5))[1] if hasattr(self, "beats") else 5
+        im = to_img(self.base); d = ImageDraw.Draw(im, "RGBA")
+        glow = Image.new("L", (w, h), 0); dg = ImageDraw.Draw(glow)
+        gy = self.gy
+        # window with the morning sky (brightens at sunrise)
+        sun = ease((t - T["explain"]) / 2.5) if t > T["explain"] else 0.0
+        wx0, wx1, wy0, wy1 = w * 0.48, w * 0.96, h * 0.45, h * 0.745
+        top = (int(lerp(170, 150, sun)), int(lerp(190, 205, sun)), int(lerp(220, 240, sun)))
+        bot = (int(lerp(230, 255, sun)), int(lerp(200, 226, sun)), int(lerp(180, 170, sun)))
+        for k in range(20):
+            y0 = wy0 + (wy1 - wy0) * k / 20
+            c = tuple(int(lerp(top[i], bot[i], k / 19)) for i in range(3))
+            d.rectangle([wx0, y0, wx1, y0 + (wy1 - wy0) / 20 + 1], fill=c + (255,))
+        sx, sy = w * 0.80, lerp(wy1 + 40 * u, wy0 + 90 * u, sun)
+        d.ellipse([sx - 46 * u, sy - 46 * u, sx + 46 * u, sy + 46 * u], fill=(255, 220, 150, int(255 * max(0.25, sun))))
+        d.rectangle([wx0, wy1, wx1, wy1 + 2 * u], fill=(0, 0, 0, 0))
+        d.rectangle([wx0 - 10 * u, wy0 - 10 * u, wx1 + 10 * u, wy0], fill=(200, 176, 146, 255))
+        d.rectangle([wx0 - 10 * u, wy0, wx0, wy1], fill=(200, 176, 146, 255))
+        d.rectangle([wx1, wy0, wx1 + 10 * u, wy1], fill=(200, 176, 146, 255))
+        d.line([((wx0 + wx1) / 2, wy0), ((wx0 + wx1) / 2, wy1)], fill=(200, 176, 146, 255), width=max(2, int(6 * u)))
+        d.rectangle([wx0 - 30 * u, wy1, wx1 + 30 * u, wy1 + 18 * u], fill=(186, 150, 112, 255))   # sill
+        dg.polygon([(wx0, wy0), (wx1, wy0), (w * 0.62, gy), (w * 0.20, gy)], fill=int(26 + 40 * sun))
+        # the plant in its pot on the sill
+        G = self.growth(t, T, bd)
+        px, py = w * 0.75, wy1
+        d.polygon([(px - 62 * u, py - 104 * u), (px + 62 * u, py - 104 * u), (px + 45 * u, py), (px - 45 * u, py)], fill=(190, 104, 70, 255))
+        d.rectangle([px - 70 * u, py - 120 * u, px + 70 * u, py - 100 * u], fill=(170, 90, 60, 255))
+        py -= 30 * u
+        stem_h = 50 * u + 380 * u * G
+        tipx = px + 10 * u * math.sin(t * 1.1) * G
+        stem = [(lerp(px, tipx, q / 12) + 8 * u * math.sin(q * 0.7) * G, py - 80 * u - stem_h * q / 12) for q in range(13)]
+        d.line(stem, fill=(80, 130, 70, 255), width=max(3, int(11 * u)))
+        n_leaf = int(len(self.leaves) * G)
+        for i, (f, side, sz) in enumerate(self.leaves[:n_leaf]):
+            q = min(12, int(f * 12))
+            lx, ly = stem[q]
+            L = 66 * u * sz
+            ang = -0.5 if side > 0 else math.pi + 0.5
+            ex, ey = lx + math.cos(ang) * L, ly + math.sin(ang) * L
+            d.polygon([(lx, ly), ((lx + ex) / 2 + 12 * u * side * 0, (ly + ey) / 2 - 14 * u), (ex, ey), ((lx + ex) / 2, (ly + ey) / 2 + 10 * u)], fill=(96, 160, 84, 255))
+        bloom = ease((G - 0.85) / 0.15)
+        if bloom > 0:
+            for i in range(5):
+                f, side, _ = self.leaves[min(len(self.leaves) - 1, 3 + i * 3)]
+                q = min(12, int(f * 12))
+                bx, by = stem[q][0] + side * 34 * u, stem[q][1] - 26 * u
+                if i == 4:
+                    bx, by = stem[-1][0], stem[-1][1] - 14 * u
+                r = 26 * u * bloom
+                for k in range(5):
+                    a = k / 5 * math.tau + t * 0.3
+                    d.ellipse([bx + math.cos(a) * r - r * 0.8, by + math.sin(a) * r - r * 0.8, bx + math.cos(a) * r + r * 0.8, by + math.sin(a) * r + r * 0.8], fill=(250, 170, 190, 255))
+                d.ellipse([bx - r * 0.5, by - r * 0.5, bx + r * 0.5, by + r * 0.5], fill=(250, 210, 110, 255))
+                dg.ellipse([bx - 40 * u, by - 40 * u, bx + 40 * u, by + 40 * u], fill=int(100 * bloom))
+        # floor cloth, bread, water, the person
+        d.polygon([(w * 0.30, gy), (w * 0.72, gy), (w * 0.76, gy + 50 * u), (w * 0.26, gy + 50 * u)], fill=(214, 120, 90, 255))
+        hd = bd("hadith")
+        eat = 0.0; drink = 0.0
+        if t > T["hadith"]:
+            lt = t - T["hadith"]
+            eat = max(0.0, 1 - abs(lt - 0.35 * hd) / 0.6)
+            drink = max(0.0, 1 - abs(lt - 0.75 * hd) / 0.6)
+        d.ellipse([w * 0.42, gy + 4 * u, w * 0.56, gy + 32 * u], fill=(245, 240, 230, 255))
+        if eat < 0.5 or t < T["hadith"]:
+            d.ellipse([w * 0.45, gy - 2 * u, w * 0.53, gy + 22 * u], fill=(210, 160, 90, 255))
+        if drink < 0.3:
+            d.rectangle([w * 0.60, gy - 52 * u, w * 0.645, gy + 14 * u], fill=(170, 210, 236, 230))
+        man = w * 0.22
+        arm = max(eat, drink)
+        pose = _mix(POSES["sit_up"], dict(POSES["sit_up"], ua=(10, POSES["sit_up"]["ua"][1]), fa=(140, POSES["sit_up"]["fa"][1])), arm)
+        if t > T["explain"] + 0.5:
+            pose = _mix(POSES["sit_up"], _POSE_DUA, ease((t - T["explain"] - 0.5) / 0.6)) if False else POSES["sit_up"]
+        self.fig(im, man, gy, pose, 1.7, col=(60, 48, 40)); d = ImageDraw.Draw(im, "RGBA")
+        # "al-hamdu lillah" floating from him to the plant
+        moments = []
+        if t > T["hadith"]:
+            moments += [T["hadith"] + 0.35 * hd + 0.4, T["hadith"] + 0.75 * hd + 0.4]
+        moments.append(T["ayah"] + 0.6)
+        moments.append(T["explain"] + 0.4)
+        for m in moments:
+            if m < t < m + 2.0:
+                k = (t - m) / 2.0
+                x = lerp(man + 60 * u, px, ease(k))
+                y = lerp(gy - 380 * u, py - 200 * u - 300 * u * ease(k), ease(k)) - 70 * u * math.sin(k * math.pi)
+                a = min(1, k * 4) * (1 - ease((k - 0.75) / 0.25))
+                d.text((x, y), "الحمد لله", font=self.f_ar, fill=(196, 140, 40, int(255 * a)), anchor="mm", direction="rtl", language="ar")
+                dg.ellipse([x - 90 * u, y - 40 * u, x + 90 * u, y + 40 * u], fill=int(110 * a))
+        if t > T["cta"]:                               # petals drifting
+            a = ease((t - T["cta"]) / 0.8)
+            for fx, ph, sp in self.petals:
+                k = (t * 0.12 * sp + ph) % 1.0
+                x = w * (0.45 + 0.5 * fx) + 30 * u * math.sin(t + ph * 6)
+                y = lerp(h * 0.47, gy, k)
+                d.ellipse([x - 6 * u, y - 4 * u, x + 6 * u, y + 4 * u], fill=(250, 170, 190, int(220 * a * (1 - k))))
+        return self.finish(im, glow, col=(255, 220, 150), blur=22, t=t)
+
+
+BATCH6["gratitude_plant"] = GratitudePlant

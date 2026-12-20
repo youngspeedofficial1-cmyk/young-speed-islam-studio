@@ -70,7 +70,7 @@ def norm_en(t):
     t = "".join(ch for ch in t if not unicodedata.combining(ch))
     t = re.sub(r"\[\d+\]|\(\d+\)", "", t)
     t = t.replace("[", "").replace("]", "").replace("’", "'").replace("‘", "'")
-    return re.sub(r"[^a-z0-9' ]", " ", t.lower()).split()
+    return [w.strip("'") for w in re.sub(r"[^a-z0-9' ]", " ", t.lower()).split() if w.strip("'")]
 
 
 def norm_ur(t):
