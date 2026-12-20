@@ -1,0 +1,50 @@
+{
+ "0": {
+  "file": "00.mp3",
+  "text": "One word can make Allah increase what you have.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "3cc7b64af4a8ee46adc1350b86194ef297f2626f"
+ },
+ "1": {
+  "file": "01.mp3",
+  "text": "Allah says: If you are grateful, I will surely increase you in favor.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "7d8f7346a60e482250d0bc5803572052dd7b9b6d"
+ },
+ "2": {
+  "file": "02.mp3",
+  "text": "The Prophet, peace be upon him, said: Allah is pleased with His servant who says: Alhamdulillah, while taking a morsel of food, and while drinking.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "ec8be638a9b6d5fd7bba100e9f5e58d69a535788"
+ },
+ "3": {
+  "file": "03.mp3",
+  "text": "Gratitude is not only a feeling. It is saying Alhamdulillah for the small things: a bite of food, a sip of water, a new morning.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "0742581f6aaab82363e1b56cb245c5a4111fc4dc"
+ },
+ "4": {
+  "file": "04.mp3",
+  "text": "What is one thing you are grateful for today? Comment below.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "c265dc1bfc0ad15a5b390c75bbc2caebcf426b1d"
+ },
+ "5": {
+  "file": "05.mp3",
+  "text": "Follow and subscribe, for a daily reminder.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "365403d947a7a85d497930e3135a6fcbf346235d"
+ }
+}
