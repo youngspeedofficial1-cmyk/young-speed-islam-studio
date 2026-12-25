@@ -1,0 +1,50 @@
+{
+ "0": {
+  "file": "00.mp3",
+  "text": "When it rains, say this. The Prophet, peace be upon him, did.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "cdbe4a136c26658992b95a988125988b2099af58"
+ },
+ "1": {
+  "file": "01.mp3",
+  "text": "Allah says: And We have sent down blessed rain from the sky, and made grow thereby gardens, and grain from the harvest.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "aa66a99161419bb0449e087f82470441a1f8eb9b"
+ },
+ "2": {
+  "file": "02.mp3",
+  "text": "Whenever Allah's Messenger saw the rain, he used to say: O Allah, let it be a strong, fruitful rain.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "1aa0c002b8df0f27093fd114f87fdb5d2aca0d28"
+ },
+ "3": {
+  "file": "03.mp3",
+  "text": "In Arabic: Allahumma sayyiban nafi'a. Rain is a mercy. Ask Allah to make it a blessing, not a harm.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "2d2cb390f02e8eed7224e1db39b9f7405615fb08"
+ },
+ "4": {
+  "file": "04.mp3",
+  "text": "Next time it rains, say it. And send this to someone.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "db80f85e929996e68c79d9c885061c158a6ba557"
+ },
+ "5": {
+  "file": "05.mp3",
+  "text": "Follow and subscribe, for a daily reminder.",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-16%",
+  "pitch": "+0Hz",
+  "hash": "365403d947a7a85d497930e3135a6fcbf346235d"
+ }
+}
