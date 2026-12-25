@@ -1,0 +1,112 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "thumb_y": 0.3,
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay",
+   "ai_disclosure": "not needed (animated, stock TTS narration, no music)",
+   "name": "guarantee_en",
+   "theme": "dark",
+   "sfx": "dramatic",
+   "hook_type": "bold_claim",
+   "style": "explainer",
+   "topic": "guard the tongue and chastity, Paradise guaranteed (Bukhari 6474)",
+   "title": "A Guarantee of Paradise",
+   "thumb_title": "A {Guarantee} of Paradise",
+   "thumb_title_ur": "جنت کی ضمانت",
+   "thumb_t": 26.5,
+   "youtube_title": "What Did the Prophet ﷺ Guarantee Paradise For?",
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#paradise",
+    "#jannah",
+    "#sunnah",
+    "#muslim",
+    "#islam"
+   ],
+   "layout_note": "new layout: document with wax seals",
+   "sources": [
+    {
+     "ref": "Sahih al-Bukhari 6474",
+     "url": "https://sunnah.com/bukhari:6474",
+     "grade": "sahih (Bukhari)",
+     "wording": "English per sunnah.com (Muhsin Khan)",
+     "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ أَبِي بَكْرٍ الْمُقَدَّمِيُّ، حَدَّثَنَا عُمَرُ بْنُ عَلِيٍّ، سَمِعَ أَبَا حَازِمٍ، عَنْ سَهْلِ بْنِ سَعْدٍ، عَنْ رَسُولِ اللَّهِ صلى الله عليه وسلم قَالَ ‏ \"‏ مَنْ يَضْمَنْ لِي مَا بَيْنَ لَحْيَيْهِ وَمَا بَيْنَ رِجْلَيْهِ أَضْمَنْ لَهُ الْجَنَّةَ ‏\"‏‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-25"
+    }
+   ],
+   "lines": [
+    {
+     "text": "The Prophet ﷺ offered a guarantee of Paradise 📜",
+     "text2": "نبی صلى الله عليه وسلم نے جنت کی ضمانت دی",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "claim": "interpretation",
+     "scene": "guarantee_scroll",
+     "say": "The Prophet, peace be upon him, offered a guarantee of Paradise."
+    },
+    {
+     "text": "He said: “Whoever can guarantee (the chastity of) what is between his two jaw-bones and what is between his two legs (i.e. his tongue and his private parts), I {guarantee Paradise} for him.”",
+     "text2": "”جو مجھے اپنی زبان اور اپنی شرمگاہ کی ضمانت دے، میں اسے {جنت} کی ضمانت دیتا ہوں“",
+     "beat": "said",
+     "mood": "firm",
+     "zone_end": 0.545,
+     "text0": "مَنْ يَضْمَنْ لِي مَا بَيْنَ لَحْيَيْهِ وَمَا بَيْنَ رِجْلَيْهِ أَضْمَنْ لَهُ الْجَنَّةَ",
+     "text0_ref": "Sahih al-Bukhari 6474",
+     "sub": "(Sahih al-Bukhari 6474)",
+     "scene": "guarantee_scroll",
+     "say": "He said: Whoever can guarantee what is between his two jaw-bones, and what is between his two legs, I guarantee Paradise for him."
+    },
+    {
+     "text": "#1 Your {tongue}: lies, backbiting, insults.",
+     "text2": "۱۔ آپ کی {زبان}: جھوٹ، غیبت، گالی",
+     "beat": "one",
+     "mood": "firm",
+     "sfx": "hit",
+     "claim": "interpretation",
+     "scene": "guarantee_scroll",
+     "say": "One. Your tongue. Lies, backbiting, insults."
+    },
+    {
+     "text": "#2 Your {chastity}: what you look at, and what you do in private.",
+     "text2": "۲۔ آپ کی {پاکدامنی}: آپ کیا دیکھتے ہیں، اور تنہائی میں کیا کرتے ہیں",
+     "beat": "two",
+     "mood": "firm",
+     "sfx": "hit",
+     "claim": "interpretation",
+     "scene": "guarantee_scroll",
+     "say": "Two. Your chastity. What you look at, and what you do in private."
+    },
+    {
+     "text": "Two things to guard. Which one is harder today? Comment 1 or 2 👇",
+     "text2": "دو چیزوں کی حفاظت۔ آج کون سی مشکل ہے؟ کمنٹ کریں: ۱ یا ۲",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "amb": [
+      "birds@-28"
+     ],
+     "scene": "guarantee_scroll",
+     "say": "Two things to guard. Which one is harder today? Comment one, or two."
+    },
+    {
+     "text": "Follow & Subscribe for a daily reminder 🤍",
+     "text2": "روزانہ یاد دہانی کے لیے فالو اور سبسکرائب کریں",
+     "beat": "end",
+     "mood": "soft",
+     "claim": "interpretation",
+     "scene": "end_screen",
+     "say": "Follow and subscribe, for a daily reminder."
+    }
+   ]
+  }
+ ]
+}

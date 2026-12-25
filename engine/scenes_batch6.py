@@ -470,7 +470,7 @@ class _EndScreenBase:
             d.ellipse([x - r * u, yy - r * u, x + r * u, yy + r * u], fill=(214, 176, 96, int(70 + 50 * math.sin(t + sd))))
 
         # avatar: gold ring, crescent and star, "YS"
-        pop = ease(lt / 0.45)
+        pop = ease(lt / 0.3)
         sc = pop * (1 + 0.12 * math.sin(min(1, lt / 0.6) * math.pi))
         cx, cy, R = w / 2, h * 0.52, 118 * u * sc
         if R > 1:
@@ -482,16 +482,16 @@ class _EndScreenBase:
             mx, my, mr = cx, cy - R * 0.42, R * 0.22                   # crescent above the letters
             d.ellipse([mx - mr, my - mr, mx + mr, my + mr], fill=(245, 214, 140, 255))
             d.ellipse([mx - mr * 0.55, my - mr * 1.05, mx + mr * 1.25, my + mr * 0.85], fill=(22, 26, 52, 255))
-        ta = ease((lt - 0.3) / 0.4)
+        ta = ease((lt - 0.15) / 0.3)
         d.text((w / 2, h * 0.625), "@YOUNGSPEEDISLAM", font=self.f_name, fill=ink + (int(255 * ta),), anchor="mm")
         d.text((w / 2, h * 0.655), "Daily authentic reminders", font=self.f_sub, fill=sub_col + (int(255 * ta),), anchor="mm")
 
         # buttons
         bw, bh = 300 * u, 56 * u
         for k, (label, done_label, y, col, dcol, t_on, t_tap) in enumerate((
-                ("SUBSCRIBE", "SUBSCRIBED", h * 0.725, (214, 40, 40), (90, 90, 96), 0.5, 1.3),
-                ("FOLLOW", "FOLLOWING", h * 0.81, (214, 176, 96), (150, 128, 84), 0.65, 2.3))):
-            a = ease((lt - t_on) / 0.4)
+                ("SUBSCRIBE", "SUBSCRIBED", h * 0.725, (214, 40, 40), (90, 90, 96), 0.2, 0.75),
+                ("FOLLOW", "FOLLOWING", h * 0.81, (214, 176, 96), (150, 128, 84), 0.3, 1.3))):
+            a = ease((lt - t_on) / 0.3)
             if a <= 0:
                 continue
             yy = y + (1 - a) * 60 * u
@@ -1718,3 +1718,261 @@ class GratitudePlant(LightStage):
 
 
 BATCH6["gratitude_plant"] = GratitudePlant
+
+
+# ====================================================================== batch 8 (Dec 25 2026)
+class RainLand(LightStage):
+    """Light theme. Dry cracked land under a pale sky; clouds gather and rain falls (on the ayah) - the cracks close,
+    the soil darkens, sprouts rise, then garden plants and golden grain grow; a man stands with his hands raised
+    in dua when the hadith is read; at the close the sun breaks through and a rainbow arcs.
+    Beats: hook, ayah, dua, explain, cta."""
+    text_y = 0.24
+    text_zone = (0.165, 0.42)
+    band = 1.0
+    ambience = "night_room"
+
+    def build(self):
+        w, h, u, rng = self.w, self.h, self.u, self.rng
+        self.sky_dry = vgrad(w, h, [(0, (250, 240, 220)), (0.6, (245, 222, 186)), (0.80, (236, 206, 166)), (0.801, (196, 150, 104)), (1, (170, 124, 84))])
+        self.sky_wet = vgrad(w, h, [(0, (222, 230, 238)), (0.6, (200, 214, 226)), (0.80, (190, 206, 214)), (0.801, (120, 96, 72)), (1, (96, 74, 56))])
+        self.gy = h * 0.80
+        self.cracks = []
+        for _ in range(26):
+            x, y = rng.uniform(0, w), rng.uniform(self.gy + 20 * u, h)
+            pts = [(x, y)]
+            for q in range(4):
+                x += rng.uniform(-50, 50) * u; y += rng.uniform(-14, 14) * u
+                pts.append((x, y))
+            self.cracks.append(pts)
+        self.drops = [(rng.uniform(0, w), rng.uniform(0, 1), rng.uniform(0.7, 1.3)) for _ in range(150)]
+        self.plants = sorted([(rng.uniform(0.02, 0.98), rng.uniform(0, 1), rng.random() < 0.45) for _ in range(34)])
+        self.clouds = [(rng.uniform(-0.1, 1.1) * w, rng.uniform(0.44, 0.55) * h, rng.uniform(80, 150) * u) for _ in range(12)]
+
+    def frame(self, t):
+        w, h, u = self.w, self.h, self.u
+        T = _T(self, ("hook", "ayah", "dua", "explain", "cta"))
+        wet = ease((t - T["ayah"] - 0.5) / 2.5) if t > T["ayah"] else 0.0
+        sun = ease((t - T["cta"] + 0.3) / 1.2) if t > T["cta"] - 0.3 else 0.0
+        base = (np.asarray(self.sky_dry, np.float32) * (1 - wet * (1 - sun * 0.6)) + np.asarray(self.sky_wet, np.float32) * wet * (1 - sun * 0.6)).astype(np.uint8)
+        im = to_img(base); d = ImageDraw.Draw(im, "RGBA")
+        glow = Image.new("L", (w, h), 0); dg = ImageDraw.Draw(glow)
+        gy = self.gy
+        cl = ease((t - T["hook"] - 0.6) / 2.0) * (1 - 0.7 * sun)
+        for cx, cy, r in self.clouds:                  # clouds gather from the sides
+            x = lerp(cx + (-w * 0.5 if cx < w / 2 else w * 0.5), cx, cl)
+            d.ellipse([x - r, cy - r * 0.5, x + r, cy + r * 0.5], fill=(170, 176, 190, int(230 * cl)))
+        if sun > 0:
+            dg.ellipse([w * 0.6, h * 0.40, w * 1.1, h * 0.66], fill=int(150 * sun))
+            for k, col in enumerate(((240, 90, 90), (250, 170, 70), (250, 230, 90), (110, 200, 110), (90, 150, 230), (150, 110, 210))):
+                r = w * (0.50 - k * 0.018)
+                d.arc([w * 0.5 - r, gy - r * 0.85, w * 0.5 + r, gy + r * 0.85], 190, 350, fill=col + (int(120 * sun),), width=max(3, int(12 * u)))
+        for pts in self.cracks:                        # cracks close as the soil drinks
+            d.line(pts, fill=(120, 80, 50, int(230 * (1 - wet))), width=max(2, int(4 * u)))
+        grow = ease((t - T["ayah"] - 1.8) / 4.0) if t > T["ayah"] else 0.0
+        grow2 = ease((t - T["explain"]) / 3.0) if t > T["explain"] else 0.0
+        for fx, ph, grain in self.plants:
+            g = max(0.0, min(1.0, grow * 1.3 - ph * 0.3)) * 0.55 + 0.45 * grow2
+            if g <= 0:
+                continue
+            x = fx * w
+            H = (40 + 160 * g) * u
+            sway = 6 * u * math.sin(t * 1.4 + fx * 9)
+            if grain:
+                d.line([(x, gy), (x + sway, gy - H)], fill=(170, 150, 60, 255), width=max(2, int(4 * u)))
+                if g > 0.6:
+                    for q in range(5):
+                        yy = gy - H + q * 9 * u
+                        d.ellipse([x + sway - 7 * u, yy - 5 * u, x + sway + 7 * u, yy + 5 * u], fill=(226, 186, 80, 255))
+            else:
+                d.line([(x, gy), (x + sway, gy - H)], fill=(70, 140, 70, 255), width=max(2, int(5 * u)))
+                for q in range(int(2 + 4 * g)):
+                    yy = gy - H * (0.25 + 0.15 * q)
+                    s = 1 if q % 2 else -1
+                    d.ellipse([x + sway * 0.6 + s * 4 * u - (14 if s < 0 else 0) * u * 1.6, yy - 7 * u, x + sway * 0.6 + s * 4 * u + (14 if s > 0 else 0) * u * 1.6, yy + 7 * u], fill=(96, 170, 84, 255))
+                if g > 0.85:
+                    d.ellipse([x + sway - 9 * u, gy - H - 9 * u, x + sway + 9 * u, gy - H + 9 * u], fill=(250, 170, 190, 255))
+        dua = ease((t - T["dua"] - 0.4) / 0.6) if t > T["dua"] else 0.0
+        pose = _mix(POSES["look_up"], dict(POSES["stand"], ua=(60, 120), fa=(80, 100), head=14), dua)
+        self.fig(im, w * 0.30, gy, pose, 1.35, col=(60, 50, 44)); d = ImageDraw.Draw(im, "RGBA")
+        rain = ease((t - T["ayah"] - 0.2) / 0.8) * (1 - sun) if t > T["ayah"] else 0.0
+        if rain > 0:
+            for x, ph, sp in self.drops:
+                k = (t * 1.4 * sp + ph) % 1.0
+                y = lerp(h * 0.50, gy + 30 * u, k)
+                d.line([(x, y), (x - 6 * u, y + 30 * u)], fill=(120, 150, 190, int(180 * rain)), width=max(1, int(3 * u)))
+        return self.finish(im, glow, col=(255, 230, 170), blur=22, t=t)
+
+
+class GuaranteeScroll(Stage):
+    """Dark and gold. A parchment unrolls: "ضمان" (guarantee) at the top, two wax seals stamp in; #1 a speech
+    bubble with a lock (the tongue) while words like LIES, BACKBITING, INSULTS are struck out; #2 a lowered eye with a
+    lock and a closed door (chastity, privacy); at the close "الجنة" glows at the foot of the scroll.
+    Beats: hook, said, one, two, cta."""
+    text_y = 0.24
+    text_zone = (0.165, 0.42)
+    ambience = "night_room"
+
+    def build(self):
+        w, h, u = self.w, self.h, self.u
+        self.base = vgrad(w, h, [(0, (16, 14, 30)), (0.6, (32, 26, 44)), (1, (14, 12, 20))])
+        self.f_ar = self.font("Amiri-Regular.ttf", 84)
+        self.f_lab = self.font("Lora.ttf", 54)
+
+    def frame(self, t):
+        w, h, u = self.w, self.h, self.u
+        T = _T(self, ("hook", "said", "one", "two", "cta"))
+        bd = lambda k: self.beats.get(k, (0, 5))[1] if hasattr(self, "beats") else 5
+        im = to_img(self.base); d = ImageDraw.Draw(im, "RGBA")
+        glow = Image.new("L", (w, h), 0); dg = ImageDraw.Draw(glow)
+        cx, y0 = w * 0.5, h * 0.555
+        un = ease((t - T["hook"] - 0.2) / 1.2)
+        y1 = lerp(y0 + 40 * u, h * 0.95, un)
+        pw = w * 0.36
+        dg.rectangle([cx - pw - 30 * u, y0 - 20 * u, cx + pw + 30 * u, y1 + 20 * u], fill=60)
+        d.rectangle([cx - pw, y0, cx + pw, y1], fill=(240, 226, 196, 255))
+        for yy in (y0, y1):
+            d.rounded_rectangle([cx - pw - 24 * u, yy - 18 * u, cx + pw + 24 * u, yy + 18 * u], radius=int(18 * u), fill=(196, 160, 110, 255))
+        if un < 0.95:
+            return self.finish(im, glow, col=(255, 214, 150), blur=22, t=t)
+        ink = (80, 56, 36)
+        d.text((cx, y0 + 70 * u), "ضَمَان", font=self.f_ar, fill=ink + (255,), anchor="mm", direction="rtl", language="ar")
+        d.line([(cx - pw * 0.6, y0 + 130 * u), (cx + pw * 0.6, y0 + 130 * u)], fill=(180, 140, 90, 255), width=max(2, int(3 * u)))
+        slots = [(cx - pw * 0.46, h * 0.705), (cx + pw * 0.46, h * 0.705)]
+        for k, (sx, sy) in enumerate(slots):           # wax seals stamp in on "said"
+            st = T["said"] + bd("said") * (0.45 + 0.3 * k)
+            a = ease((t - st) / 0.25) if t > st else 0.0
+            if a <= 0:
+                continue
+            u = self.u
+            r = 118 * u * (1 + 0.4 * (1 - a))
+            d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(176, 40, 44, int(255 * a)))
+            d.ellipse([sx - r * 0.78, sy - r * 0.78, sx + r * 0.78, sy + r * 0.78], outline=(220, 90, 80, int(255 * a)), width=max(2, int(4 * u)))
+            u = self.u * 1.5
+            if k == 0:                                 # speech bubble with a lock: the tongue
+                d.rounded_rectangle([sx - 38 * u, sy - 30 * u, sx + 38 * u, sy + 16 * u], radius=int(14 * u), fill=(250, 236, 220, int(255 * a)))
+                d.polygon([(sx - 16 * u, sy + 14 * u), (sx - 4 * u, sy + 14 * u), (sx - 20 * u, sy + 32 * u)], fill=(250, 236, 220, int(255 * a)))
+            else:                                      # a lowered eye: chastity
+                d.chord([sx - 40 * u, sy - 22 * u, sx + 40 * u, sy + 22 * u], 0, 180, fill=(250, 236, 220, int(255 * a)))
+                d.line([(sx - 40 * u, sy), (sx + 40 * u, sy)], fill=(250, 236, 220, int(255 * a)), width=max(2, int(5 * u)))
+                for q in range(5):
+                    lx = sx - 30 * u + q * 15 * u
+                    d.line([(lx, sy + 18 * u), (lx - 3 * u, sy + 30 * u)], fill=(250, 236, 220, int(255 * a)), width=max(1, int(3 * u)))
+            lx, ly = sx + 38 * u, sy + 30 * u           # the lock
+            d.rectangle([lx - 16 * u, ly - 6 * u, lx + 16 * u, ly + 20 * u], fill=(230, 190, 90, int(255 * a)))
+            d.arc([lx - 11 * u, ly - 22 * u, lx + 11 * u, ly + 6 * u], 180, 360, fill=(230, 190, 90, int(255 * a)), width=max(2, int(4 * u)))
+        u = self.u
+        for k, (name, words) in enumerate((("one", ("LIES", "BACKBITING", "INSULTS")), ("two", ("WHAT YOU LOOK AT", "IN PRIVATE")))):
+            if T[name] < t < T[name] + bd(name) + 0.4:
+                lt = t - T[name]
+                sx, sy = slots[k]
+                dg.ellipse([sx - 180 * u, sy - 180 * u, sx + 180 * u, sy + 180 * u], fill=int(140 * ease(lt / 0.4)))
+                for q, wd in enumerate(words):
+                    a = ease((lt - 0.6 - q * 0.5) / 0.3)
+                    yy = h * 0.815 + q * 58 * u
+                    d.text((cx, yy), wd, font=self.f_lab, fill=(110, 60, 50, int(255 * a)), anchor="mm")
+                    strike = ease((lt - 0.9 - q * 0.5) / 0.3)
+                    if strike > 0:
+                        tw = d.textlength(wd, font=self.f_lab)
+                        d.line([(cx - tw / 2 - 6 * u, yy), (cx - tw / 2 - 6 * u + (tw + 12 * u) * strike, yy)], fill=(190, 40, 40, int(255 * a)), width=max(2, int(5 * u)))
+        if t > T["cta"] - 0.2:
+            a = ease((t - T["cta"] + 0.2) / 0.8)
+            d.text((cx, h * 0.86), "الْجَنَّة", font=self.f_ar, fill=(150, 96, 24, int(255 * a)), anchor="mm", direction="rtl", language="ar")
+            dg.ellipse([cx - 260 * u, h * 0.80, cx + 260 * u, h * 0.92], fill=int(70 * a))
+        return self.finish(im, glow, col=(255, 214, 150), blur=22, t=t)
+
+
+class Killer99(Stage):
+    """Dusk road between two villages: a dark one on the left (where he came from), a lit one on the right (where he
+    hoped to repent). A tally counts 99; he walks out; a monk at a small hut shakes his head, a red flash, the monk is
+    gone and the tally reads 100; a man points him right; he walks, collapses midway and pushes his chest toward the
+    right; the right village slides closer, the left one away, a measuring line shows "1 span" closer; dawn breaks.
+    No angels are shown. Beats: hook, said, monk, death, span, explain, cta."""
+    text_y = 0.24
+    text_zone = (0.165, 0.42)
+    ambience = "night_room"
+
+    def build(self):
+        w, h, u, rng = self.w, self.h, self.u, self.rng
+        self.dusk = vgrad(w, h, [(0, (20, 16, 34)), (0.6, (70, 40, 60)), (0.82, (120, 70, 70)), (0.821, (50, 36, 40)), (1, (30, 22, 26))])
+        self.dawn = vgrad(w, h, [(0, (60, 80, 130)), (0.6, (200, 150, 150)), (0.82, (250, 200, 150)), (0.821, (90, 70, 60)), (1, (60, 46, 40))])
+        self.gy = h * 0.84
+        self.f_cnt = self.font("Lora.ttf", 150)
+        self.f_lab = self.font("Lora.ttf", 46)
+
+    def village(self, d, dg, x, s, lit, a):
+        u, gy = self.u, self.gy
+        for k, (ox, hw, hh) in enumerate(((-80, 46, 90), (0, 56, 130), (80, 44, 80))):
+            bx = x + ox * u * s
+            col = (int(lerp(40, 150, lit)), int(lerp(30, 120, lit)), int(lerp(40, 90, lit)), int(255 * a))
+            d.rectangle([bx - hw * u * s, gy - hh * u * s, bx + hw * u * s, gy], fill=col)
+            d.polygon([(bx - (hw + 10) * u * s, gy - hh * u * s), (bx + (hw + 10) * u * s, gy - hh * u * s), (bx, gy - (hh + 50) * u * s)], fill=col)
+            wcol = (255, 214, 140, int(255 * a)) if lit > 0.5 else (150, 30, 30, int(200 * a))
+            d.rectangle([bx - 10 * u * s, gy - hh * 0.6 * u * s, bx + 10 * u * s, gy - hh * 0.4 * u * s], fill=wcol)
+        if lit > 0.5:
+            dg.ellipse([x - 200 * u * s, gy - 260 * u * s, x + 200 * u * s, gy + 40 * u], fill=int(110 * a))
+
+    def frame(self, t):
+        w, h, u = self.w, self.h, self.u
+        T = _T(self, ("hook", "said", "monk", "death", "span", "explain", "cta"))
+        bd = lambda k: self.beats.get(k, (0, 5))[1] if hasattr(self, "beats") else 5
+        day = ease((t - T["explain"]) / 2.0) if t > T["explain"] else 0.0
+        base = (np.asarray(self.dusk, np.float32) * (1 - day) + np.asarray(self.dawn, np.float32) * day).astype(np.uint8)
+        im = to_img(base); d = ImageDraw.Draw(im, "RGBA")
+        glow = Image.new("L", (w, h), 0); dg = ImageDraw.Draw(glow)
+        gy = self.gy
+        mv = ease((t - T["span"] - 0.2) / 1.6) if t > T["span"] else 0.0
+        lx, rx = lerp(w * 0.13, w * -0.02, mv), lerp(w * 0.87, w * 0.74, mv)
+        self.village(d, dg, lx, 1.45, 0.0, 1.0)
+        self.village(d, dg, rx, 1.45, 1.0, 1.0)
+        d.rectangle([0, gy, w, gy + 10 * u], fill=(120, 96, 80, 255))
+        ink = (232, 222, 210)
+        # tally
+        if t < T["death"] + 0.5:
+            n = 99 if t < T["monk"] + bd("monk") * 0.55 else 100
+            a = ease((t - T["hook"]) / 0.4) * (1 - ease((t - T["death"]) / 0.5))
+            d.text((w * 0.5, h * 0.53), str(n), font=self.f_cnt, fill=(220, 70, 60, int(255 * a)) if n == 100 else (240, 200, 180, int(255 * a)), anchor="mm")
+        # the monk's hut
+        hx = w * 0.40
+        if t < T["death"]:
+            d.rectangle([hx - 75 * u, gy - 135 * u, hx + 75 * u, gy], fill=(80, 66, 70, 255))
+            d.polygon([(hx - 96 * u, gy - 135 * u), (hx + 96 * u, gy - 135 * u), (hx, gy - 210 * u)], fill=(80, 66, 70, 255))
+            gone = ease((t - T["monk"] - bd("monk") * 0.55) / 0.4) if t > T["monk"] else 0.0
+            if gone < 1:
+                shake = math.sin(t * 9) * 10 if T["monk"] + 0.6 < t < T["monk"] + bd("monk") * 0.5 else 0
+                self.fig(im, hx + 120 * u, gy, dict(POSES["stand"], head=shake), 1.6, col=(200, 190, 180), alpha=1 - gone, flip=True); d = ImageDraw.Draw(im, "RGBA")
+            fl = 1 - abs(t - (T["monk"] + bd("monk") * 0.55)) / 0.25
+            if fl > 0:
+                d.rectangle([0, 0, w, h], fill=(200, 30, 30, int(90 * fl)))
+        # the man's path
+        if t < T["said"] + 0.3:
+            mx, pose = lx + 110 * u, POSES["stand"]
+        elif t < T["monk"]:
+            k = ease((t - T["said"] - 0.3) / max(1.0, bd("said") - 0.6))
+            mx, pose = lerp(lx + 110 * u, hx - 40 * u, k), run_pose(t, 7) if k < 1 else POSES["stand"]
+        elif t < T["death"]:
+            mx, pose = hx - 40 * u, POSES["stand"]
+        else:
+            k = ease((t - T["death"] - 0.2) / max(1.0, bd("death") * 0.55))
+            mx = lerp(hx - 40 * u, w * 0.50, k)
+            pose = run_pose(t, 6) if k < 1 else POSES["stand"]
+            fall = ease((t - T["death"] - bd("death") * 0.6) / 0.7) if t > T["death"] + bd("death") * 0.6 else 0.0
+            if fall > 0:
+                pose = _mix(POSES["stand"], dict(_DRAG, ua=(10, 0), fa=(0, 350)), fall)
+        if t > T["death"] - 0.6 and t < T["death"] + 1.6:          # someone points him to the right
+            a = ease((t - T["death"] + 0.6) / 0.4) * (1 - ease((t - T["death"] - 1.1) / 0.5))
+            self.fig(im, w * 0.50, gy, dict(_POSE_POINT, ua=(10, 262), fa=(10, 268)), 1.55, col=(190, 200, 190), alpha=a); d = ImageDraw.Draw(im, "RGBA")
+        self.fig(im, mx, gy, pose, 1.7, col=ink); d = ImageDraw.Draw(im, "RGBA")
+        # the measuring line
+        if t > T["span"] + 1.6:
+            a = ease((t - T["span"] - 1.6) / 0.5)
+            yy = gy + 40 * u
+            d.line([(lx, yy), (mx, yy)], fill=(200, 120, 110, int(220 * a)), width=max(2, int(4 * u)))
+            d.line([(mx, yy), (rx, yy)], fill=(255, 214, 140, int(255 * a)), width=max(3, int(6 * u)))
+            for xx in (lx, mx, rx):
+                d.line([(xx, yy - 14 * u), (xx, yy + 14 * u)], fill=(240, 230, 220, int(255 * a)), width=max(2, int(4 * u)))
+            d.text(((mx + rx) / 2, yy + 46 * u), "1 SPAN CLOSER", font=self.f_lab, fill=(255, 214, 140, int(255 * a)), anchor="mm")
+            dg.ellipse([mx - 120 * u, gy - 160 * u, mx + 120 * u, gy + 40 * u], fill=int(150 * a))
+        return self.finish(im, glow, col=(255, 214, 150), blur=24, t=t)
+
+
+BATCH6.update({"rain_land": RainLand, "guarantee_scroll": GuaranteeScroll, "killer_99": Killer99})

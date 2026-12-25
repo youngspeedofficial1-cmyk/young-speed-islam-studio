@@ -1,6 +1,6 @@
 """Fast text-fit check (seconds, no render): python tools/fitcheck.py videos_x.json
 Prints each line that would not fit its scene's text zone, and the zone_end it would need."""
-import sys, json, os
+import sys, json, os, re
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import urdu_reels as R
 spec = json.load(open(sys.argv[1], encoding="utf-8"))["videos"][0]
@@ -29,4 +29,11 @@ for i, ln in enumerate(spec["lines"]):
     if bad:
         ok = False
         print(f"line {i+1}: Urdu font lacks {''.join(bad)}  -> normalise with unicodedata.normalize('NFKC', ...)")
+cm_en = set(TTFont(os.path.join(FD, "Lora.ttf")).getBestCmap())
+for i, ln in enumerate(spec["lines"]):
+    t_ = re.sub(r"[{}]", "", ln.get("text", ""))
+    bad = sorted({c for c in t_ if ord(c) > 127 and ord(c) not in cm_en and not (0x1F000 <= ord(c) <= 0x1FAFF) and not (0x2600 <= ord(c) <= 0x27BF) and c not in "ﷺ️" and not (0x0590 <= ord(c) <= 0x08FF or 0xFB1D <= ord(c) <= 0xFEFF)})
+    if bad:
+        ok = False
+        print(f"line {i+1}: English font lacks {''.join(bad)}  -> use plain letters")
 print("FIT OK" if ok else "FIT: fix the lines above")

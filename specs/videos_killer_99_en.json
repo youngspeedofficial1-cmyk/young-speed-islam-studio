@@ -1,0 +1,141 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "thumb_y": 0.3,
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay",
+   "ai_disclosure": "not needed (animated, stock TTS narration, no music)",
+   "name": "killer_99_en",
+   "theme": "dark",
+   "sfx": "dramatic",
+   "hook_type": "bold_claim",
+   "style": "animated_story",
+   "topic": "the man who killed 99 then 100 and was forgiven (Bukhari 3470)",
+   "title": "He Killed 100… and Was Forgiven",
+   "thumb_title": "He Killed {100}… and Was Forgiven",
+   "thumb_title_ur": "سو قتل… اور معافی",
+   "thumb_t": 36.0,
+   "youtube_title": "Can Allah Forgive Someone Who Killed 100 People?",
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#tawbah",
+    "#forgiveness",
+    "#sunnah",
+    "#muslim",
+    "#islam"
+   ],
+   "layout_note": "new layout: journey between two villages",
+   "sources": [
+    {
+     "ref": "Sahih al-Bukhari 3470",
+     "url": "https://sunnah.com/bukhari:3470",
+     "grade": "sahih (Bukhari; also Muslim 2766)",
+     "wording": "English per sunnah.com (Muhsin Khan)",
+     "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ، حَدَّثَنَا مُحَمَّدُ بْنُ أَبِي عَدِيٍّ، عَنْ شُعْبَةَ، عَنْ قَتَادَةَ، عَنْ أَبِي الصِّدِّيقِ النَّاجِيِّ، عَنْ أَبِي سَعِيدٍ ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ كَانَ فِي بَنِي إِسْرَائِيلَ رَجُلٌ قَتَلَ تِسْعَةً وَتِسْعِينَ إِنْسَانًا ثُمَّ خَرَجَ يَسْأَلُ، فَأَتَى رَاهِبًا فَسَأَلَهُ، فَقَالَ لَهُ هَلْ مِنْ تَوْبَةٍ قَالَ لاَ‏.‏ فَقَتَلَهُ، فَجَعَلَ يَسْأَلُ، فَقَالَ لَهُ رَجُلٌ ائْتِ قَرْيَةَ كَذَا وَكَذَا‏.‏ فَأَدْرَكَهُ الْمَوْتُ فَنَاءَ بِصَدْرِهِ نَحْوَهَا، فَاخْتَصَمَتْ فِيهِ مَلاَئِكَةُ الرَّحْمَةِ وَمَلاَئِكَةُ الْعَذَابِ، فَأَوْحَى اللَّهُ إِلَى هَذِهِ أَنْ تَقَرَّبِي‏.‏ وَأَوْحَى اللَّهُ إِلَى هَذِهِ أَنْ تَبَاعَدِي‏.‏ وَقَالَ قِيسُوا مَا بَيْنَهُمَا‏.‏ فَوُجِدَ إِلَى هَذِهِ أَقْرَبُ بِشِبْرٍ، فَغُفِرَ لَهُ ‏\"‏‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-25"
+    }
+   ],
+   "lines": [
+    {
+     "text": "He killed 100 people… and Allah forgave him 😮",
+     "text2": "اس نے سو قتل کیے... اور اللہ نے اسے معاف کر دیا",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "claim": "interpretation",
+     "amb": [
+      "wind@-22"
+     ],
+     "scene": "killer_99",
+     "say": "He killed one hundred people. And Allah forgave him."
+    },
+    {
+     "text": "The Prophet ﷺ said: “…there was a man who had murdered {ninety-nine} persons. Then he set out asking (whether his repentance could be accepted or not).”",
+     "text2": "”...ایک شخص تھا جس نے {ننانوے} قتل کیے تھے، پھر وہ پوچھنے نکلا کہ کیا اس کی توبہ قبول ہو سکتی ہے“",
+     "beat": "said",
+     "mood": "heavy",
+     "zone_end": 0.47,
+     "text0": "رَجُلٌ قَتَلَ تِسْعَةً وَتِسْعِينَ إِنْسَانًا ثُمَّ خَرَجَ يَسْأَلُ",
+     "text0_ref": "Sahih al-Bukhari 3470",
+     "scene": "killer_99",
+     "say": "The Prophet, peace be upon him, said: There was a man who had murdered ninety-nine persons. Then he set out asking whether his repentance could be accepted."
+    },
+    {
+     "text": "“He came upon a monk… The monk replied in the negative and so the man {killed} him.”",
+     "text2": "”وہ ایک راہب کے پاس آیا... راہب نے کہا نہیں، تو اس نے اسے بھی {قتل} کر دیا“",
+     "beat": "monk",
+     "mood": "heavy",
+     "sfx": "hit",
+     "text0": "فَأَتَى رَاهِبًا فَسَأَلَهُ",
+     "text0_ref": "Sahih al-Bukhari 3470",
+     "scene": "killer_99",
+     "say": "He came upon a monk. The monk replied in the negative, and so the man killed him."
+    },
+    {
+     "text": "“…a man advised to go to such and such village… death overtook him on the way. While dying, he turned his {chest} towards that village”",
+     "text2": "”...اسے ایک بستی کا بتایا گیا... راستے میں موت آ گئی، اور مرتے وقت اس نے اپنا {سینہ} اس بستی کی طرف کر دیا“",
+     "beat": "death",
+     "mood": "heavy",
+     "sfx": "heart",
+     "text0": "فَأَدْرَكَهُ الْمَوْتُ فَنَاءَ بِصَدْرِهِ نَحْوَهَا",
+     "text0_ref": "Sahih al-Bukhari 3470",
+     "zone_end": 0.445,
+     "scene": "killer_99",
+     "say": "A man advised him to go to such and such village. But death overtook him on the way. While dying, he turned his chest towards that village."
+    },
+    {
+     "text": "“So he was found to be one span closer to the village (he was going to). So he was {forgiven}.”",
+     "text2": "”وہ اس بستی کے ایک بالشت زیادہ قریب پایا گیا، تو اسے {معاف} کر دیا گیا“",
+     "beat": "span",
+     "mood": "hope",
+     "sfx": "rise",
+     "text0": "فَوُجِدَ إِلَى هَذِهِ أَقْرَبُ بِشِبْرٍ، فَغُفِرَ لَهُ",
+     "text0_ref": "Sahih al-Bukhari 3470",
+     "sub": "(Sahih al-Bukhari 3470)",
+     "scene": "killer_99",
+     "say": "He was found to be one span closer to the village he was going to. So he was forgiven."
+    },
+    {
+     "text": "No sin is too big for Allah's forgiveness, if you truly turn back to Him. Start walking {today}.",
+     "text2": "کوئی گناہ اللہ کی مغفرت سے بڑا نہیں، اگر سچی توبہ ہو۔ آج ہی چل پڑیں",
+     "beat": "explain",
+     "mood": "hope",
+     "claim": "interpretation",
+     "amb": [
+      "birds@-24+1.0"
+     ],
+     "scene": "killer_99",
+     "say": "No sin is too big for Allah's forgiveness, if you truly turn back to Him. Start walking today."
+    },
+    {
+     "text": "Send this to someone who thinks it's too late 🤍",
+     "text2": "اسے کسی ایسے کو بھیجیں جو سمجھتا ہے کہ اب دیر ہو گئی",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "amb": [
+      "birds@-24"
+     ],
+     "scene": "killer_99",
+     "say": "Send this to someone who thinks it is too late."
+    },
+    {
+     "text": "Follow & Subscribe for a daily reminder 🤍",
+     "text2": "روزانہ یاد دہانی کے لیے فالو اور سبسکرائب کریں",
+     "beat": "end",
+     "mood": "soft",
+     "claim": "interpretation",
+     "scene": "end_screen",
+     "say": "Follow and subscribe, for a daily reminder."
+    }
+   ]
+  }
+ ]
+}

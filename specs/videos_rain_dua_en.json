@@ -1,0 +1,138 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "thumb_y": 0.3,
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay",
+   "ai_disclosure": "not needed (animated, stock TTS narration, no music)",
+   "name": "rain_dua_en",
+   "theme": "light",
+   "sfx": "calm",
+   "hook_type": "bold_claim",
+   "style": "nature_narration",
+   "topic": "the dua when it rains (Bukhari 1032, Nasa'i 1523) with Qaf 50:9",
+   "title": "What to Say When It Rains",
+   "thumb_title": "Say This When It {Rains}",
+   "thumb_title_ur": "بارش ہو تو یہ کہیں",
+   "thumb_t": 27.0,
+   "youtube_title": "What Did the Prophet ﷺ Say When It Rained?",
+   "hashtags": [
+    "#islamicreminder",
+    "#dua",
+    "#rain",
+    "#sunnah",
+    "#hadith",
+    "#muslim",
+    "#islam"
+   ],
+   "layout_note": "new layout: rain on dry land (nature)",
+   "sources": [
+    {
+     "ref": "Sahih al-Bukhari 1032",
+     "url": "https://sunnah.com/bukhari:1032",
+     "grade": "sahih (Bukhari)",
+     "wording": "English per sunnah.com (Muhsin Khan)",
+     "arabic": "حَدَّثَنَا مُحَمَّدٌ ـ هُوَ ابْنُ مُقَاتِلٍ أَبُو الْحَسَنِ الْمَرْوَزِيُّ ـ قَالَ أَخْبَرَنَا عَبْدُ اللَّهِ، قَالَ أَخْبَرَنَا عُبَيْدُ اللَّهِ، عَنْ نَافِعٍ، عَنِ الْقَاسِمِ بْنِ مُحَمَّدٍ، عَنْ عَائِشَةَ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كَانَ إِذَا رَأَى الْمَطَرَ قَالَ ‏ \"‏ صَيِّبًا نَافِعًا ‏\"‏‏.‏ تَابَعَهُ الْقَاسِمُ بْنُ يَحْيَى عَنْ عُبَيْدِ اللَّهِ‏.‏ وَرَوَاهُ الأَوْزَاعِيُّ وَعُقَيْلٌ عَنْ نَافِعٍ‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-25"
+    },
+    {
+     "ref": "Sunan an-Nasa'i 1523",
+     "url": "https://sunnah.com/nasai:1523",
+     "grade": "sahih (al-Albani)",
+     "wording": "the full wording with 'Allahumma-j'alhu'",
+     "arabic": "أَخْبَرَنَا مُحَمَّدُ بْنُ مَنْصُورٍ، قَالَ حَدَّثَنَا سُفْيَانُ، عَنْ مِسْعَرٍ، عَنِ الْمِقْدَامِ بْنِ شُرَيْحٍ، عَنْ أَبِيهِ، عَنْ عَائِشَةَ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم كَانَ إِذَا أُمْطِرَ قَالَ ‏ \"‏ اللَّهُمَّ اجْعَلْهُ صَيِّبًا نَافِعًا ‏\"‏ ‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-25"
+    }
+   ],
+   "lines": [
+    {
+     "text": "When it rains, say this. The Prophet ﷺ did 🌧️",
+     "text2": "جب بارش ہو تو یہ کہیں... نبی صلى الله عليه وسلم یہی کہتے تھے",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "claim": "interpretation",
+     "amb": [
+      "wind@-24"
+     ],
+     "scene": "rain_land",
+     "say": "When it rains, say this. The Prophet, peace be upon him, did."
+    },
+    {
+     "text": "Allah says: “And We have sent down blessed {rain} from the sky and made grow thereby gardens and grain from the harvest”",
+     "text2": "”اور ہم نے آسمان سے بابرکت پانی برسایا اور اس سے باغات اور کٹنے والے کھیت کے غلے پیدا کیے.“",
+     "beat": "ayah",
+     "mood": "hope",
+     "quran": "50:9",
+     "amb": [
+      "rain@-14+0.3"
+     ],
+     "zone_end": 0.47,
+     "text0": "وَنَزَّلْنَا مِنَ السَّمَاءِ مَاءً مُّبَارَكًا فَأَنبَتْنَا بِهِ جَنَّاتٍ وَحَبَّ الْحَصِيدِ",
+     "text0_quran": "50:9",
+     "sub": "(Qaf 50:9)",
+     "scene": "rain_land",
+     "say": "Allah says: And We have sent down blessed rain from the sky, and made grow thereby gardens, and grain from the harvest."
+    },
+    {
+     "text": "“Whenever Allah's Messenger (ﷺ) saw the rain, he used to say, “O Allah! Let it be a strong fruitful {rain}.””",
+     "text2": "”رسول اللہ صلى الله عليه وسلم جب بارش دیکھتے تو فرماتے: اے اللہ! اسے فائدہ مند {بارش} بنا“",
+     "beat": "dua",
+     "mood": "hope",
+     "amb": [
+      "rain@-16"
+     ],
+     "zone_end": 0.435,
+     "text0": "صَيِّبًا نَافِعًا",
+     "text0_ref": "Sahih al-Bukhari 1032",
+     "sub": "(Sahih al-Bukhari 1032)",
+     "scene": "rain_land",
+     "say": "Whenever Allah's Messenger saw the rain, he used to say: O Allah, let it be a strong, fruitful rain."
+    },
+    {
+     "text": "Say: “Allahumma-j'alhu sayyiban nafi'a”. Rain is a {mercy}: ask Allah to make it a blessing, not a harm.",
+     "text2": "کہیں: اللَّهُمَّ اجْعَلْهُ صَيِّبًا نَافِعًا... بارش رحمت ہے، اسے نفع والی بنانے کی دعا کریں",
+     "beat": "explain",
+     "mood": "soft",
+     "claim": "interpretation",
+     "text0": "اللَّهُمَّ اجْعَلْهُ صَيِّبًا نَافِعًا",
+     "text0_ref": "Sunan an-Nasa'i 1523",
+     "sub": "(Sunan an-Nasa'i 1523)",
+     "amb": [
+      "birds@-24+1.0"
+     ],
+     "scene": "rain_land",
+     "say": "In Arabic: Allahummaj-alhu sayyiban nafi'a. Rain is a mercy. Ask Allah to make it a blessing, not a harm."
+    },
+    {
+     "text": "Next time it rains, say it. And send this to someone ☔",
+     "text2": "اگلی بار بارش ہو تو یہ دعا پڑھیں، اور کسی کو بھیجیں",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "amb": [
+      "birds@-24"
+     ],
+     "scene": "rain_land",
+     "say": "Next time it rains, say it. And send this to someone."
+    },
+    {
+     "text": "Follow & Subscribe for a daily reminder 🤍",
+     "text2": "روزانہ یاد دہانی کے لیے فالو اور سبسکرائب کریں",
+     "beat": "end",
+     "mood": "soft",
+     "claim": "interpretation",
+     "scene": "end_screen_light",
+     "say": "Follow and subscribe, for a daily reminder."
+    }
+   ]
+  }
+ ]
+}
