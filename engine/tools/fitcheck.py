@@ -36,4 +36,15 @@ for i, ln in enumerate(spec["lines"]):
     if bad:
         ok = False
         print(f"line {i+1}: English font lacks {''.join(bad)}  -> use plain letters")
+# hook check (FB data, Dec 2026: median watch ~4 s; views under 5 s don't earn)
+h0 = spec["lines"][0]; ht = re.sub(r"[{}*|]", "", h0.get("text", ""))
+cw = os.path.join(spec.get("clips_dir", "clips"), spec["name"], "line_01.wav")
+if os.path.exists(cw):
+    import wave
+    with wave.open(cw) as wf: hd = wf.getnframes() / wf.getframerate()
+    print(f"hook: {hd:.1f}s spoken" + ("  WARN: over 4.5 s, viewers swipe before it lands" if hd > 4.5 else ""))
+if not re.search(r"\?|\d|…|!", ht):
+    print("hook WARN: line 1 has no question, number or shock (…/!) - weak openers lose most viewers")
+if re.match(r"(?i)\s*(when|today|in this video|let's|have you ever)\b", ht):
+    print("hook WARN: slow opener - lead with the claim or the question")
 print("FIT OK" if ok else "FIT: fix the lines above")

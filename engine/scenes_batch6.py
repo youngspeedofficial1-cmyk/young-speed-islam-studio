@@ -1757,7 +1757,7 @@ class RainLand(LightStage):
         im = to_img(base); d = ImageDraw.Draw(im, "RGBA")
         glow = Image.new("L", (w, h), 0); dg = ImageDraw.Draw(glow)
         gy = self.gy
-        cl = ease((t - T["hook"] - 0.6) / 2.0) * (1 - 0.7 * sun)
+        cl = ease((t - T["hook"] - 0.2) / 1.6) * (1 - 0.7 * sun)
         for cx, cy, r in self.clouds:                  # clouds gather from the sides
             x = lerp(cx + (-w * 0.5 if cx < w / 2 else w * 0.5), cx, cl)
             d.ellipse([x - r, cy - r * 0.5, x + r, cy + r * 0.5], fill=(170, 176, 190, int(230 * cl)))
@@ -1794,7 +1794,8 @@ class RainLand(LightStage):
         dua = ease((t - T["dua"] - 0.4) / 0.6) if t > T["dua"] else 0.0
         pose = _mix(POSES["look_up"], dict(POSES["stand"], ua=(60, 120), fa=(80, 100), head=14), dua)
         self.fig(im, w * 0.30, gy, pose, 1.35, col=(60, 50, 44)); d = ImageDraw.Draw(im, "RGBA")
-        rain = ease((t - T["ayah"] - 0.2) / 0.8) * (1 - sun) if t > T["ayah"] else 0.0
+        r0 = min(T["ayah"] + 0.2, T["hook"] + 2.2)       # rain starts inside the hook, before second 5
+        rain = ease((t - r0) / 0.8) * (1 - sun) if t > r0 else 0.0
         if rain > 0:
             for x, ph, sp in self.drops:
                 k = (t * 1.4 * sp + ph) % 1.0

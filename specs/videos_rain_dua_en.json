@@ -53,8 +53,8 @@
    ],
    "lines": [
     {
-     "text": "When it rains, say this. The Prophet ﷺ did 🌧️",
-     "text2": "جب بارش ہو تو یہ کہیں... نبی صلى الله عليه وسلم یہی کہتے تھے",
+     "text": "1 dua for {every time} it rains 🌧️ Do you know it?",
+     "text2": "{ہر بارش} کی ایک دعا... کیا آپ جانتے ہیں؟",
      "beat": "hook",
      "mood": "question",
      "sfx": "hit",
@@ -63,7 +63,7 @@
       "wind@-24"
      ],
      "scene": "rain_land",
-     "say": "When it rains, say this. The Prophet, peace be upon him, did."
+     "say": "One dua, for every time it rains. Do you know it?"
     },
     {
      "text": "Allah says: “And We have sent down blessed {rain} from the sky and made grow thereby gardens and grain from the harvest”",

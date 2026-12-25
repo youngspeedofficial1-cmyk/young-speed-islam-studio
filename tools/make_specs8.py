@@ -22,7 +22,7 @@ def save(name, scene, lines, end_scene, **kw):
 
 R="Sahih al-Bukhari 1032"; RN="Sunan an-Nasa'i 1523"
 save("rain_dua_en","rain_land",[
- dict(text="When it rains, say this. The Prophet ﷺ did 🌧️", text2="جب بارش ہو تو یہ کہیں… نبی ﷺ یہی کہتے تھے", beat="hook", mood="question", sfx="hit", claim="interpretation", amb=["wind@-24"]),
+ dict(text="1 dua for {every time} it rains 🌧️ Do you know it?", text2="{ہر بارش} کی ایک دعا… کیا آپ جانتے ہیں؟", beat="hook", mood="question", sfx="hit", claim="interpretation", amb=["wind@-24"]),
  dict(text=f"Allah says: “{qv('english_saheeh',50,9).replace('blessed rain','blessed {rain}')}”", text2=f"”{qv('urdu_junagarhi',50,9)}“", beat="ayah", mood="hope", quran="50:9", amb=["rain@-14+0.3"], zone_end=0.47,
       text0=qv('tanzil_simple',50,9), text0_quran="50:9", sub="(Qaf 50:9)"),
  dict(text="“Whenever Allah's Messenger (ﷺ) saw the rain, he used to say, “O Allah! Let it be a strong fruitful {rain}.””", text2="”رسول اللہ ﷺ جب بارش دیکھتے تو فرماتے: اے اللہ! اسے فائدہ مند {بارش} بنا“", beat="dua", mood="hope", amb=["rain@-16"], zone_end=0.435,
