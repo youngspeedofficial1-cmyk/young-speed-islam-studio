@@ -1,0 +1,29 @@
+{
+ "videos": [
+  {
+   "name": "rain_dua_en",
+   "voice_en": "en-US-AndrewNeural",
+   "rate_en": "-16%",
+   "lines": [
+    {
+     "say_en": "When it rains, say this. The Prophet, peace be upon him, did."
+    },
+    {
+     "say_en": "Allah says: And We have sent down blessed rain from the sky, and made grow thereby gardens, and grain from the harvest."
+    },
+    {
+     "say_en": "Whenever Allah's Messenger saw the rain, he used to say: O Allah, let it be a strong, fruitful rain."
+    },
+    {
+     "say_en": "In Arabic: Allahumma sayyiban nafi'a. Rain is a mercy. Ask Allah to make it a blessing, not a harm."
+    },
+    {
+     "say_en": "Next time it rains, say it. And send this to someone."
+    },
+    {
+     "say_en": "Follow and subscribe, for a daily reminder."
+    }
+   ]
+  }
+ ]
+}
