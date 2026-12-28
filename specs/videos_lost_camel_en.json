@@ -1,0 +1,140 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "thumb_y": 0.3,
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay",
+   "ai_disclosure": "not needed (animated, stock TTS narration, no music)",
+   "name": "lost_camel_en",
+   "theme": "light",
+   "sfx": "calm",
+   "hook_type": "bold_claim",
+   "style": "animated_story",
+   "topic": "Allah's joy at repentance: the man who lost his camel in the desert (Muslim 2747)",
+   "title": "Lost in the Desert… Then This",
+   "thumb_title": "Lost in the {Desert}…",
+   "thumb_title_ur": "صحرا میں گم…",
+   "thumb_t": 22.0,
+   "youtube_title": "How Happy Is Allah When You Repent?",
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#tawbah",
+    "#repentance",
+    "#allah",
+    "#muslim",
+    "#islam"
+   ],
+   "layout_note": "new layout: desert with camel (light theme)",
+   "sources": [
+    {
+     "ref": "Sahih Muslim 2747",
+     "url": "https://sunnah.com/muslim:2747a",
+     "grade": "sahih (Muslim; also Bukhari 6309)",
+     "wording": "English per sunnah.com (Abdul Hamid Siddiqui), excerpts",
+     "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ الصَّبَّاحِ، وَزُهَيْرُ بْنُ حَرْبٍ، قَالاَ حَدَّثَنَا عُمَرُ بْنُ يُونُسَ، حَدَّثَنَا عِكْرِمَةُ بْنُ عَمَّارٍ، حَدَّثَنَا إِسْحَاقُ بْنُ عَبْدِ اللَّهِ بْنِ أَبِي طَلْحَةَ، حَدَّثَنَا أَنَسُ بْنُ مَالِكٍ، - وَهُوَ عَمُّهُ - قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ لَلَّهُ أَشَدُّ فَرَحًا بِتَوْبَةِ عَبْدِهِ حِينَ يَتُوبُ إِلَيْهِ مِنْ أَحَدِكُمْ كَانَ عَلَى رَاحِلَتِهِ بِأَرْضِ فَلاَةٍ فَانْفَلَتَتْ مِنْهُ وَعَلَيْهَا طَعَامُهُ وَشَرَابُهُ فَأَيِسَ مِنْهَا فَأَتَى شَجَرَةً فَاضْطَجَعَ فِي ظِلِّهَا قَدْ أَيِسَ مِنْ رَاحِلَتِهِ فَبَيْنَا هُوَ كَذَلِكَ إِذَا هُوَ بِهَا قَائِمَةً عِنْدَهُ فَأَخَذَ بِخِطَامِهَا ثُمَّ قَالَ مِنْ شِدَّةِ الْفَرَحِ اللَّهُمَّ أَنْتَ عَبْدِي وَأَنَا رَبُّكَ ‏.‏ أَخْطَأَ مِنْ شِدَّةِ الْفَرَحِ ‏\"‏ ‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-28"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Lost in the desert… no food, no water, no {camel} 🐪",
+     "text2": "صحرا میں گم... نہ کھانا، نہ پانی، نہ {اونٹ}",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "claim": "interpretation",
+     "amb": [
+      "wind@-22"
+     ],
+     "say": "Lost in the desert, no food, no water, no camel.",
+     "scene": "desert_camel"
+    },
+    {
+     "text": "The Prophet ﷺ said: “…one amongst you is upon the camel in a waterless desert and there is upon (that camel) his provision of food and drink also and it is {lost} by him”",
+     "text2": "”...تم میں سے کوئی بے آب صحرا میں اونٹ پر ہو، اسی پر اس کا کھانا پانی ہو، اور وہ اونٹ {گم} ہو جائے“",
+     "beat": "lost",
+     "mood": "heavy",
+     "zone_end": 0.47,
+     "text0": "كَانَ عَلَى رَاحِلَتِهِ بِأَرْضِ فَلاَةٍ فَانْفَلَتَتْ مِنْهُ وَعَلَيْهَا طَعَامُهُ وَشَرَابُهُ",
+     "text0_ref": "Sahih Muslim 2747",
+     "say": "The Prophet, peace be upon him, said: One of you is on his camel in a waterless desert, carrying his food and drink. And it is lost by him.",
+     "scene": "desert_camel"
+    },
+    {
+     "text": "“…lies down in the shadow and is {disappointed} about his camel…”",
+     "text2": "”...وہ سائے میں لیٹ جاتا ہے، اپنے اونٹ سے {مایوس}...“",
+     "beat": "despair",
+     "mood": "heavy",
+     "text0": "فَأَتَى شَجَرَةً فَاضْطَجَعَ فِي ظِلِّهَا",
+     "text0_ref": "Sahih Muslim 2747",
+     "say": "He lies down in the shade, hopeless about his camel.",
+     "scene": "desert_camel"
+    },
+    {
+     "text": "“…and there he finds that camel {standing} before him. He takes hold of his nosestring and then out of boundless joy…”",
+     "text2": "”...اور اچانک وہ اونٹ اس کے سامنے {کھڑا} ہے! وہ اس کی نکیل پکڑتا ہے، اور بے پناہ خوشی میں...“",
+     "beat": "found",
+     "mood": "hope",
+     "sfx": "rise",
+     "text0": "فَبَيْنَا هُوَ كَذَلِكَ إِذَا هُوَ بِهَا قَائِمَةً عِنْدَهُ فَأَخَذَ بِخِطَامِهَا",
+     "text0_ref": "Sahih Muslim 2747",
+     "say": "And there he finds that camel, standing before him! He takes hold of its rope, out of boundless joy.",
+     "scene": "desert_camel"
+    },
+    {
+     "text": "“Allah is more pleased with the repentance of a servant as he turns towards Him for {repentance} than this…”",
+     "text2": "”اللہ اپنے بندے کی {توبہ} سے، جب وہ اس کی طرف لوٹتا ہے، اس آدمی سے بھی زیادہ خوش ہوتا ہے“",
+     "beat": "joy",
+     "mood": "hope",
+     "sfx": "rise",
+     "zone_end": 0.47,
+     "text0": "لَلَّهُ أَشَدُّ فَرَحًا بِتَوْبَةِ عَبْدِهِ حِينَ يَتُوبُ إِلَيْهِ",
+     "text0_ref": "Sahih Muslim 2747",
+     "sub": "(Sahih Muslim 2747)",
+     "say": "Allah is more pleased with the repentance of His servant, when he turns to Him, than this man.",
+     "scene": "desert_camel"
+    },
+    {
+     "text": "So the door is not closed. When you come back, Allah is {happier} than that man in the desert.",
+     "text2": "دروازہ بند نہیں۔ جب آپ لوٹتے ہیں تو اللہ اس آدمی سے بھی {زیادہ} خوش ہوتا ہے",
+     "beat": "explain",
+     "mood": "soft",
+     "claim": "interpretation",
+     "amb": [
+      "birds@-24+1.0"
+     ],
+     "say": "So the door is not closed. When you come back, Allah is happier than that man in the desert.",
+     "scene": "desert_camel"
+    },
+    {
+     "text": "Make tawbah tonight, and send this to a friend 🤍",
+     "text2": "آج رات توبہ کریں، اور کسی دوست کو بھیجیں",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "amb": [
+      "birds@-24"
+     ],
+     "say": "Make tawbah tonight. And send this to a friend.",
+     "scene": "desert_camel"
+    },
+    {
+     "text": "Follow & Subscribe for a daily reminder 🤍",
+     "text2": "روزانہ یاد دہانی کے لیے فالو اور سبسکرائب کریں",
+     "beat": "end",
+     "mood": "soft",
+     "claim": "interpretation",
+     "say": "Follow and subscribe, for a daily reminder.",
+     "scene": "end_screen_light"
+    }
+   ]
+  }
+ ]
+}

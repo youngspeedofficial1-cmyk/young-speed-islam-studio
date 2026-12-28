@@ -1,0 +1,127 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "thumb_y": 0.3,
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay",
+   "ai_disclosure": "not needed (animated, stock TTS narration, no music)",
+   "name": "debt_forgive_en",
+   "theme": "light",
+   "sfx": "calm",
+   "hook_type": "bold_claim",
+   "style": "explainer",
+   "topic": "forgiving a struggling debtor (Bukhari 2078) with Al-Baqarah 2:280",
+   "title": "Forgiven for One Money Habit",
+   "thumb_title": "1 {Money} Habit Allah Loves",
+   "thumb_title_ur": "پیسے کی ایک عادت",
+   "thumb_t": 20.5,
+   "youtube_title": "Which Money Habit Got a Man Forgiven by Allah?",
+   "hashtags": [
+    "#islamicfinance",
+    "#halal",
+    "#debt",
+    "#hadith",
+    "#islamicreminder",
+    "#muslim",
+    "#islam"
+   ],
+   "layout_note": "new layout: merchant's shop, ledger and torn IOU (light theme)",
+   "sources": [
+    {
+     "ref": "Sahih al-Bukhari 2078",
+     "url": "https://sunnah.com/bukhari:2078",
+     "grade": "sahih (Bukhari; also Muslim 1562)",
+     "wording": "English per sunnah.com (Muhsin Khan)",
+     "arabic": "حَدَّثَنَا هِشَامُ بْنُ عَمَّارٍ، حَدَّثَنَا يَحْيَى بْنُ حَمْزَةَ، حَدَّثَنَا الزُّبَيْدِيُّ، عَنِ الزُّهْرِيِّ، عَنْ عُبَيْدِ اللَّهِ بْنِ عَبْدِ اللَّهِ، أَنَّهُ سَمِعَ أَبَا هُرَيْرَةَ ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ كَانَ تَاجِرٌ يُدَايِنُ النَّاسَ، فَإِذَا رَأَى مُعْسِرًا قَالَ لِفِتْيَانِهِ تَجَاوَزُوا عَنْهُ، لَعَلَّ اللَّهَ أَنْ يَتَجَاوَزَ عَنَّا، فَتَجَاوَزَ اللَّهُ عَنْهُ ‏\"‏‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-28"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Allah forgave him for 1 {money} habit 💰 Do you have it?",
+     "text2": "ایک {پیسے} کی عادت پر اللہ نے اسے معاف کر دیا... کیا آپ میں ہے؟",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "claim": "interpretation",
+     "amb": [
+      "murmur@-26"
+     ],
+     "say": "Allah forgave him for one money habit. Do you have it?",
+     "scene": "debt_ledger"
+    },
+    {
+     "text": "The Prophet ﷺ said: “There was a merchant who used to lend the people, and whenever his debtor was in {straitened} circumstances,”",
+     "text2": "”ایک تاجر لوگوں کو قرض دیتا تھا، اور جب کوئی قرض دار {تنگ دست} ہوتا“",
+     "beat": "merchant",
+     "mood": "neutral",
+     "amb": [
+      "murmur@-26"
+     ],
+     "text0": "كَانَ تَاجِرٌ يُدَايِنُ النَّاسَ، فَإِذَا رَأَى مُعْسِرًا",
+     "text0_ref": "Sahih al-Bukhari 2078",
+     "say": "The Prophet, peace be upon him, said: There was a merchant who used to lend the people. And whenever his debtor was in difficulty,",
+     "scene": "debt_ledger"
+    },
+    {
+     "text": "“he would say to his employees, ‘Forgive him so that Allah may forgive us.’ So, Allah {forgave} him.”",
+     "text2": "”تو وہ اپنے ملازموں سے کہتا: اسے معاف کر دو، شاید اللہ ہمیں معاف کر دے۔ تو اللہ نے اسے {معاف} کر دیا“",
+     "beat": "forgive",
+     "mood": "hope",
+     "sfx": "rise",
+     "text0": "تَجَاوَزُوا عَنْهُ، لَعَلَّ اللَّهَ أَنْ يَتَجَاوَزَ عَنَّا، فَتَجَاوَزَ اللَّهُ عَنْهُ",
+     "text0_ref": "Sahih al-Bukhari 2078",
+     "sub": "(Sahih al-Bukhari 2078)",
+     "say": "he would say to his employees: Forgive him, so that Allah may forgive us. So, Allah forgave him.",
+     "scene": "debt_ledger"
+    },
+    {
+     "text": "Allah says: “And if someone is in hardship, then [let there be] {postponement} until [a time of] ease. But if you give [from your right as] charity, then it is better for you, if you only knew.”",
+     "text2": "”اور اگر کوئی تنگی والا ہو تو اسے آسانی تک مہلت دینی چاہئے اور صدقہ کرو تو تمہارے لئے بہت ہی بہتر ہے ، اگر تم میں علم ہو۔“",
+     "beat": "ayah",
+     "mood": "hope",
+     "quran": "2:280",
+     "zone_end": 0.545,
+     "text0": "وَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ وَأَن تَصَدَّقُوا خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ",
+     "text0_quran": "2:280",
+     "sub": "(Al-Baqarah 2:280)",
+     "say": "Allah says: And if someone is in hardship, then let there be postponement until a time of ease. But if you give from your right as charity, then it is better for you, if you only knew.",
+     "scene": "debt_ledger"
+    },
+    {
+     "text": "Someone owes you and is struggling? Give them {time}, or let some of it go. One day you'll need Allah to let yours go.",
+     "text2": "کوئی آپ کا مقروض اور تنگ ہے؟ اسے {مہلت} دیں یا کچھ معاف کر دیں۔ ایک دن ہمیں بھی اللہ کی معافی چاہیے",
+     "beat": "explain",
+     "mood": "soft",
+     "claim": "interpretation",
+     "say": "Someone owes you, and is struggling? Give them time, or let some of it go. One day, you'll need Allah to let yours go.",
+     "scene": "debt_ledger"
+    },
+    {
+     "text": "Send this to someone who lends money 🤍",
+     "text2": "یہ کسی ایسے کو بھیجیں جو قرض دیتا ہے",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "say": "Send this to someone who lends money.",
+     "scene": "debt_ledger"
+    },
+    {
+     "text": "Follow & Subscribe for a daily reminder 🤍",
+     "text2": "روزانہ یاد دہانی کے لیے فالو اور سبسکرائب کریں",
+     "beat": "end",
+     "mood": "soft",
+     "claim": "interpretation",
+     "say": "Follow and subscribe, for a daily reminder.",
+     "scene": "end_screen_light"
+    }
+   ]
+  }
+ ]
+}

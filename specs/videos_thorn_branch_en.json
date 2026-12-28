@@ -1,0 +1,129 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "thumb_y": 0.3,
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay",
+   "ai_disclosure": "not needed (animated, stock TTS narration, no music)",
+   "name": "thorn_branch_en",
+   "theme": "light",
+   "sfx": "calm",
+   "hook_type": "bold_claim",
+   "style": "animated_story",
+   "topic": "forgiven for removing a thorny branch from the road (Bukhari 2472)",
+   "title": "Forgiven for Moving One Branch",
+   "thumb_title": "Forgiven for {1 Branch}",
+   "thumb_title_ur": "ایک ٹہنی… اور معافی",
+   "thumb_t": 14.5,
+   "youtube_title": "Can a Tiny Deed Get You Forgiven?",
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#gooddeeds",
+    "#sunnah",
+    "#forgiveness",
+    "#muslim",
+    "#islam"
+   ],
+   "layout_note": "new layout: green path with a thorny branch, then a modern street (light theme)",
+   "sources": [
+    {
+     "ref": "Sahih al-Bukhari 2472",
+     "url": "https://sunnah.com/bukhari:2472",
+     "grade": "sahih (Bukhari; also Muslim 1914)",
+     "wording": "English per sunnah.com (Muhsin Khan)",
+     "arabic": "حَدَّثَنَا عَبْدُ اللَّهِ، أَخْبَرَنَا مَالِكٌ، عَنْ سُمَىٍّ، عَنْ أَبِي صَالِحٍ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏ \"‏ بَيْنَمَا رَجُلٌ يَمْشِي بِطَرِيقٍ، وَجَدَ غُصْنَ شَوْكٍ فَأَخَذَهُ، فَشَكَرَ اللَّهُ لَهُ، فَغَفَرَ لَهُ ‏\"‏‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-28"
+    }
+   ],
+   "lines": [
+    {
+     "text": "A man was forgiven for moving {1 branch} 🌿",
+     "text2": "ایک آدمی کو {ایک ٹہنی} ہٹانے پر معافی مل گئی",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "claim": "interpretation",
+     "amb": [
+      "birds@-24"
+     ],
+     "say": "A man was forgiven, for moving one branch.",
+     "scene": "thorn_road"
+    },
+    {
+     "text": "The Prophet ﷺ said: “While a man was on the way, he found a thorny {branch} of a tree there on the way and removed it.”",
+     "text2": "”ایک آدمی راستے پر جا رہا تھا، اسے راستے میں کانٹے دار {ٹہنی} ملی تو اس نے اسے ہٹا دیا“",
+     "beat": "walk",
+     "mood": "neutral",
+     "amb": [
+      "birds@-24"
+     ],
+     "text0": "بَيْنَمَا رَجُلٌ يَمْشِي بِطَرِيقٍ، وَجَدَ غُصْنَ شَوْكٍ فَأَخَذَهُ",
+     "text0_ref": "Sahih al-Bukhari 2472",
+     "say": "The Prophet, peace be upon him, said: While a man was on the way, he found a thorny branch of a tree on the way, and removed it.",
+     "scene": "thorn_road"
+    },
+    {
+     "text": "“Allah thanked him for that deed and {forgave} him.”",
+     "text2": "”اللہ نے اس کی قدر کی اور اسے {معاف} کر دیا“",
+     "beat": "forgiven",
+     "mood": "hope",
+     "sfx": "rise",
+     "text0": "فَشَكَرَ اللَّهُ لَهُ، فَغَفَرَ لَهُ",
+     "text0_ref": "Sahih al-Bukhari 2472",
+     "sub": "(Sahih al-Bukhari 2472)",
+     "say": "Allah thanked him for that deed, and forgave him.",
+     "scene": "thorn_road"
+    },
+    {
+     "text": "No one saw him. No one thanked him. But {Allah} did.",
+     "text2": "کسی نے نہیں دیکھا، کسی نے شکریہ نہیں کہا... مگر {اللہ} نے",
+     "beat": "explain",
+     "mood": "soft",
+     "claim": "interpretation",
+     "say": "No one saw him. No one thanked him. But Allah did.",
+     "scene": "thorn_road"
+    },
+    {
+     "text": "Today it's glass on the pavement, a nail in the car park, a peel on the stairs. {Pick it up}.",
+     "text2": "آج یہ فٹ پاتھ پر کانچ، پارکنگ میں کیل، سیڑھی پر چھلکا ہے... {اٹھا لیں}",
+     "beat": "modern",
+     "mood": "soft",
+     "claim": "interpretation",
+     "amb": [
+      "street@-26"
+     ],
+     "say": "Today, it's glass on the pavement, a nail in the car park, a peel on the stairs. Pick it up.",
+     "scene": "thorn_road"
+    },
+    {
+     "text": "Small deed, big reward. Send this to someone 🤍",
+     "text2": "چھوٹا عمل، بڑا اجر۔ کسی کو بھیجیں",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "amb": [
+      "birds@-24"
+     ],
+     "say": "Small deed. Big reward. Send this to someone.",
+     "scene": "thorn_road"
+    },
+    {
+     "text": "Follow & Subscribe for a daily reminder 🤍",
+     "text2": "روزانہ یاد دہانی کے لیے فالو اور سبسکرائب کریں",
+     "beat": "end",
+     "mood": "soft",
+     "claim": "interpretation",
+     "say": "Follow and subscribe, for a daily reminder.",
+     "scene": "end_screen_light"
+    }
+   ]
+  }
+ ]
+}

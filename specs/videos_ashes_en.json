@@ -1,0 +1,151 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "thumb_y": 0.3,
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay",
+   "ai_disclosure": "not needed (animated, stock TTS narration, no music)",
+   "name": "ashes_en",
+   "theme": "dark",
+   "sfx": "dramatic",
+   "hook_type": "question",
+   "style": "animated_story",
+   "topic": "the man who asked to be burned out of fear of Allah (Bukhari 3481, Muslim 2756)",
+   "title": "Burn My Body… and Allah Forgave Him",
+   "thumb_title": "He Asked to Be {Burned}… Why?",
+   "thumb_title_ur": "مجھے جلا دینا… کیوں؟",
+   "thumb_t": 20.4,
+   "youtube_title": "Why Did This Man Ask His Sons to Burn His Body?",
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#tawbah",
+    "#forgiveness",
+    "#fearofallah",
+    "#muslim",
+    "#islam"
+   ],
+   "layout_note": "new layout: deathbed, ashes in the wind gathering back (particles)",
+   "sources": [
+    {
+     "ref": "Sahih al-Bukhari 3481",
+     "url": "https://sunnah.com/bukhari:3481",
+     "grade": "sahih (Bukhari; also Muslim 2756)",
+     "wording": "English per sunnah.com (Muhsin Khan)",
+     "arabic": "حَدَّثَنِي عَبْدُ اللَّهِ بْنُ مُحَمَّدٍ، حَدَّثَنَا هِشَامٌ، أَخْبَرَنَا مَعْمَرٌ، عَنِ الزُّهْرِيِّ، عَنْ حُمَيْدِ بْنِ عَبْدِ الرَّحْمَنِ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏\"‏ كَانَ رَجُلٌ يُسْرِفُ عَلَى نَفْسِهِ، فَلَمَّا حَضَرَهُ الْمَوْتُ قَالَ لِبَنِيهِ إِذَا أَنَا مُتُّ فَأَحْرِقُونِي ثُمَّ اطْحَنُونِي ثُمَّ ذَرُّونِي فِي الرِّيحِ، فَوَاللَّهِ لَئِنْ قَدَرَ عَلَىَّ رَبِّي لَيُعَذِّبَنِّي عَذَابًا مَا عَذَّبَهُ أَحَدًا‏.‏ فَلَمَّا مَاتَ فُعِلَ بِهِ ذَلِكَ، فَأَمَرَ اللَّهُ الأَرْضَ، فَقَالَ اجْمَعِي مَا فِيكِ مِنْهُ‏.‏ فَفَعَلَتْ فَإِذَا هُوَ قَائِمٌ، فَقَالَ مَا حَمَلَكَ عَلَى مَا صَنَعْتَ قَالَ يَا رَبِّ، خَشْيَتُكَ‏.‏ فَغَفَرَ لَهُ ‏\"‏‏.‏ وَقَالَ غَيْرُهُ ‏\"‏ مَخَافَتُكَ يَا رَبِّ ‏\"‏‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-28"
+    },
+    {
+     "ref": "Ibn al-Qayyim (via Abu Amina Elias, Daily Hadith Online)",
+     "url": "https://www.abuaminaelias.com/dailyhadithonline/2011/12/01/man-cremated-himself-fear-allah/",
+     "grade": "scholar's comment",
+     "wording": "paraphrased: forgiven because of his ignorance, not stubborn denial",
+     "checked": "2026-12-28"
+    }
+   ],
+   "lines": [
+    {
+     "text": "He told his sons to {burn} his body… Why? 🔥",
+     "text2": "اس نے بیٹوں سے کہا: میرا جسم {جلا} دینا... کیوں؟",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "claim": "interpretation",
+     "amb": [
+      "wind@-22"
+     ],
+     "say": "He told his sons to burn his body. Why?",
+     "scene": "ashes_wind"
+    },
+    {
+     "text": "The Prophet ﷺ said: “A man used to do sinful deeds, and when death came to him, he said to his sons, ‘After my death, {burn} me and then crush me, and scatter the powder in the air…’”",
+     "text2": "”ایک آدمی گناہ کرتا تھا، موت کے وقت اس نے بیٹوں سے کہا: میرے مرنے کے بعد مجھے {جلا} دینا، پیس دینا، اور راکھ ہوا میں اڑا دینا...“",
+     "beat": "sons",
+     "mood": "heavy",
+     "zone_end": 0.505,
+     "text0": "إِذَا أَنَا مُتُّ فَأَحْرِقُونِي ثُمَّ اطْحَنُونِي ثُمَّ ذَرُّونِي فِي الرِّيحِ",
+     "text0_ref": "Sahih al-Bukhari 3481",
+     "say": "The Prophet, peace be upon him, said: A man used to do sinful deeds. When death came to him, he said to his sons: After my death, burn me, then crush me, and scatter the powder in the air.",
+     "scene": "ashes_wind"
+    },
+    {
+     "text": "“…if Allah has control over me, He will give me such a punishment as He has never given to anyone else.’ When he died, his sons did {accordingly}.”",
+     "text2": "”...اگر اللہ نے مجھ پر قابو پا لیا تو ایسا عذاب دے گا جو کسی کو نہ دیا ہو۔ جب وہ مرا تو بیٹوں نے {ویسا ہی} کیا“",
+     "beat": "wind",
+     "mood": "heavy",
+     "amb": [
+      "wind@-16+0.5"
+     ],
+     "zone_end": 0.45,
+     "text0": "فَلَمَّا مَاتَ فُعِلَ بِهِ ذَلِكَ",
+     "text0_ref": "Sahih al-Bukhari 3481",
+     "say": "If Allah has control over me, He will give me such a punishment, as He has never given to anyone else. When he died, his sons did accordingly.",
+     "scene": "ashes_wind"
+    },
+    {
+     "text": "“Allah ordered the earth saying, ‘Collect what you hold of his particles.’ It did so, and behold! There he was (the man) {standing}.”",
+     "text2": "”اللہ نے زمین کو حکم دیا: اس کے جو ذرّے تجھ میں ہیں جمع کر۔ اس نے جمع کیے، اور وہ آدمی {کھڑا} تھا“",
+     "beat": "gather",
+     "mood": "heavy",
+     "sfx": "rise",
+     "text0": "فَأَمَرَ اللَّهُ الأَرْضَ، فَقَالَ اجْمَعِي مَا فِيكِ مِنْهُ",
+     "text0_ref": "Sahih al-Bukhari 3481",
+     "say": "Allah ordered the earth, saying: Collect what you hold of his particles. It did so, and behold! There he was, standing.",
+     "scene": "ashes_wind"
+    },
+    {
+     "text": "“Allah asked (him), ‘What made you do what you did?’ He replied, ‘O my Lord! I was afraid of You.’ So Allah {forgave} him.”",
+     "text2": "”اللہ نے پوچھا: تم نے ایسا کیوں کیا؟ اس نے کہا: اے میرے رب! تیرے ڈر سے۔ تو اللہ نے اسے {معاف} کر دیا“",
+     "beat": "forgiven",
+     "mood": "hope",
+     "sfx": "rise",
+     "zone_end": 0.47,
+     "text0": "قَالَ يَا رَبِّ، خَشْيَتُكَ",
+     "text0_ref": "Sahih al-Bukhari 3481",
+     "sub": "(Sahih al-Bukhari 3481)",
+     "say": "Allah asked him: What made you do what you did? He replied: O my Lord, I was afraid of You. So Allah forgave him.",
+     "scene": "ashes_wind"
+    },
+    {
+     "text": "His belief was wrong, yet Ibn al-Qayyim said Allah forgave him for his {ignorance} and his real fear of Allah.",
+     "text2": "اس کا عقیدہ غلط تھا، مگر ابن القیم کہتے ہیں: اللہ نے اس کی {لاعلمی} اور سچے خوف کی وجہ سے معاف کیا",
+     "beat": "explain",
+     "mood": "soft",
+     "claim": "interpretation",
+     "amb": [
+      "birds@-24+1.0"
+     ],
+     "say": "His belief was wrong. Yet Ibn al-Qayyim said Allah forgave him, because of his ignorance, and his real fear of Allah.",
+     "scene": "ashes_wind"
+    },
+    {
+     "text": "Afraid your sins are too many? Fear Him, and turn back. Send this to someone 🤍",
+     "text2": "گناہ زیادہ لگتے ہیں؟ اللہ سے ڈریں اور لوٹ آئیں۔ کسی کو بھیجیں",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "amb": [
+      "birds@-24"
+     ],
+     "say": "Afraid your sins are too many? Fear Him, and turn back. Send this to someone.",
+     "scene": "ashes_wind"
+    },
+    {
+     "text": "Follow & Subscribe for a daily reminder 🤍",
+     "text2": "روزانہ یاد دہانی کے لیے فالو اور سبسکرائب کریں",
+     "beat": "end",
+     "mood": "soft",
+     "claim": "interpretation",
+     "say": "Follow and subscribe, for a daily reminder.",
+     "scene": "end_screen"
+    }
+   ]
+  }
+ ]
+}

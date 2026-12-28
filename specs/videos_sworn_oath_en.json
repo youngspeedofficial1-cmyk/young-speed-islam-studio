@@ -1,0 +1,120 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "thumb_y": 0.3,
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay",
+   "ai_disclosure": "not needed (animated, stock TTS narration, no music)",
+   "name": "sworn_oath_en",
+   "theme": "dark",
+   "sfx": "dramatic",
+   "hook_type": "bold_claim",
+   "style": "animated_story",
+   "topic": "the man who swore Allah would not forgive someone (Muslim 2621)",
+   "title": "He Swore Allah Won't Forgive Him",
+   "thumb_title": "He Swore Allah Would {Never} Forgive…",
+   "thumb_title_ur": "اللہ معاف نہیں کرے گا؟",
+   "thumb_t": 7.0,
+   "youtube_title": "What Happens If You Say Allah Won't Forgive Someone?",
+   "hashtags": [
+    "#islamicreminder",
+    "#hadith",
+    "#judging",
+    "#forgiveness",
+    "#akhlaq",
+    "#muslim",
+    "#islam"
+   ],
+   "layout_note": "new layout: two figures, a tower of deeds that collapses (dark theme)",
+   "sources": [
+    {
+     "ref": "Sahih Muslim 2621",
+     "url": "https://sunnah.com/muslim:2621",
+     "grade": "sahih (Muslim)",
+     "wording": "English per sunnah.com (Abdul Hamid Siddiqui)",
+     "arabic": "حَدَّثَنَا سُوَيْدُ بْنُ سَعِيدٍ، عَنْ مُعْتَمِرِ بْنِ سُلَيْمَانَ، عَنْ أَبِيهِ، حَدَّثَنَا أَبُو عِمْرَانَ الْجَوْنِيُّ، عَنْ جُنْدَبٍ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم حَدَّثَ ‏ \"‏ أَنَّ رَجُلاً قَالَ وَاللَّهِ لاَ يَغْفِرُ اللَّهُ لِفُلاَنٍ وَإِنَّ اللَّهَ تَعَالَى قَالَ مَنْ ذَا الَّذِي يَتَأَلَّى عَلَىَّ أَنْ لاَ أَغْفِرَ لِفُلاَنٍ فَإِنِّي قَدْ غَفَرْتُ لِفُلاَنٍ وَأَحْبَطْتُ عَمَلَكَ ‏\"‏ ‏.‏ أَوْ كَمَا قَالَ ‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2026-12-28"
+    }
+   ],
+   "lines": [
+    {
+     "text": "He swore Allah would {never} forgive someone… ⚠️",
+     "text2": "اس نے قسم کھائی کہ اللہ فلاں کو {کبھی} معاف نہیں کرے گا...",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "claim": "interpretation",
+     "say": "He swore that Allah would never forgive someone.",
+     "scene": "sworn_oath"
+    },
+    {
+     "text": "The Prophet ﷺ stated that “a person said: Allah would not {forgive} such and such (person).”",
+     "text2": "”ایک آدمی نے کہا: اللہ کی قسم! اللہ فلاں کو {معاف} نہیں کرے گا“",
+     "beat": "swear",
+     "mood": "heavy",
+     "text0": "أَنَّ رَجُلاً قَالَ وَاللَّهِ لاَ يَغْفِرُ اللَّهُ لِفُلاَنٍ",
+     "text0_ref": "Sahih Muslim 2621",
+     "say": "The Prophet, peace be upon him, stated that a person said: By Allah, Allah will not forgive so and so.",
+     "scene": "sworn_oath"
+    },
+    {
+     "text": "“Thereupon Allah the Exalted and Glorious, said: Who is he who adjures about Me that I would not grant {pardon} to so and so;”",
+     "text2": "”تو اللہ عزوجل نے فرمایا: کون ہے جو میرے بارے میں قسم کھاتا ہے کہ میں فلاں کو {معاف} نہیں کروں گا؟“",
+     "beat": "reply",
+     "mood": "heavy",
+     "sfx": "hit",
+     "text0": "مَنْ ذَا الَّذِي يَتَأَلَّى عَلَىَّ أَنْ لاَ أَغْفِرَ لِفُلاَنٍ",
+     "text0_ref": "Sahih Muslim 2621",
+     "say": "Thereupon Allah, the Exalted and Glorious, said: Who is he who swears about Me, that I would not pardon so and so?",
+     "scene": "sworn_oath"
+    },
+    {
+     "text": "“I have granted pardon to so and so and {blotted out} his deeds (who took an oath that I would not grant pardon to him).”",
+     "text2": "”میں نے فلاں کو معاف کر دیا، اور (قسم کھانے والے) تیرے اعمال {ضائع} کر دیے“",
+     "beat": "wiped",
+     "mood": "heavy",
+     "sfx": "hit",
+     "zone_end": 0.47,
+     "text0": "فَإِنِّي قَدْ غَفَرْتُ لِفُلاَنٍ وَأَحْبَطْتُ عَمَلَكَ",
+     "text0_ref": "Sahih Muslim 2621",
+     "sub": "(Sahih Muslim 2621)",
+     "say": "I have pardoned so and so, and blotted out the deeds, of the one who swore that I would not pardon him.",
+     "scene": "sworn_oath"
+    },
+    {
+     "text": "The sinner was forgiven. The one who judged him {lost} his deeds. Never decide who Allah forgives.",
+     "text2": "گناہ گار معاف ہو گیا، اور فیصلہ سنانے والے کے اعمال {ضائع} ہو گئے۔ یہ فیصلہ صرف اللہ کا ہے",
+     "beat": "explain",
+     "mood": "soft",
+     "claim": "interpretation",
+     "say": "The sinner was forgiven. The one who judged him, lost his deeds. Never decide who Allah forgives.",
+     "scene": "sworn_oath"
+    },
+    {
+     "text": "Judging someone today? Make dua for them instead. Send this 🤍",
+     "text2": "آج کسی کو جج کر رہے ہیں؟ اس کے لیے دعا کریں۔ آگے بھیجیں",
+     "beat": "cta",
+     "mood": "soft",
+     "claim": "interpretation",
+     "say": "Judging someone today? Make dua for them instead. Send this on.",
+     "scene": "sworn_oath"
+    },
+    {
+     "text": "Follow & Subscribe for a daily reminder 🤍",
+     "text2": "روزانہ یاد دہانی کے لیے فالو اور سبسکرائب کریں",
+     "beat": "end",
+     "mood": "soft",
+     "claim": "interpretation",
+     "say": "Follow and subscribe, for a daily reminder.",
+     "scene": "end_screen"
+    }
+   ]
+  }
+ ]
+}
