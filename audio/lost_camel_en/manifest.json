@@ -1,11 +1,11 @@
 {
  "0": {
   "file": "00.mp3",
-  "text": "Lost in the desert. No food. No water. No camel.",
+  "text": "Lost in the desert, no food, no water, no camel.",
   "voice": "en-US-AndrewNeural",
   "rate": "-16%",
   "pitch": "+0Hz",
-  "hash": "b4590eb3b6ec92b3d5aaef8c2d4d76b056e45c68"
+  "hash": "86abb34766ff09e30727730a7a09493ab02985a2"
  },
  "1": {
   "file": "01.mp3",
