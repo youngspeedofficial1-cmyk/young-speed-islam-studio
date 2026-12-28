@@ -1,0 +1,35 @@
+{
+ "videos": [
+  {
+   "name": "lost_camel_en",
+   "voice_en": "en-US-AndrewNeural",
+   "rate_en": "-16%",
+   "lines": [
+    {
+     "say_en": "Lost in the desert. No food. No water. No camel."
+    },
+    {
+     "say_en": "The Prophet, peace be upon him, said: One of you is on his camel in a waterless desert, carrying his food and drink. And it is lost by him."
+    },
+    {
+     "say_en": "He lies down in the shade, hopeless about his camel."
+    },
+    {
+     "say_en": "And there he finds that camel, standing before him! He takes hold of its rope, out of boundless joy."
+    },
+    {
+     "say_en": "Allah is more pleased with the repentance of His servant, when he turns to Him, than this man."
+    },
+    {
+     "say_en": "So the door is not closed. When you come back, Allah is happier than that man in the desert."
+    },
+    {
+     "say_en": "Make tawbah tonight. And send this to a friend."
+    },
+    {
+     "say_en": "Follow and subscribe, for a daily reminder."
+    }
+   ]
+  }
+ ]
+}

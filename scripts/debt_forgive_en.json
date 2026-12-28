@@ -1,0 +1,32 @@
+{
+ "videos": [
+  {
+   "name": "debt_forgive_en",
+   "voice_en": "en-US-AndrewNeural",
+   "rate_en": "-16%",
+   "lines": [
+    {
+     "say_en": "Allah forgave him for one money habit. Do you have it?"
+    },
+    {
+     "say_en": "The Prophet, peace be upon him, said: There was a merchant who used to lend the people. And whenever his debtor was in difficulty,"
+    },
+    {
+     "say_en": "he would say to his employees: Forgive him, so that Allah may forgive us. So, Allah forgave him."
+    },
+    {
+     "say_en": "Allah says: And if someone is in hardship, then let there be postponement until a time of ease. But if you give from your right as charity, then it is better for you, if you only knew."
+    },
+    {
+     "say_en": "Someone owes you, and is struggling? Give them time, or let some of it go. One day, you'll need Allah to let yours go."
+    },
+    {
+     "say_en": "Send this to someone who lends money."
+    },
+    {
+     "say_en": "Follow and subscribe, for a daily reminder."
+    }
+   ]
+  }
+ ]
+}

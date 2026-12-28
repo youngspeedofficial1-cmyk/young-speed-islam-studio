@@ -1,0 +1,32 @@
+{
+ "videos": [
+  {
+   "name": "sworn_oath_en",
+   "voice_en": "en-US-AndrewNeural",
+   "rate_en": "-16%",
+   "lines": [
+    {
+     "say_en": "He swore that Allah would never forgive someone."
+    },
+    {
+     "say_en": "The Prophet, peace be upon him, stated that a person said: By Allah, Allah will not forgive so and so."
+    },
+    {
+     "say_en": "Thereupon Allah, the Exalted and Glorious, said: Who is he who swears about Me, that I would not pardon so and so?"
+    },
+    {
+     "say_en": "I have pardoned so and so, and blotted out the deeds, of the one who swore that I would not pardon him."
+    },
+    {
+     "say_en": "The sinner was forgiven. The one who judged him, lost his deeds. Never decide who Allah forgives."
+    },
+    {
+     "say_en": "Judging someone today? Make dua for them instead. Send this on."
+    },
+    {
+     "say_en": "Follow and subscribe, for a daily reminder."
+    }
+   ]
+  }
+ ]
+}
