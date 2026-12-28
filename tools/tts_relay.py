@@ -20,6 +20,9 @@ async def one(text, voice, rate, pitch, out):
     com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
     await com.save(str(out))
 
+FAILED = []
+
+
 async def main(paths):
     total = 0
     for p in paths:
@@ -47,19 +50,25 @@ async def main(paths):
                                "rate": rate, "pitch": pitch, "hash": key}
                 if old.get(str(i), {}).get("hash") == key and out.exists():
                     continue
-                for attempt in range(3):
+                ok = False
+                for attempt in range(6):                       # back off: the service rate-limits bursts
                     try:
                         await one(text, voice, rate, pitch, out)
+                        ok = True
                         break
                     except Exception as e:
                         print(f"retry {attempt+1} {name}#{i}: {e}", file=sys.stderr)
-                        await asyncio.sleep(3)
-                else:
-                    raise SystemExit(f"TTS failed for {name} line {i}")
+                        await asyncio.sleep(5 * (attempt + 1))
+                if not ok:                                     # keep the other clips; this line retries next run
+                    print(f"TTS FAILED for {name} line {i} (kept the rest; push again to retry)", file=sys.stderr)
+                    FAILED.append(f"{name}#{i}")
+                    new.pop(str(i), None)
+                    continue
+                await asyncio.sleep(1.5)
                 total += 1
                 print(f"{name} #{i:02d} {voice} {rate}: {text[:50]}")
             mf.write_text(json.dumps(new, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"generated {total} clips")
+    print(f"generated {total} clips; failed: {FAILED or 'none'}")
 
 if __name__ == "__main__":
     args = sys.argv[1:] or [str(x) for x in sorted((ROOT / "scripts").glob("*.json"))]
