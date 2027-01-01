@@ -1,0 +1,154 @@
+{
+ "videos": [
+  {
+   "voice_lang": "en",
+   "text_lang": "en",
+   "text2_lang": "ur",
+   "voice_engine": "clips",
+   "clips_dir": "clips",
+   "clip_mood_pitch": false,
+   "thumb_y": 0.25,
+   "name": "heavy_ep1_en",
+   "theme": "dark",
+   "sfx": "dramatic",
+   "hook_type": "bold_claim",
+   "style": "explainer",
+   "series": "Heavy",
+   "topic": "what is heavy on the Scale: the two words (Bukhari 7563), Alhamdulillah (Muslim 223), good character (Tirmidhi 2002)",
+   "title": "Light on the Tongue, Heavy on the Scale",
+   "thumb_title": "2 Words. {Heavy.}",
+   "thumb_title_ur": "دو الفاظ… بہت بھاری",
+   "thumb_t": 26.8,
+   "youtube_title": "What's the Heaviest Thing on Your Scale on Judgment Day?",
+   "hashtags": [
+    "#judgmentday",
+    "#hadith",
+    "#dhikr",
+    "#goodcharacter",
+    "#islam",
+    "#islamicreminder",
+    "#shorts"
+   ],
+   "layout_note": "new series layout: Heavy (symbolic balance, dark)",
+   "ai_disclosure": "not needed (animated, stock TTS narration, no music)",
+   "voice_note": "English: en-US-AndrewNeural -16% via the GitHub edge-tts relay",
+   "sources": [
+    {
+     "ref": "Sahih al-Bukhari 7563",
+     "url": "https://sunnah.com/bukhari:7563",
+     "grade": "sahih (also Muslim 2694)",
+     "wording": "English per sunnah.com (Muhsin Khan), excerpt",
+     "arabic": "حَدَّثَنِي أَحْمَدُ بْنُ إِشْكَابٍ، حَدَّثَنَا مُحَمَّدُ بْنُ فُضَيْلٍ، عَنْ عُمَارَةَ بْنِ الْقَعْقَاعِ، عَنْ أَبِي زُرْعَةَ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ قَالَ قَالَ النَّبِيُّ صلى الله عليه وسلم ‏ \"‏ كَلِمَتَانِ حَبِيبَتَانِ إِلَى الرَّحْمَنِ، خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ ‏\"‏ ‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2027-01-01"
+    },
+    {
+     "ref": "Sahih Muslim 223",
+     "url": "https://sunnah.com/muslim:223",
+     "grade": "sahih",
+     "wording": "English per sunnah.com (Abdul Hamid Siddiqui), excerpt",
+     "arabic": "حَدَّثَنَا إِسْحَاقُ بْنُ مَنْصُورٍ، حَدَّثَنَا حَبَّانُ بْنُ هِلاَلٍ، حَدَّثَنَا أَبَانٌ، حَدَّثَنَا يَحْيَى، أَنَّ زَيْدًا، حَدَّثَهُ أَنَّ أَبَا سَلاَّمٍ حَدَّثَهُ عَنْ أَبِي مَالِكٍ الأَشْعَرِيِّ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ الطُّهُورُ شَطْرُ الإِيمَانِ وَالْحَمْدُ لِلَّهِ تَمْلأُ الْمِيزَانَ ‏.‏ وَسُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ تَمْلآنِ - أَوْ تَمْلأُ - مَا بَيْنَ السَّمَوَاتِ وَالأَرْضِ وَالصَّلاَةُ نُورٌ وَالصَّدَقَةُ بُرْهَانٌ وَالصَّبْرُ ضِيَاءٌ وَالْقُرْآنُ حُجَّةٌ لَكَ أَوْ عَلَيْكَ كُلُّ النَّاسِ يَغْدُو فَبَائِعٌ نَفْسَهُ فَمُعْتِقُهَا أَوْ مُوبِقُهَا ‏\"‏ ‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2027-01-01"
+    },
+    {
+     "ref": "Jami' at-Tirmidhi 2002",
+     "url": "https://sunnah.com/tirmidhi:2002",
+     "grade": "sahih (Darussalam); 2003 is the Hasan chain",
+     "wording": "English per sunnah.com",
+     "arabic": "حَدَّثَنَا ابْنُ أَبِي عُمَرَ، حَدَّثَنَا سُفْيَانُ، حَدَّثَنَا عَمْرُو بْنُ دِينَارٍ، عَنِ ابْنِ أَبِي مُلَيْكَةَ، عَنْ يَعْلَى بْنِ مَمْلَكٍ، عَنْ أُمِّ الدَّرْدَاءِ، عَنْ أَبِي الدَّرْدَاءِ، أَنَّ النَّبِيَّ صلى الله عليه وسلم قَالَ ‏ \"‏ مَا شَيْءٌ أَثْقَلُ فِي مِيزَانِ الْمُؤْمِنِ يَوْمَ الْقِيَامَةِ مِنْ خُلُقٍ حَسَنٍ وَإِنَّ اللَّهَ لَيَبْغَضُ الْفَاحِشَ الْبَذِيءَ ‏\"‏ ‏.‏ قَالَ أَبُو عِيسَى وَفِي الْبَابِ عَنْ عَائِشَةَ وَأَبِي هُرَيْرَةَ وَأَنَسٍ وَأُسَامَةَ بْنِ شَرِيكٍ ‏.‏ وَهَذَا حَدِيثٌ حَسَنٌ صَحِيحٌ ‏.‏",
+     "arabic_source": "AhmedBaset/hadith-json",
+     "checked": "2027-01-01"
+    }
+   ],
+   "lines": [
+    {
+     "text": "2 words. 1 second. {Heavier} than you think ⚖️",
+     "text2": "دو الفاظ۔ ایک سیکنڈ۔ آپ کی سوچ سے زیادہ {بھاری}",
+     "beat": "hook",
+     "mood": "question",
+     "sfx": "hit",
+     "claim": "interpretation",
+     "say": "Two words. One second. Heavier than you think.",
+     "scene": "heavy_scale"
+    },
+    {
+     "text": "The Prophet ﷺ said: “…very light (easy) for the tongue (to say), but very {heavy} in weight in the balance…”",
+     "text2": "”دو کلمے زبان پر بہت ہلکے، مگر میزان میں بہت {بھاری} ہیں: سبحان اللہ وبحمدہ، سبحان اللہ العظیم“",
+     "beat": "words",
+     "mood": "hope",
+     "sfx": "none",
+     "zone_end": 0.47,
+     "text0": "خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+     "text0_ref": "Sahih al-Bukhari 7563",
+     "sub": "(Sahih al-Bukhari 7563)",
+     "say": "The Prophet, peace be upon him, said: two words are very light on the tongue, but very heavy in the balance. SubhanAllahi wa bihamdihi. SubhanAllahil Azeem.",
+     "scene": "heavy_scale"
+    },
+    {
+     "text": "And: “…al-Hamdu Lillah (all praise and gratitude is for Allah alone) fills the {scale}…”",
+     "text2": "”...الحمد للہ میزان کو {بھر} دیتا ہے“",
+     "beat": "hamd",
+     "mood": "hope",
+     "sfx": "none",
+     "text0": "وَالْحَمْدُ لِلَّهِ تَمْلأُ الْمِيزَانَ",
+     "text0_ref": "Sahih Muslim 223",
+     "sub": "(Sahih Muslim 223)",
+     "say": "And: Alhamdulillah fills the scale.",
+     "scene": "heavy_scale"
+    },
+    {
+     "text": "But one thing is heavier than {anything}…",
+     "text2": "مگر ایک چیز ہر چیز سے زیادہ {بھاری} ہے...",
+     "beat": "calm",
+     "mood": "question",
+     "sfx": "none",
+     "claim": "interpretation",
+     "say": "But one thing, is heavier than anything.",
+     "scene": "heavy_scale"
+    },
+    {
+     "text": "“Nothing is heavier on the believer's Scale on the Day of Judgment than good {character}.”",
+     "text2": "”قیامت کے دن مومن کی میزان میں اچھے {اخلاق} سے زیادہ بھاری کوئی چیز نہیں“",
+     "beat": "character",
+     "mood": "firm",
+     "sfx": "hit",
+     "text0": "مَا شَيْءٌ أَثْقَلُ فِي مِيزَانِ الْمُؤْمِنِ يَوْمَ الْقِيَامَةِ مِنْ خُلُقٍ حَسَنٍ",
+     "text0_ref": "Jami' at-Tirmidhi 2002",
+     "sub": "(Jami' at-Tirmidhi 2002)",
+     "say": "The Prophet, peace be upon him, said: Nothing is heavier on the believer's Scale on the Day of Judgment, than good character.",
+     "scene": "heavy_scale"
+    },
+    {
+     "text": "The words take a second. The character takes a {lifetime}.",
+     "text2": "الفاظ ایک سیکنڈ لیتے ہیں، اخلاق پوری {زندگی}",
+     "beat": "meaning",
+     "mood": "soft",
+     "sfx": "none",
+     "claim": "interpretation",
+     "say": "The words take a second. The character takes a lifetime.",
+     "scene": "heavy_scale"
+    },
+    {
+     "text": "Say the two words now 🤍 Which is harder for you: the words or the character?",
+     "text2": "ابھی یہ دو کلمے کہیں۔ آپ کے لیے کیا مشکل ہے: الفاظ یا اخلاق؟",
+     "beat": "cta",
+     "mood": "soft",
+     "sfx": "none",
+     "claim": "interpretation",
+     "say": "Say the two words now. Which is harder for you? The words, or the character?",
+     "scene": "heavy_scale"
+    },
+    {
+     "text": "Follow & Subscribe for a daily reminder 🤍",
+     "text2": "روزانہ یاد دہانی کے لیے فالو اور سبسکرائب کریں",
+     "beat": "end",
+     "mood": "soft",
+     "claim": "interpretation",
+     "scene": "end_screen",
+     "say": "Follow and subscribe, for a daily reminder."
+    }
+   ]
+  }
+ ]
+}
